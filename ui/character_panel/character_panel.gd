@@ -117,9 +117,9 @@ func _grid(parent: Control, columns: int) -> GridContainer:
 
 func _refresh() -> void:
 	var weapon := _player.state.weapon()
-	_stats.text = "Health %d / %d\nDamage %d    Armor %d" % [
-		_player.health, _player.max_health,
-		weapon.damage if weapon != null else 0, _player.state.total_armor()]
+	_stats.text = "Level %d    Health %d / %d\nDamage %d    Armor %d" % [
+		_player.experience.level, _player.health, _player.max_health,
+		weapon.damage + _player.experience.bonus_damage() if weapon != null else 0, _player.state.total_armor()]
 
 	# Abilities are only ever added, so add rows for the new ones.
 	for i in range(_ability_list.get_child_count(), _player.state.abilities.size()):

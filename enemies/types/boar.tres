@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"boar"
+display_name = "Boar"
+level = 2
+experience = 16
+health = 36
+damage = 10
+speed = 46.0
+sight = 95.0
+knockback = 110.0
+shape = 2
+color = Color(0.75, 0.5, 0.35, 1)
+radius = 6.0

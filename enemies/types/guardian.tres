@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"guardian"
+display_name = "Guardian"
+level = 5
+experience = 100
+health = 150
+damage = 20
+speed = 42.0
+sight = 120.0
+knockback = 25.0
+shape = 2
+color = Color(0.7, 0.25, 0.35, 1)
+radius = 11.0

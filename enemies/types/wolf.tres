@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wolf"
+display_name = "Wolf"
+level = 3
+experience = 24
+health = 44
+damage = 12
+speed = 62.0
+sight = 120.0
+knockback = 150.0
+shape = 3
+color = Color(0.7, 0.72, 0.8, 1)
+radius = 6.0

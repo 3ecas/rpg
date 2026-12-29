@@ -3,28 +3,32 @@ extends CanvasLayer
 ## Puts the on-screen parts together. Each part has its own file.
 ## Runs while the game is paused, because opening the panel pauses the game.
 
+signal respawn_requested
+
 var panel: CharacterPanel
 
 var _action_bar: ActionBar
 var _hint: HintLabel
 var _message: MessageLabel
 var _fade: ScreenFade
-var _ended := false
+var _dead := false
 
 
 func setup(player: Player) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var health_bar := HealthBar.new()
+	var experience_bar := ExperienceBar.new()
 	_hint = HintLabel.new()
 	_message = MessageLabel.new()
 	panel = CharacterPanel.new()
 	panel.visible = false
 	_action_bar = ActionBar.new()
 	_fade = ScreenFade.new()
-	for part: Control in [health_bar, _hint, _message, panel, _action_bar, _fade]:
+	for part: Control in [health_bar, experience_bar, _hint, _message, panel, _action_bar, _fade]:
 		add_child(part)
 
 	health_bar.setup(player)
+	experience_bar.setup(player.experience)
 	panel.setup(player)
 	_hint.setup(player.state, panel)
 	_message.setup()
@@ -37,7 +41,7 @@ func setup(player: Player) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _ended:
+	if _dead:
 		return
 	var closing := panel.visible and event.is_action_pressed("ui_cancel")
 	if closing or event.is_action_pressed("toggle_panel"):
@@ -60,14 +64,19 @@ func on_rubble_broken() -> void:
 	_hint.finish()
 
 
-func show_ending(title: String, button_text: String) -> void:
-	if _ended:
+func show_death() -> void:
+	if _dead:
 		return
-	_ended = true
+	_dead = true
 	set_panel_open(false)
 	get_tree().paused = true
-	_hint.finish()
 	_fade.fade_to(0.8, 0.8)
-	var ending := EndingScreen.new()
-	add_child(ending)
-	ending.setup(title, button_text)
+	var screen := DeathScreen.new()
+	add_child(screen)
+	screen.setup()
+	screen.respawn_pressed.connect(func() -> void:
+		screen.queue_free()
+		_dead = false
+		get_tree().paused = false
+		_fade.fade_to(0.0, 0.5)
+		respawn_requested.emit())

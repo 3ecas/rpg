@@ -1,6 +1,8 @@
 class_name ScreenFade
 extends ColorRect
-## Black cover used for waking up and for the ending screen.
+## Black cover used for waking up and for the death screen.
+
+var _tween: Tween
 
 
 func setup() -> void:
@@ -10,4 +12,7 @@ func setup() -> void:
 
 
 func fade_to(alpha: float, seconds: float) -> void:
-	create_tween().tween_property(self, "color:a", alpha, seconds)
+	if _tween != null:
+		_tween.kill()
+	_tween = create_tween()
+	_tween.tween_property(self, "color:a", alpha, seconds)

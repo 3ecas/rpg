@@ -3,27 +3,19 @@ extends CharacterBody2D
 
 signal died
 
-enum Type { SLIME, SKELETON, GUARDIAN }
-
-const STATS := {
-	Type.SLIME: {"health": 24, "damage": 8, "speed": 38.0, "radius": 5.0, "sight": 90.0, "color": Color(0.35, 0.8, 0.4)},
-	Type.SKELETON: {"health": 40, "damage": 12, "speed": 48.0, "radius": 6.0, "sight": 110.0, "color": Color(0.85, 0.85, 0.8)},
-	Type.GUARDIAN: {"health": 150, "damage": 20, "speed": 42.0, "radius": 11.0, "sight": 120.0, "color": Color(0.7, 0.25, 0.35)},
-}
 const WINDUP := 0.4
 const ATTACK_COOLDOWN := 0.9
 const START_REACH := 11.0
 ## The blow lands a little further than it starts, so a small knockback does not cancel it.
 const STRIKE_REACH := 20.0
 
-@export var type := Type.SLIME
+@export var data: EnemyData
 
 var player: Player
 var radius := 5.0
 var health := 1
 var max_health := 1
 
-var _stats: Dictionary
 var _last_seen := Vector2.INF
 var _windup := 0.0
 var _cooldown := 0.0
@@ -33,13 +25,27 @@ var _flash := 0.0
 
 func _ready() -> void:
 	add_to_group("hittable")
-	_stats = STATS[type]
-	radius = _stats.radius
-	max_health = _stats.health
+	radius = data.radius
+	max_health = data.health
 	health = max_health
 	var circle := CircleShape2D.new()
 	circle.radius = radius
 	$CollisionShape2D.shape = circle
+	_add_name()
+
+
+func _add_name() -> void:
+	var label := Label.new()
+	label.text = "%s  Lv %d" % [data.display_name, data.level]
+	label.add_theme_font_size_override("font_size", 13)
+	label.add_theme_constant_override("outline_size", 4)
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# The camera zooms in 3 times, so this keeps the text sharp.
+	label.scale = Vector2.ONE / 3.0
+	label.size = Vector2(150, 20)
+	label.position = Vector2(-25, -radius - 15)
+	add_child(label)
 
 
 func _physics_process(delta: float) -> void:
@@ -62,10 +68,10 @@ func _think(delta: float) -> void:
 		if _windup <= 0.0:
 			_cooldown = ATTACK_COOLDOWN
 			if offset.length() < radius + STRIKE_REACH and _can_see_player():
-				player.take_damage(_stats.damage)
+				player.take_damage(data.damage)
 		return
 
-	if offset.length() < _stats.sight and _can_see_player():
+	if offset.length() < data.sight and _can_see_player():
 		_last_seen = player.global_position
 		if in_reach:
 			if _cooldown <= 0.0:
@@ -75,7 +81,7 @@ func _think(delta: float) -> void:
 		if global_position.distance_to(_last_seen) < 4.0:
 			_last_seen = Vector2.INF
 		else:
-			velocity += global_position.direction_to(_last_seen) * _stats.speed
+			velocity += global_position.direction_to(_last_seen) * data.speed
 
 
 func _can_see_player() -> bool:
@@ -89,32 +95,36 @@ func take_hit(damage: int, direction: Vector2, _digs: bool) -> void:
 		return
 	health -= damage
 	_flash = 0.12
-	_knockback = direction * (25.0 if type == Type.GUARDIAN else 150.0)
+	_knockback = direction * data.knockback
 	# Getting hit always wakes it up, even from out of sight.
 	if player != null:
 		_last_seen = player.global_position
 	FloatingText.spawn(self, str(damage), Color.WHITE)
 	if health <= 0:
+		if player != null:
+			player.gain_experience(data.experience)
 		died.emit()
 		queue_free()
 
 
 func _draw() -> void:
 	var r := radius
-	var color: Color = _stats.color
+	var color: Color = data.color
 	if _flash > 0.0:
 		color = Color.WHITE
 	elif _windup > 0.0:
 		color = color.lerp(Color(1, 0.3, 0.1), 0.6)
-	match type:
-		Type.SLIME:
+	match data.shape:
+		EnemyData.Shape.CIRCLE:
 			draw_circle(Vector2.ZERO, r, color)
-		Type.SKELETON:
+		EnemyData.Shape.TRIANGLE:
 			draw_colored_polygon(PackedVector2Array([
 					Vector2(0, -r - 1), Vector2(r + 1, r), Vector2(-r - 1, r)]), color)
-		Type.GUARDIAN:
+		EnemyData.Shape.SQUARE:
 			draw_rect(Rect2(-r, -r, r * 2, r * 2), color)
-
+		EnemyData.Shape.DIAMOND:
+			draw_colored_polygon(PackedVector2Array([Vector2(0, -r - 2), Vector2(r + 2, 0),
+					Vector2(0, r + 2), Vector2(-r - 2, 0)]), color)
 	if health < max_health:
 		var width := r * 2.0 + 4.0
 		draw_rect(Rect2(-width / 2.0, -r - 7, width, 2), Color(0, 0, 0, 0.7))

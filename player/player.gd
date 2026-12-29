@@ -17,6 +17,7 @@ const WORLD_MASK := 1
 @export var starting_abilities: Array[AbilityData] = []
 
 var state := CharacterState.new()
+var experience := Experience.new()
 var health := 0
 ## Usable.id -> seconds left
 var cooldowns: Dictionary = {}
@@ -35,6 +36,7 @@ var _flash := 0.0
 
 func _ready() -> void:
 	health = max_health
+	experience.leveled_up.connect(_on_leveled_up)
 	for ability in starting_abilities:
 		state.learn(ability)
 
@@ -125,7 +127,7 @@ func _use_ability(ability: AbilityData, move: Vector2) -> bool:
 		AbilityData.Effect.FIREBOLT:
 			var bolt := Firebolt.new()
 			bolt.direction = _aim
-			bolt.damage = ability.damage
+			bolt.damage = ability.damage + experience.bonus_damage()
 			bolt.position = position + _aim * 8.0
 			get_parent().add_child(bolt)
 			return true
@@ -160,7 +162,7 @@ func _melee(weapon: ItemData, reach: float, arc: float) -> void:
 			continue
 		if _wall_between(target):
 			continue
-		target.take_hit(weapon.damage, offset.normalized(), weapon.can_dig)
+		target.take_hit(weapon.damage + experience.bonus_damage(), offset.normalized(), weapon.can_dig)
 
 
 func _wall_between(target: Node2D) -> bool:
@@ -168,6 +170,27 @@ func _wall_between(target: Node2D) -> bool:
 			global_position, target.global_position, WORLD_MASK)
 	var hit := get_world_2d().direct_space_state.intersect_ray(query)
 	return not hit.is_empty() and hit.collider != target
+
+
+func gain_experience(amount: int) -> void:
+	FloatingText.spawn(self, "+%d XP" % amount, Color(0.75, 0.6, 1.0))
+	experience.add(amount)
+
+
+func _on_leveled_up(level: int) -> void:
+	max_health += Experience.HEALTH_PER_LEVEL
+	health = max_health
+	health_changed.emit()
+	said.emit("Level %d! More health and damage." % level)
+
+
+func respawn(at: Vector2) -> void:
+	global_position = at
+	velocity = Vector2.ZERO
+	health = max_health
+	cooldowns.clear()
+	health_changed.emit()
+	$Camera2D.reset_smoothing()
 
 
 func take_damage(amount: int) -> void:

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"slime"
+display_name = "Slime"
+level = 1
+experience = 10
+health = 24
+damage = 8
+speed = 38.0
+sight = 90.0
+knockback = 150.0
+shape = 0
+color = Color(0.4, 0.9, 0.45, 1)
+radius = 5.0

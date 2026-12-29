@@ -25,8 +25,8 @@ func setup(player: Player) -> void:
 	grow_vertical = Control.GROW_DIRECTION_BEGIN
 	offset_left = 0
 	offset_right = 0
-	offset_bottom = -20
-	offset_top = -20
+	offset_bottom = -30
+	offset_top = -30
 
 
 ## While the panel is closed, clicks over the bar must still reach the game.
