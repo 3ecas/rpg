@@ -1,0 +1,221 @@
+class_name Player
+extends CharacterBody2D
+
+signal health_changed
+signal died
+signal said(text: String)
+
+const BASE_SPEED := 85.0
+const HASTE_MULTIPLIER := 1.5
+const DASH_SPEED := 330.0
+const DASH_TIME := 0.16
+const SWING_TIME := 0.18
+const WAKE_TIME := 2.2
+const WORLD_MASK := 1
+
+@export var max_health := 100
+@export var starting_abilities: Array[AbilityData] = []
+
+var state := CharacterState.new()
+var health := 0
+## Usable.id -> seconds left
+var cooldowns: Dictionary = {}
+
+var _aim := Vector2.RIGHT
+var _waking := WAKE_TIME
+var _swing := 0.0
+var _swing_arc := 0.0
+var _swing_reach := 0.0
+var _busy := 0.0
+var _dash := 0.0
+var _dash_direction := Vector2.ZERO
+var _haste := 0.0
+var _flash := 0.0
+
+
+func _ready() -> void:
+	health = max_health
+	for ability in starting_abilities:
+		state.learn(ability)
+
+
+func _physics_process(delta: float) -> void:
+	_tick(delta)
+	queue_redraw()
+	if health <= 0 or _waking > 0.0:
+		return
+
+	var to_mouse := get_global_mouse_position() - global_position
+	if to_mouse.length() > 1.0 and _swing <= 0.0:
+		_aim = to_mouse.normalized()
+
+	var move := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	velocity = _dash_direction * DASH_SPEED if _dash > 0.0 else move * speed()
+	move_and_slide()
+
+	for i in ActionBarLayout.SLOTS.size():
+		var slot := ActionBarLayout.SLOTS[i]
+		# Combat slots repeat while held. Food and potions are one per press.
+		var pressed: bool = Input.is_action_just_pressed(slot.action)
+		if slot.accepts == ActionBarLayout.Accepts.COMBAT:
+			pressed = Input.is_action_pressed(slot.action)
+		if pressed:
+			use_slot(i, move)
+
+
+func _tick(delta: float) -> void:
+	_waking = maxf(_waking - delta, 0.0)
+	_swing = maxf(_swing - delta, 0.0)
+	_busy = maxf(_busy - delta, 0.0)
+	_dash = maxf(_dash - delta, 0.0)
+	_haste = maxf(_haste - delta, 0.0)
+	_flash = maxf(_flash - delta, 0.0)
+	for id in cooldowns.keys():
+		cooldowns[id] -= delta
+		if cooldowns[id] <= 0.0:
+			cooldowns.erase(id)
+
+
+func speed() -> float:
+	var total := BASE_SPEED + state.bonus_speed()
+	return total * HASTE_MULTIPLIER if _haste > 0.0 else total
+
+
+func use_slot(index: int, move := Vector2.ZERO) -> void:
+	var thing := state.bar[index]
+	if thing == null or cooldowns.has(thing.id):
+		return
+	var used := false
+	if thing is AbilityData:
+		used = _use_ability(thing, move)
+	elif thing.kind == ItemData.Kind.WEAPON:
+		used = _use_weapon(thing)
+	else:
+		used = _use_consumable(thing)
+	if used:
+		cooldowns[thing.id] = thing.cooldown
+
+
+func _use_weapon(item: ItemData) -> bool:
+	if _busy > 0.0 or not state.wield(item):
+		return false
+	_busy = item.cooldown
+	_melee(item, item.reach, item.arc_degrees)
+	return true
+
+
+func _use_ability(ability: AbilityData, move: Vector2) -> bool:
+	match ability.effect:
+		AbilityData.Effect.DASH:
+			_dash = DASH_TIME
+			_dash_direction = move.normalized() if move != Vector2.ZERO else _aim
+			return true
+		AbilityData.Effect.WHIRLWIND:
+			var weapon := state.weapon()
+			if weapon == null:
+				said.emit("Whirlwind needs an equipped weapon.")
+				# A short cooldown stops the message repeating every frame.
+				cooldowns[ability.id] = 1.0
+				return false
+			if _busy > 0.0:
+				return false
+			_busy = 0.3
+			_melee(weapon, weapon.reach + 6.0, 360.0)
+			return true
+		AbilityData.Effect.FIREBOLT:
+			var bolt := Firebolt.new()
+			bolt.direction = _aim
+			bolt.damage = ability.damage
+			bolt.position = position + _aim * 8.0
+			get_parent().add_child(bolt)
+			return true
+	return false
+
+
+func _use_consumable(item: ItemData) -> bool:
+	if item.heal > 0 and item.haste_seconds <= 0.0 and health >= max_health:
+		said.emit("You are already at full health.")
+		return false
+	if not state.consume(item):
+		said.emit("No %s left." % item.display_name)
+		return false
+	if item.heal > 0:
+		health = mini(health + item.heal, max_health)
+		FloatingText.spawn(self, "+%d" % item.heal, Color(0.4, 0.95, 0.45))
+		health_changed.emit()
+	if item.haste_seconds > 0.0:
+		_haste = item.haste_seconds
+	return true
+
+
+func _melee(weapon: ItemData, reach: float, arc: float) -> void:
+	_swing = SWING_TIME
+	_swing_arc = deg_to_rad(arc)
+	_swing_reach = reach
+	for target: Node2D in get_tree().get_nodes_in_group("hittable"):
+		var offset := target.global_position - global_position
+		if offset.length() - target.radius > reach:
+			continue
+		if arc < 360.0 and absf(_aim.angle_to(offset)) > _swing_arc / 2.0:
+			continue
+		if _wall_between(target):
+			continue
+		target.take_hit(weapon.damage, offset.normalized(), weapon.can_dig)
+
+
+func _wall_between(target: Node2D) -> bool:
+	var query := PhysicsRayQueryParameters2D.create(
+			global_position, target.global_position, WORLD_MASK)
+	var hit := get_world_2d().direct_space_state.intersect_ray(query)
+	return not hit.is_empty() and hit.collider != target
+
+
+func take_damage(amount: int) -> void:
+	if health <= 0 or _dash > 0.0:
+		return
+	var taken := maxi(amount - state.total_armor(), 1)
+	health = maxi(health - taken, 0)
+	_flash = 0.15
+	FloatingText.spawn(self, "-%d" % taken, Color(1.0, 0.4, 0.4))
+	health_changed.emit()
+	if health == 0:
+		died.emit()
+
+
+func _draw() -> void:
+	var lying := health <= 0 or _waking > 0.5
+	var skin := Color(0.92, 0.75, 0.6)
+	var shirt := Color(0.25, 0.5, 0.85)
+	if _flash > 0.0:
+		skin = Color(1, 0.5, 0.5)
+		shirt = Color(1, 0.35, 0.35)
+	if lying:
+		draw_rect(Rect2(-8, -3, 5, 6), skin)
+		draw_rect(Rect2(-3, -4, 11, 8), shirt)
+		return
+
+	draw_rect(Rect2(-5, 5, 10, 2), Color(0, 0, 0, 0.3))
+	draw_rect(Rect2(-4, -2, 8, 8), shirt)
+	draw_rect(Rect2(-3, -8, 6, 6), skin)
+	var eyes := roundf(_aim.x)
+	draw_rect(Rect2(-2 + eyes, -6, 1, 2), Color.BLACK)
+	draw_rect(Rect2(1 + eyes, -6, 1, 2), Color.BLACK)
+	var head: ItemData = state.gear.get(ItemData.GearSlot.HEAD)
+	if head != null:
+		draw_rect(Rect2(-4, -9, 8, 3), head.color)
+	var chest: ItemData = state.gear.get(ItemData.GearSlot.CHEST)
+	if chest != null:
+		draw_rect(Rect2(-4, -1, 8, 5), chest.color)
+
+	var angle := _aim.angle()
+	if _swing > 0.0:
+		var progress := 1.0 - _swing / SWING_TIME
+		angle += lerpf(-_swing_arc / 2.0, _swing_arc / 2.0, progress)
+		draw_arc(Vector2.ZERO, _swing_reach - 3.0, _aim.angle() - _swing_arc / 2.0,
+				angle, 16, Color(1, 1, 1, 0.45), 3.0)
+	var weapon := state.weapon()
+	if weapon != null:
+		# Patterns point up, so turn them a quarter to face the aim direction.
+		draw_set_transform(Vector2.from_angle(angle) * 11.0, angle + PI / 2.0)
+		PlaceholderArt.draw(self, weapon, Rect2(-5, -5, 10, 10))
+		draw_set_transform(Vector2.ZERO)

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sword"
+display_name = "Rusty Sword"
+description = "Faster and sharper than a pickaxe. Cannot dig."
+shape = &"sword"
+color = Color(0.8, 0.62, 0.5, 1)
+kind = 0
+gear_slot = 1
+damage = 16
+reach = 26
+arc_degrees = 110
+cooldown = 0.35

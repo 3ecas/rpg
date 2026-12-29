@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"vest"
+display_name = "Padded Vest"
+description = "Thick cloth, slightly mouldy."
+shape = &"vest"
+color = Color(0.45, 0.5, 0.62, 1)
+kind = 1
+gear_slot = 4
+armor = 2

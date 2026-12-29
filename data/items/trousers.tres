@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"trousers"
+display_name = "Worn Trousers"
+description = "Patched at both knees."
+shape = &"trousers"
+color = Color(0.4, 0.45, 0.35, 1)
+kind = 1
+gear_slot = 5
+armor = 1

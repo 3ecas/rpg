@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pickaxe"
+display_name = "Old Pickaxe"
+description = "Heavy and slow, but it breaks rubble."
+shape = &"pickaxe"
+color = Color(0.68, 0.72, 0.78, 1)
+kind = 0
+gear_slot = 1
+damage = 12
+reach = 24
+arc_degrees = 100
+cooldown = 0.5
+can_dig = true

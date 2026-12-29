@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"firebolt"
+display_name = "Firebolt"
+description = "Throw a bolt of fire at the cursor."
+shape = &"firebolt"
+color = Color(1, 0.5, 0.15, 1)
+effect = 2
+cooldown = 1.2
+damage = 18

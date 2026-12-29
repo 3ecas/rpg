@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shield"
+display_name = "Wooden Shield"
+description = "A few planks and a strap."
+shape = &"shield"
+color = Color(0.62, 0.42, 0.24, 1)
+kind = 1
+gear_slot = 2
+armor = 3

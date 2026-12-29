@@ -1,0 +1,186 @@
+class_name CharacterState
+extends RefCounted
+## Everything the character owns: bag, worn gear, known abilities, action bar.
+## The UI only shows this and sends drops here, so all the rules are in one place.
+
+signal changed
+
+const BAG_SIZE := 20
+
+## Where a slot lives. Used by the UI and in drag data.
+enum Place { BAG, GEAR, BAR, ABILITY }
+
+## Each entry is null or {"item": ItemData, "count": int}.
+var bag: Array = []
+## ItemData.GearSlot -> ItemData
+var gear: Dictionary = {}
+## Shortcuts: the item itself stays in the bag or in the gear slot.
+var bar: Array[Usable] = []
+var abilities: Array[AbilityData] = []
+
+
+func _init() -> void:
+	bag.resize(BAG_SIZE)
+	bar.resize(ActionBarLayout.SLOTS.size())
+
+
+## Returns how many did not fit.
+func add_item(item: ItemData, count := 1) -> int:
+	for stack in bag:
+		if count > 0 and stack != null and stack.item == item:
+			var moved := mini(count, item.max_stack - stack.count)
+			stack.count += moved
+			count -= moved
+	for i in bag.size():
+		if count > 0 and bag[i] == null:
+			var moved := mini(count, item.max_stack)
+			bag[i] = {"item": item, "count": moved}
+			count -= moved
+	changed.emit()
+	return count
+
+
+func learn(ability: AbilityData) -> void:
+	if not abilities.has(ability):
+		abilities.append(ability)
+		changed.emit()
+
+
+func count_of(item: ItemData) -> int:
+	var total := 0
+	for stack in bag:
+		if stack != null and stack.item == item:
+			total += stack.count
+	if gear.get(item.gear_slot) == item:
+		total += 1
+	return total
+
+
+func consume(item: ItemData) -> bool:
+	for i in bag.size():
+		if bag[i] != null and bag[i].item == item:
+			bag[i].count -= 1
+			if bag[i].count <= 0:
+				bag[i] = null
+			changed.emit()
+			return true
+	return false
+
+
+## Puts a carried weapon in the weapon slot. False if it is not carried.
+func wield(item: ItemData) -> bool:
+	if weapon() == item:
+		return true
+	for i in bag.size():
+		if bag[i] != null and bag[i].item == item:
+			_swap_gear(i, item.gear_slot)
+			changed.emit()
+			return true
+	return false
+
+
+func weapon() -> ItemData:
+	return gear.get(ItemData.GearSlot.WEAPON)
+
+
+func total_armor() -> int:
+	var total := 0
+	for item: ItemData in gear.values():
+		total += item.armor
+	return total
+
+
+func bonus_speed() -> float:
+	var total := 0.0
+	for item: ItemData in gear.values():
+		total += item.move_speed
+	return total
+
+
+## What is in a slot right now, or null.
+func thing_at(place: Place, index: int) -> Usable:
+	match place:
+		Place.BAG:
+			return bag[index].item if bag[index] != null else null
+		Place.GEAR:
+			return gear.get(index)
+		Place.BAR:
+			return bar[index]
+		Place.ABILITY:
+			return abilities[index] if index < abilities.size() else null
+	return null
+
+
+## `from` is {"place": Place, "index": int}.
+func can_drop(from: Dictionary, place: Place, index: int) -> bool:
+	var thing := thing_at(from.place, from.index)
+	if thing == null:
+		return false
+	match place:
+		Place.BAG:
+			if from.place == Place.GEAR:
+				var there := thing_at(Place.BAG, index) as ItemData
+				return there == null or there.gear_slot == from.index
+			return from.place == Place.BAG
+		Place.GEAR:
+			return from.place == Place.BAG and (thing as ItemData).gear_slot == index
+		Place.BAR:
+			return ActionBarLayout.accepts(index, thing)
+	return false
+
+
+func drop(from: Dictionary, place: Place, index: int) -> void:
+	if not can_drop(from, place, index):
+		return
+	match place:
+		Place.BAG:
+			if from.place == Place.GEAR:
+				_swap_gear(index, from.index)
+			elif from.index != index:
+				_move_in_bag(from.index, index)
+		Place.GEAR:
+			_swap_gear(from.index, index)
+		Place.BAR:
+			_put_on_bar(from, index)
+	changed.emit()
+
+
+func clear_bar(index: int) -> void:
+	bar[index] = null
+	changed.emit()
+
+
+func _move_in_bag(a: int, b: int) -> void:
+	var source: Dictionary = bag[a]
+	if bag[b] != null and bag[b].item == source.item:
+		var moved := mini(source.count, source.item.max_stack - bag[b].count)
+		bag[b].count += moved
+		source.count -= moved
+		if source.count == 0:
+			bag[a] = null
+	else:
+		bag[a] = bag[b]
+		bag[b] = source
+
+
+func _swap_gear(bag_index: int, slot: int) -> void:
+	var worn: ItemData = gear.get(slot)
+	var stack = bag[bag_index]
+	bag[bag_index] = {"item": worn, "count": 1} if worn != null else null
+	if stack != null:
+		gear[slot] = stack.item
+	else:
+		gear.erase(slot)
+
+
+func _put_on_bar(from: Dictionary, index: int) -> void:
+	var thing := thing_at(from.place, from.index)
+	var replaced := bar[index]
+	# One shortcut per thing, so dropping it again moves it.
+	for i in bar.size():
+		if bar[i] == thing:
+			bar[i] = null
+	bar[index] = thing
+	if from.place == Place.BAR and from.index != index and replaced != null \
+			and ActionBarLayout.accepts(from.index, replaced):
+		bar[from.index] = replaced
