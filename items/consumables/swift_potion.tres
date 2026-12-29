@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"swift_potion"
+display_name = "Swift Potion"
+description = "Move faster for a short time."
+shape = &"swift_potion"
+color = Color(0.3, 0.8, 0.9, 1)
+kind = 2
+max_stack = 10
+haste_seconds = 8
+cooldown = 3
