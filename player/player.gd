@@ -183,29 +183,12 @@ func take_damage(amount: int) -> void:
 
 
 func _draw() -> void:
-	var lying := health <= 0 or _waking > 0.5
-	var skin := Color(0.92, 0.75, 0.6)
-	var shirt := Color(0.25, 0.5, 0.85)
+	var color := Color(0.3, 0.55, 0.95)
 	if _flash > 0.0:
-		skin = Color(1, 0.5, 0.5)
-		shirt = Color(1, 0.35, 0.35)
-	if lying:
-		draw_rect(Rect2(-8, -3, 5, 6), skin)
-		draw_rect(Rect2(-3, -4, 11, 8), shirt)
-		return
-
-	draw_rect(Rect2(-5, 5, 10, 2), Color(0, 0, 0, 0.3))
-	draw_rect(Rect2(-4, -2, 8, 8), shirt)
-	draw_rect(Rect2(-3, -8, 6, 6), skin)
-	var eyes := roundf(_aim.x)
-	draw_rect(Rect2(-2 + eyes, -6, 1, 2), Color.BLACK)
-	draw_rect(Rect2(1 + eyes, -6, 1, 2), Color.BLACK)
-	var head: ItemData = state.gear.get(ItemData.GearSlot.HEAD)
-	if head != null:
-		draw_rect(Rect2(-4, -9, 8, 3), head.color)
-	var chest: ItemData = state.gear.get(ItemData.GearSlot.CHEST)
-	if chest != null:
-		draw_rect(Rect2(-4, -1, 8, 5), chest.color)
+		color = Color(1, 0.4, 0.4)
+	elif health <= 0 or _waking > 0.5:
+		color = color.darkened(0.5)
+	draw_circle(Vector2.ZERO, 6.0, color)
 
 	var angle := _aim.angle()
 	if _swing > 0.0:
@@ -216,6 +199,6 @@ func _draw() -> void:
 	var weapon := state.weapon()
 	if weapon != null:
 		# Patterns point up, so turn them a quarter to face the aim direction.
-		draw_set_transform(Vector2.from_angle(angle) * 11.0, angle + PI / 2.0)
+		draw_set_transform(Vector2.from_angle(angle) * 12.0, angle + PI / 2.0)
 		PlaceholderArt.draw(self, weapon, Rect2(-5, -5, 10, 10))
 		draw_set_transform(Vector2.ZERO)

@@ -9,5 +9,4 @@ func touched(_player: Player) -> void:
 
 
 func _draw() -> void:
-	for i in 4:
-		draw_rect(Rect2(-8, -8 + i * 4, 16, 4), Color(0.95, 0.9, 0.6).darkened(i * 0.18))
+	draw_rect(Rect2(-8, -8, 16, 16), Color(0.95, 0.9, 0.5))

@@ -106,23 +106,14 @@ func _draw() -> void:
 		color = Color.WHITE
 	elif _windup > 0.0:
 		color = color.lerp(Color(1, 0.3, 0.1), 0.6)
-	draw_rect(Rect2(-r, r - 1, r * 2, 2), Color(0, 0, 0, 0.3))
 	match type:
 		Type.SLIME:
-			draw_rect(Rect2(-r, -r + 3, r * 2, r * 2 - 3), color)
-			draw_rect(Rect2(-r + 2, -r, r * 2 - 4, 3), color)
+			draw_circle(Vector2.ZERO, r, color)
 		Type.SKELETON:
-			draw_rect(Rect2(-4, -8, 8, 6), color)
-			draw_rect(Rect2(-1, -2, 2, 8), color)
-			draw_rect(Rect2(-5, 0, 10, 2), color)
+			draw_colored_polygon(PackedVector2Array([
+					Vector2(0, -r - 1), Vector2(r + 1, r), Vector2(-r - 1, r)]), color)
 		Type.GUARDIAN:
-			draw_rect(Rect2(-r, -r + 4, r * 2, r * 2 - 4), color)
-			draw_rect(Rect2(-6, -r - 3, 12, 8), color.lightened(0.2))
-			draw_rect(Rect2(-r - 3, -4, 4, 10), color.darkened(0.3))
-			draw_rect(Rect2(r - 1, -4, 4, 10), color.darkened(0.3))
-	var eye_y := -r if type == Type.GUARDIAN else (-6.0 if type == Type.SKELETON else -1.0)
-	draw_rect(Rect2(-3, eye_y, 2, 2), Color.BLACK)
-	draw_rect(Rect2(1, eye_y, 2, 2), Color.BLACK)
+			draw_rect(Rect2(-r, -r, r * 2, r * 2), color)
 
 	if health < max_health:
 		var width := r * 2.0 + 4.0

@@ -29,11 +29,7 @@ func touched(player: Player) -> void:
 
 
 func _draw() -> void:
-	var wood := Color(0.55, 0.35, 0.18)
-	draw_rect(Rect2(-7, -2, 14, 8), wood)
+	var color := Color(0.85, 0.6, 0.2)
 	if items.is_empty() and ability == null:
-		draw_rect(Rect2(-7, -7, 14, 3), wood.darkened(0.3))
-		draw_rect(Rect2(-6, -4, 12, 3), Color(0.1, 0.07, 0.05))
-	else:
-		draw_rect(Rect2(-7, -6, 14, 4), wood.lightened(0.15))
-		draw_rect(Rect2(-1, -3, 3, 4), Color(0.95, 0.8, 0.3))
+		color = color.darkened(0.6)
+	draw_rect(Rect2(-6, -5, 12, 10), color)

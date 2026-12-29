@@ -39,16 +39,7 @@ func open() -> void:
 
 
 func _draw() -> void:
-	if is_gate:
-		draw_rect(Rect2(-8, -8, 16, 16), Color(0.12, 0.1, 0.12))
-		for x in [-7, -3, 1, 5]:
-			draw_rect(Rect2(x, -8, 2, 16), Color(0.6, 0.6, 0.65))
-		draw_rect(Rect2(-8, -2, 16, 2), Color(0.45, 0.45, 0.5))
-		return
-	var stone := Color(0.55, 0.47, 0.4)
-	draw_rect(Rect2(-8, -8, 16, 16), stone.darkened(0.45))
-	draw_rect(Rect2(-7, 0, 7, 7), stone)
-	if hits_left > 1:
-		draw_rect(Rect2(1, 1, 6, 6), stone.lightened(0.1))
-	if hits_left > 2:
-		draw_rect(Rect2(-5, -7, 9, 6), stone.lightened(0.2))
+	var color := Color(0.45, 0.65, 0.7) if is_gate else Color(0.55, 0.42, 0.3)
+	# Rubble shrinks as it is dug away.
+	var side := SIZE if is_gate else SIZE - (3 - hits_left) * 4.0
+	draw_rect(Rect2(-side / 2.0, -side / 2.0, side, side), color)

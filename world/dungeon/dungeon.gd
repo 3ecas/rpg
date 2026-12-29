@@ -23,10 +23,9 @@ func build(player: Player) -> void:
 			var cell := Vector2i(x, y)
 			if _is_wall(cell):
 				if _touches_floor(cell):
-					var face := not _is_wall(cell + Vector2i.DOWN)
-					set_cell(cell, 0, PlaceholderTiles.WALL_FACE if face else PlaceholderTiles.WALL_TOP)
+					set_cell(cell, 0, PlaceholderTiles.WALL)
 			else:
-				set_cell(cell, 0, PlaceholderTiles.FLOOR_B if (x * 7 + y * 13) % 5 == 0 else PlaceholderTiles.FLOOR_A)
+				set_cell(cell, 0, PlaceholderTiles.FLOOR)
 				_spawn(_rows[y][x], map_to_local(cell), player)
 
 

@@ -26,5 +26,4 @@ func _physics_process(delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(-4, -4, 8, 8), Color(1, 0.4, 0.1))
-	draw_rect(Rect2(-2, -2, 4, 4), Color(1, 0.9, 0.4))
+	draw_circle(Vector2.ZERO, RADIUS, Color(1, 0.5, 0.15))

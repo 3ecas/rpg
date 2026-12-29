@@ -23,5 +23,4 @@ func _process(_delta: float) -> void:
 
 func _draw() -> void:
 	var bob := roundf(sin(Time.get_ticks_msec() / 300.0))
-	draw_rect(Rect2(-5, 5, 10, 2), Color(0, 0, 0, 0.3))
-	PlaceholderArt.draw(self, item, Rect2(-6, -7 + bob, 12, 12))
+	PlaceholderArt.draw(self, item, Rect2(-6, -6 + bob, 12, 12))
