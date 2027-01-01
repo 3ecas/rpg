@@ -20,7 +20,7 @@ func _physics_process(delta: float) -> void:
 	global_position = next
 	for target: Node2D in get_tree().get_nodes_in_group("hittable"):
 		if target.global_position.distance_to(global_position) < target.radius + RADIUS:
-			target.take_hit(damage, direction, false)
+			target.take_hit(damage, direction, null)
 			queue_free()
 			return
 

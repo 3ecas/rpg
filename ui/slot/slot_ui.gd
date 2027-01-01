@@ -114,7 +114,7 @@ func _draw_thing(here: Usable, font: Font) -> void:
 	var tint := Color.WHITE if count > 0 else Color(0.4, 0.4, 0.4)
 	PlaceholderArt.draw(self, here, Rect2((size - Vector2(32, 32)) / 2.0, Vector2(32, 32)), tint)
 
-	if here is ItemData and here.kind == ItemData.Kind.CONSUMABLE:
+	if here is ItemData and here.max_stack > 1:
 		var at := Vector2(0, size.y - 6)
 		draw_string_outline(font, at, str(count), HORIZONTAL_ALIGNMENT_RIGHT, size.x - 6, 14, 4, Color.BLACK)
 		draw_string(font, at, str(count), HORIZONTAL_ALIGNMENT_RIGHT, size.x - 6, 14)

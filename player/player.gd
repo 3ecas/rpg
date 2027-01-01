@@ -4,6 +4,7 @@ extends CharacterBody2D
 signal health_changed
 signal died
 signal said(text: String)
+signal station_changed
 
 const BASE_SPEED := 85.0
 const HASTE_MULTIPLIER := 1.5
@@ -21,6 +22,13 @@ var experience := Experience.new()
 var health := 0
 ## Usable.id -> seconds left
 var cooldowns: Dictionary = {}
+## The shop, fire or anvil within reach, or null.
+var station: Station:
+	set(value):
+		station = value
+		station_changed.emit()
+## Enemies leave the player alone here.
+var in_safe_area := false
 
 var _aim := Vector2.RIGHT
 var _waking := WAKE_TIME
@@ -162,7 +170,7 @@ func _melee(weapon: ItemData, reach: float, arc: float) -> void:
 			continue
 		if _wall_between(target):
 			continue
-		target.take_hit(weapon.damage + experience.bonus_damage(), offset.normalized(), weapon.can_dig)
+		target.take_hit(weapon.damage + experience.bonus_damage(), offset.normalized(), weapon)
 
 
 func _wall_between(target: Node2D) -> bool:

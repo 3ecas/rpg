@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"axe"
+display_name = "Old Axe"
+description = "Cuts down trees."
+shape = &"axe"
+color = Color(0.68, 0.72, 0.78, 1)
+kind = 0
+gear_slot = 1
+price = 10
+damage = 12
+reach = 24
+arc_degrees = 100
+cooldown = 0.5
+tool = 1
+tool_power = 1

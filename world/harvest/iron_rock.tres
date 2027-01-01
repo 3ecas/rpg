@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="HarvestData" format=3]
+
+[ext_resource type="Script" path="res://world/harvest/harvest_data.gd" id="1"]
+[ext_resource type="Resource" path="res://items/materials/iron_ore.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+tool = 2
+hint = "Needs a pickaxe"
+hits = 6
+drop = ExtResource("2")
+drop_min = 1
+drop_max = 3
+regrow_seconds = 90.0
+shape = 1
+color = Color(0.75, 0.45, 0.32, 1)
+radius_min = 6.0
+radius_max = 8.0

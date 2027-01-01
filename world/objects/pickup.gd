@@ -4,6 +4,18 @@ extends Trigger
 
 var item: ItemData
 var count := 1
+## Seconds until it disappears. Zero means never.
+var lifetime := 0.0
+
+
+## For loot that appears during play.
+static func drop(parent: Node, what: ItemData, how_many: int, at: Vector2) -> void:
+	var pickup := Pickup.new()
+	pickup.item = what
+	pickup.count = how_many
+	pickup.lifetime = 90.0
+	pickup.position = at
+	parent.add_child.call_deferred(pickup)
 
 
 func touched(player: Player) -> void:
@@ -17,7 +29,11 @@ func touched(player: Player) -> void:
 		player.said.emit("Your inventory is full.")
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if lifetime > 0.0:
+		lifetime -= delta
+		if lifetime <= 0.0:
+			queue_free()
 	queue_redraw()
 
 

@@ -15,3 +15,4 @@ damage = 16
 reach = 26
 arc_degrees = 110
 cooldown = 0.35
+price = 30

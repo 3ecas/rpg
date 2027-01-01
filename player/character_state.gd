@@ -5,7 +5,7 @@ extends RefCounted
 
 signal changed
 
-const BAG_SIZE := 20
+const BAG_SIZE := 30
 
 ## Where a slot lives. Used by the UI and in drag data.
 enum Place { BAG, GEAR, BAR, ABILITY }
@@ -17,6 +17,7 @@ var gear: Dictionary = {}
 ## Shortcuts: the item itself stays in the bag or in the gear slot.
 var bar: Array[Usable] = []
 var abilities: Array[AbilityData] = []
+var coins := 0
 
 
 func _init() -> void:
@@ -47,24 +48,67 @@ func learn(ability: AbilityData) -> void:
 
 
 func count_of(item: ItemData) -> int:
-	var total := 0
-	for stack in bag:
-		if stack != null and stack.item == item:
-			total += stack.count
+	var total := bag_count(item)
 	if gear.get(item.gear_slot) == item:
 		total += 1
 	return total
 
 
+func has_room(item: ItemData, count := 1) -> bool:
+	var room := 0
+	for stack in bag:
+		if stack == null:
+			room += item.max_stack
+		elif stack.item == item:
+			room += item.max_stack - stack.count
+	return room >= count
+
+
+func bag_count(item: ItemData) -> int:
+	var total := 0
+	for stack in bag:
+		if stack != null and stack.item == item:
+			total += stack.count
+	return total
+
+
 func consume(item: ItemData) -> bool:
+	return remove_item(item, 1)
+
+
+## Takes items out of the bag. Takes nothing if there are not enough.
+func remove_item(item: ItemData, count: int) -> bool:
+	if bag_count(item) < count:
+		return false
 	for i in bag.size():
-		if bag[i] != null and bag[i].item == item:
-			bag[i].count -= 1
-			if bag[i].count <= 0:
+		if count > 0 and bag[i] != null and bag[i].item == item:
+			var taken := mini(count, bag[i].count)
+			bag[i].count -= taken
+			count -= taken
+			if bag[i].count == 0:
 				bag[i] = null
-			changed.emit()
-			return true
-	return false
+	changed.emit()
+	return true
+
+
+func add_coins(amount: int) -> void:
+	coins += amount
+	changed.emit()
+
+
+func buy(item: ItemData) -> bool:
+	if coins < item.price or not has_room(item):
+		return false
+	coins -= item.price
+	add_item(item)
+	return true
+
+
+func sell(item: ItemData) -> bool:
+	if not remove_item(item, 1):
+		return false
+	add_coins(item.sell_price())
+	return true
 
 
 ## Puts a carried weapon in the weapon slot. False if it is not carried.

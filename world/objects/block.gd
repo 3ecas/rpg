@@ -23,11 +23,11 @@ func _ready() -> void:
 		add_to_group("hittable")
 
 
-func take_hit(_damage: int, _direction: Vector2, digs: bool) -> void:
-	if not digs:
+func take_hit(_damage: int, _direction: Vector2, weapon: ItemData) -> void:
+	if weapon == null or weapon.tool != ItemData.Tool.PICKAXE:
 		FloatingText.spawn(self, "clink", Color(0.8, 0.8, 0.8))
 		return
-	hits_left -= 1
+	hits_left -= weapon.tool_power
 	queue_redraw()
 	if hits_left <= 0:
 		open()

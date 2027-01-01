@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"iron_plate"
+display_name = "Iron Plate"
+description = "Forged chest armor."
+shape = &"vest"
+color = Color(0.55, 0.75, 0.95, 1)
+kind = 1
+gear_slot = 4
+price = 90
+armor = 6

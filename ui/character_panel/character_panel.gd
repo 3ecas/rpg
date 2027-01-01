@@ -2,7 +2,7 @@ class_name CharacterPanel
 extends PanelContainer
 ## Tab 1: gear on the left, inventory on the right. Tab 2: abilities.
 
-const BAG_COLUMNS := 5
+const BAG_COLUMNS := 6
 ## Rows of the gear grid. NONE is a gap.
 const GEAR_GRID := [
 	[ItemData.GearSlot.NONE, ItemData.GearSlot.HEAD, ItemData.GearSlot.NONE],
@@ -33,12 +33,7 @@ func setup(player: Player) -> void:
 	offset_left = 0
 	offset_right = 0
 	offset_top = 84
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.16, 0.21, 0.97)
-	style.border_color = Color(0.45, 0.42, 0.5)
-	style.set_border_width_all(2)
-	style.set_content_margin_all(14)
-	add_theme_stylebox_override("panel", style)
+	add_theme_stylebox_override("panel", PanelStyle.create())
 
 	tabs = TabContainer.new()
 	tabs.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
@@ -101,7 +96,7 @@ func _column(parent: Control, title: String) -> VBoxContainer:
 	parent.add_child(column)
 	var label := Label.new()
 	label.text = title
-	label.add_theme_color_override("font_color", Color(0.95, 0.85, 0.55))
+	label.add_theme_color_override("font_color", PanelStyle.TITLE_COLOR)
 	column.add_child(label)
 	return column
 
@@ -117,9 +112,9 @@ func _grid(parent: Control, columns: int) -> GridContainer:
 
 func _refresh() -> void:
 	var weapon := _player.state.weapon()
-	_stats.text = "Level %d    Health %d / %d\nDamage %d    Armor %d" % [
+	_stats.text = "Level %d    Health %d / %d\nDamage %d    Armor %d\nCoins %d" % [
 		_player.experience.level, _player.health, _player.max_health,
-		weapon.damage + _player.experience.bonus_damage() if weapon != null else 0, _player.state.total_armor()]
+		weapon.damage + _player.experience.bonus_damage() if weapon != null else 0, _player.state.total_armor(), _player.state.coins]
 
 	# Abilities are only ever added, so add rows for the new ones.
 	for i in range(_ability_list.get_child_count(), _player.state.abilities.size()):

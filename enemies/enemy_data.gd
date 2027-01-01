@@ -16,6 +16,11 @@ enum Shape { CIRCLE, TRIANGLE, SQUARE, DIAMOND }
 @export var sight := 90.0
 @export var knockback := 150.0
 
+@export_group("Loot")
+@export var coins := 1
+@export var drop: ItemData
+@export_range(0.0, 1.0) var drop_chance := 0.0
+
 @export_group("Looks")
 @export var shape := Shape.CIRCLE
 @export var color := Color.WHITE

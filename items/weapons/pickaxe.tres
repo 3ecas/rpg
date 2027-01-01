@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"pickaxe"
 display_name = "Old Pickaxe"
-description = "Heavy and slow, but it breaks rubble."
+description = "Heavy and slow, but it breaks rubble and rocks."
 shape = &"pickaxe"
 color = Color(0.68, 0.72, 0.78, 1)
 kind = 0
@@ -15,4 +15,6 @@ damage = 12
 reach = 24
 arc_degrees = 100
 cooldown = 0.5
-can_dig = true
+tool = 2
+tool_power = 1
+price = 10

@@ -13,3 +13,4 @@ kind = 2
 max_stack = 10
 heal = 50
 cooldown = 3
+price = 15

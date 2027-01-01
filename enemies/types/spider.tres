@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"spider"
+display_name = "Spider"
+level = 3
+experience = 22
+health = 42
+damage = 12
+speed = 55.0
+sight = 100.0
+knockback = 130.0
+coins = 4
+shape = 0
+color = Color(0.12, 0.12, 0.16, 1)
+radius = 6.0

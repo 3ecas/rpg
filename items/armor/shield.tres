@@ -12,3 +12,4 @@ color = Color(0.62, 0.42, 0.24, 1)
 kind = 1
 gear_slot = 2
 armor = 3
+price = 25

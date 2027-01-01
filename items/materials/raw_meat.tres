@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"raw_meat"
+display_name = "Raw Meat"
+description = "Cook it at a fire."
+shape = &"raw_meat"
+color = Color(0.85, 0.4, 0.42, 1)
+kind = 3
+max_stack = 50
+price = 4

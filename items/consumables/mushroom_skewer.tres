@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mushroom_skewer"
+display_name = "Mushroom Skewer"
+description = "Food. Restores health."
+shape = &"skewer"
+color = Color(0.8, 0.6, 0.4, 1)
+kind = 2
+max_stack = 10
+price = 10
+heal = 35
+cooldown = 1

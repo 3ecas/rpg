@@ -16,3 +16,4 @@ knockback = 25.0
 shape = 2
 color = Color(0.7, 0.25, 0.35, 1)
 radius = 11.0
+coins = 25

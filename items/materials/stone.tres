@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"stone"
+display_name = "Stone"
+description = "Broken from rocks with a pickaxe."
+shape = &"stone"
+color = Color(0.6, 0.6, 0.64, 1)
+kind = 3
+max_stack = 50
+price = 2

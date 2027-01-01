@@ -3,6 +3,8 @@ extends CharacterBody2D
 
 signal died
 
+## Further away than this, an enemy with nothing to do rests.
+const REST_DISTANCE := 450.0
 const WINDUP := 0.4
 const ATTACK_COOLDOWN := 0.9
 const START_REACH := 11.0
@@ -31,31 +33,20 @@ func _ready() -> void:
 	var circle := CircleShape2D.new()
 	circle.radius = radius
 	$CollisionShape2D.shape = circle
-	_add_name()
-
-
-func _add_name() -> void:
-	var label := Label.new()
-	label.text = "%s  Lv %d" % [data.display_name, data.level]
-	label.add_theme_font_size_override("font_size", 13)
-	label.add_theme_constant_override("outline_size", 4)
-	label.add_theme_color_override("font_outline_color", Color.BLACK)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	# The camera zooms in 3 times, so this keeps the text sharp.
-	label.scale = Vector2.ONE / 3.0
-	label.size = Vector2(150, 20)
-	label.position = Vector2(-25, -radius - 15)
-	add_child(label)
+	add_child(WorldLabel.create("%s  Lv %d" % [data.display_name, data.level], radius + 9.0))
 
 
 func _physics_process(delta: float) -> void:
+	if _last_seen == Vector2.INF and _knockback == Vector2.ZERO and player != null \
+			and global_position.distance_to(player.global_position) > REST_DISTANCE:
+		return
 	_flash = maxf(_flash - delta, 0.0)
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	_knockback = _knockback.move_toward(Vector2.ZERO, 500.0 * delta)
 	velocity = _knockback
 	queue_redraw()
 
-	if player != null and player.health > 0:
+	if player != null and player.health > 0 and not player.in_safe_area:
 		_think(delta)
 	move_and_slide()
 
@@ -90,7 +81,7 @@ func _can_see_player() -> bool:
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 
-func take_hit(damage: int, direction: Vector2, _digs: bool) -> void:
+func take_hit(damage: int, direction: Vector2, _weapon: ItemData) -> void:
 	if health <= 0:
 		return
 	health -= damage
@@ -103,8 +94,16 @@ func take_hit(damage: int, direction: Vector2, _digs: bool) -> void:
 	if health <= 0:
 		if player != null:
 			player.gain_experience(data.experience)
+			_drop_loot()
 		died.emit()
 		queue_free()
+
+
+func _drop_loot() -> void:
+	player.state.add_coins(data.coins)
+	FloatingText.spawn(self, "+%d coins" % data.coins, Color(1.0, 0.85, 0.35))
+	if data.drop != null and randf() < data.drop_chance:
+		Pickup.drop(get_parent(), data.drop, 1, position)
 
 
 func _draw() -> void:

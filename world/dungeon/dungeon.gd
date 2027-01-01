@@ -1,5 +1,5 @@
 class_name Dungeon
-extends TileMapLayer
+extends WorldArea
 ## Builds the level from dungeon_map.gd and fills it with objects and enemies.
 
 signal rubble_broken
@@ -23,6 +23,8 @@ var _gate: Block
 
 func build(player: Player) -> void:
 	_rows = DungeonMap.MAP.strip_edges().split("\n")
+	area = Rect2i(0, 0, _rows[0].length(), _rows.size())
+	greeting = "Dungeon"
 	tile_set = FlatTiles.create([FLOOR_COLOR, WALL_COLOR], [1])
 	for y in _rows.size():
 		for x in _rows[y].length():
@@ -39,6 +41,7 @@ func _spawn(symbol: String, at: Vector2, player: Player) -> void:
 	match symbol:
 		"P":
 			player.position = at
+			entrance = at
 		"K":
 			_add_pickup(PICKAXE, at)
 		"b":
@@ -69,27 +72,12 @@ func _spawn(symbol: String, at: Vector2, player: Player) -> void:
 			_add(chest, at)
 
 
-func _add(node: Node2D, at: Vector2) -> void:
-	node.position = at
-	add_child(node)
-
-
-func _add_pickup(item: ItemData, at: Vector2) -> void:
-	var pickup := Pickup.new()
-	pickup.item = item
-	_add(pickup, at)
-
-
 func _add_enemy(data: EnemyData, at: Vector2, player: Player) -> Enemy:
 	var enemy: Enemy = ENEMY_SCENE.instantiate()
 	enemy.data = data
 	enemy.player = player
 	_add(enemy, at)
 	return enemy
-
-
-func has_tile(cell: Vector2i) -> bool:
-	return get_cell_source_id(cell) != -1
 
 
 func _is_wall(cell: Vector2i) -> bool:
