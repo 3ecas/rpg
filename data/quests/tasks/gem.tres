@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="QuestTemplate" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_template.gd" id="1_wta22"]
+
+[resource]
+script = ExtResource("1_wta22")
+id = &"gem"
+title = "Something That Shines"
+text = "My daughter marries in spring. I promised her a {target}. I may have promised too much."
+order = 40
+target = &"gem"
+count = 2

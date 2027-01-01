@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_7f7nt"]
+
+[resource]
+script = ExtResource("1_7f7nt")
+effect = 7
+unlock_level = 46
+power = 2.3
+count = 10
+distance = 160.0
+id = &"storm_chain"
+display_name = "Storm Chain"
+description = "Lightning that jumps between ten enemies."
+shape = &"storm_chain"
+color = Color(0.4, 0.8784314, 1, 1)
+cooldown = 7.0

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="QuestTemplate" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_template.gd" id="1_3iyex"]
+
+[resource]
+script = ExtResource("1_3iyex")
+id = &"ore"
+title = "Feed the Forge"
+text = "The forge is cold and the smith is grumpy. Bring some {target} and fix both."
+order = 10
+target = &"ore"
+count = 8

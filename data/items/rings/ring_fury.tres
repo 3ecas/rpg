@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TrinketType" format=3]
+
+[ext_resource type="Script" path="res://items/types/trinket_type.gd" id="1_s353t"]
+
+[resource]
+script = ExtResource("1_s353t")
+slot = 8
+might = 4.0
+critical = 3.0
+id = &"ring_fury"
+name_ending = "Ring of Fury"
+material = &"gem"
+shape = &"ring"
+price = 3.5
+order = 640
+made_at = &"jeweler"
+ingredients = Dictionary[StringName, int]({
+&"gem": 1,
+&"ingot": 2
+})

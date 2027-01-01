@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_fcrxu"]
+[ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_cejco"]
+
+[sub_resource type="Resource" id="Resource_xxdrl"]
+script = ExtResource("2_cejco")
+title = "Winterhall"
+size = 2
+place = Vector2(0.05, 0.3)
+
+[sub_resource type="Resource" id="Resource_jone8"]
+script = ExtResource("2_cejco")
+title = "Icefang Camp"
+place = Vector2(-0.5, -0.05)
+
+[sub_resource type="Resource" id="Resource_p3yhu"]
+script = ExtResource("2_cejco")
+title = "Aurora Point"
+place = Vector2(0.5, -0.25)
+
+[resource]
+script = ExtResource("1_fcrxu")
+id = &"frostreach"
+display_name = "Frostreach"
+levels = Vector2i(48, 53)
+center = Vector2i(480, -1010)
+size = Vector2(470, 280)
+settlements = Array[ExtResource("2_cejco")]([SubResource("Resource_xxdrl"), SubResource("Resource_jone8"), SubResource("Resource_p3yhu")])
+grass = Color(0.8627451, 0.9019608, 0.93333334, 1)
+grass_dark = Color(0.79607844, 0.84705883, 0.89411765, 1)
+road = Color(0.65882355, 0.6901961, 0.7372549, 1)
+rock = Color(0.5411765, 0.59607846, 0.6745098, 1)
+water = Color(0.49803922, 0.70980394, 0.84705883, 1)
+shore = Color(0.9490196, 0.9647059, 0.98039216, 1)
+town = Color(0.72156864, 0.74509805, 0.78431374, 1)
+roof = Color(0.3529412, 0.47843137, 0.6039216, 1)
+wall = Color(0.5568628, 0.6039216, 0.6745098, 1)
+trees = 0.45
+rocks = 0.16
+cliffs = 0.22
+rivers = 0.7
+tree_shape = 1
+material_names = Dictionary[StringName, String]({
+&"cloth": "Winterweave",
+&"essence": "Frost Essence",
+&"fruit": "Snowberry",
+&"gem": "Diamond",
+&"herb": "Icethistle",
+&"hide": "Fur Pelt",
+&"meat": "Mammoth Steak",
+&"metal": "Rimesteel",
+&"stone": "Glacierstone",
+&"wood": "Frostfir"
+})
+material_colors = Dictionary[StringName, Color]({
+&"cloth": Color(0.93333334, 0.9490196, 1, 1),
+&"essence": Color(0.6039216, 0.9098039, 1, 1),
+&"fruit": Color(0.9098039, 0.3529412, 0.47843137, 1),
+&"gem": Color(0.9098039, 0.98039216, 1, 1),
+&"herb": Color(0.47843137, 0.78431374, 0.9411765, 1),
+&"hide": Color(0.84705883, 0.8, 0.7529412, 1),
+&"meat": Color(0.7529412, 0.3529412, 0.3137255, 1),
+&"metal": Color(0.72156864, 0.8784314, 0.9607843, 1),
+&"stone": Color(0.65882355, 0.8156863, 0.9098039, 1),
+&"wood": Color(0.5411765, 0.65882355, 0.6901961, 1)
+})
+item_names = Dictionary[StringName, String]({
+&"dish_feast": "Longnight Feast",
+&"dish_grill": "Mammoth Steak",
+&"dish_pie": "Snowberry Crumble"
+})
+story_title = "The Longest Night"
+story_text = "The sun rose late today. Tomorrow it may not rise. Hrimgar was born from the tenth shard, in a winter that never ended, and he wants that winter for everyone. Our fires will hold for a while. Hurry."
+treasure_name = "Winterborn Greatblade"
+treasure_type = &"greatsword"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NameList" format=3]
+
+[ext_resource type="Script" path="res://npcs/name_list.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+starts = Array[String](["Al", "Bren", "Cor", "Da", "El", "Fen", "Gar", "Hal", "Is", "Jor", "Ka", "Lor", "Mi", "Nor", "Or", "Per", "Quil", "Ros", "Sel", "Tam", "Ul", "Ves", "Wil", "Yr", "Zan"])
+ends = Array[String](["a", "an", "den", "dra", "el", "en", "gar", "ia", "ick", "in", "is", "la", "mir", "na", "o", "ra", "ric", "sa", "ven", "wyn"])
+surnames = Array[String](["Ashdown", "Barrow", "Crane", "Dunmore", "Emberly", "Fairwind", "Greaves", "Holloway", "Ironwood", "Kestrel", "Lark", "Marsh", "Nightingale", "Oakes", "Pike", "Quarry", "Reed", "Stone", "Thatcher", "Vale", "Whitlock", "Yarrow"])
+roles = Array[String](["Guard", "Hunter", "Farmer", "Scholar", "Innkeeper", "Traveler", "Healer", "Miner", "Fisher", "Bard"])

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponType" format=3]
+
+[ext_resource type="Script" path="res://items/types/weapon_type.gd" id="1_2tonl"]
+
+[resource]
+script = ExtResource("1_2tonl")
+damage = 0.7
+spell_power = 0.0
+tool = 2
+id = &"pickaxe"
+name_ending = "Pickaxe"
+material = &"metal"
+shape = &"pickaxe"
+description = "Gathers faster than an older one."
+price = 2.0
+order = 150
+sold_at = Array[StringName]([&"general"])
+made_at = &"smith"
+ingredients = Dictionary[StringName, int]({
+&"ingot": 2,
+&"plank": 2
+})

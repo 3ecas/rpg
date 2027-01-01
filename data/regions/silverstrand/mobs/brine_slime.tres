@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fighter.tres" id="1_7cbxr"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_sbyo5"]
+
+[resource]
+script = ExtResource("2_sbyo5")
+id = &"brine_slime"
+display_name = "Brine Slime"
+role = ExtResource("1_7cbxr")
+order = 20
+color = Color(0.34509805, 0.78039217, 0.8156863, 1)
+loot = Array[StringName]([&"essence"])

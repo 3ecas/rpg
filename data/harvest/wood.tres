@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="HarvestType" format=3]
+
+[ext_resource type="Script" path="res://world/harvest/harvest_type.gd" id="1_iaife"]
+
+[resource]
+script = ExtResource("1_iaife")
+item = &"wood"
+tool = 1
+drop_min = 2
+drop_max = 4
+where = 0
+share = 1.0
+is_tree = true
+radius_min = 8.0
+radius_max = 14.0

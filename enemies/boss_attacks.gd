@@ -3,6 +3,8 @@ extends Node2D
 ## The special attacks of a boss. It goes through its list one by one, and
 ## gets faster when it is hurt. Every attack shows where it will land first.
 
+## Everything _start() knows. Bosses pick from these in their file.
+const NAMES: Array[StringName] = [&"slam", &"nova", &"volley", &"charge", &"summon"]
 const PAUSE := 3.2
 const CHARGE_SPEED := 260.0
 const CHARGE_WARNING := 0.7
@@ -84,7 +86,7 @@ func _summon() -> void:
 	var region := Regions.of_boss(_boss.data)
 	for i in 3:
 		var at := _boss.position + Vector2.from_angle(i * TAU / 3.0 + _next) * (_boss.radius + 16.0)
-		_boss.get_parent().add_child(Enemy.create(region.mobs[i], maxi(_boss.level - 2, 1), at, _boss.player))
+		_boss.get_parent().add_child(Enemy.create(region.mobs[i % region.mobs.size()], maxi(_boss.level - 2, 1), at, _boss.player))
 
 
 func _draw() -> void:

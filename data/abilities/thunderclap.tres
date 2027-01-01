@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_xi8jt"]
+
+[resource]
+script = ExtResource("1_xi8jt")
+effect = 4
+unlock_level = 37
+power = 3.6
+radius = 75.0
+id = &"thunderclap"
+display_name = "Thunderclap"
+description = "Thunder rolls out from where you stand."
+shape = &"thunderclap"
+color = Color(0.6, 0.7019608, 1, 1)
+cooldown = 8.0

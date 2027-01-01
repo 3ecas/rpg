@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_ujmo8"]
+[ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_bjvcn"]
+
+[sub_resource type="Resource" id="Resource_pcso2"]
+script = ExtResource("2_bjvcn")
+title = "Qasira"
+size = 2
+place = Vector2(-0.12, 0)
+
+[sub_resource type="Resource" id="Resource_cpnpx"]
+script = ExtResource("2_bjvcn")
+title = "Mirage Wells"
+place = Vector2(0.45, -0.3)
+
+[sub_resource type="Resource" id="Resource_g1ihj"]
+script = ExtResource("2_bjvcn")
+title = "Bonepost"
+place = Vector2(0.35, 0.45)
+
+[resource]
+script = ExtResource("1_ujmo8")
+id = &"sunscour"
+display_name = "The Sunscour"
+levels = Vector2i(32, 38)
+center = Vector2i(1480, 790)
+size = Vector2(400, 270)
+settlements = Array[ExtResource("2_bjvcn")]([SubResource("Resource_pcso2"), SubResource("Resource_cpnpx"), SubResource("Resource_g1ihj")])
+grass = Color(0.8509804, 0.72156864, 0.44313726, 1)
+grass_dark = Color(0.8, 0.6627451, 0.38431373, 1)
+road = Color(0.72156864, 0.5764706, 0.3529412, 1)
+rock = Color(0.65882355, 0.49411765, 0.3137255, 1)
+water = Color(0.18039216, 0.54901963, 0.6039216, 1)
+shore = Color(0.91764706, 0.8509804, 0.627451, 1)
+town = Color(0.76862746, 0.63529414, 0.41568628, 1)
+roof = Color(0.78039217, 0.49803922, 0.22745098, 1)
+wall = Color(0.7882353, 0.65882355, 0.47058824, 1)
+trees = 0.1
+rocks = 0.14
+cliffs = 0.14
+rivers = 0.1
+tree_shape = 5
+material_names = Dictionary[StringName, String]({
+&"cloth": "Mirage Silk",
+&"essence": "Sun Essence",
+&"fruit": "Sun Dates",
+&"gem": "Topaz",
+&"herb": "Sandrose",
+&"hide": "Sunbaked Hide",
+&"meat": "Camel Hump",
+&"metal": "Sunbrass",
+&"stone": "Glasstone",
+&"wood": "Date Palm"
+})
+material_colors = Dictionary[StringName, Color]({
+&"cloth": Color(0.9607843, 0.9019608, 0.98039216, 1),
+&"essence": Color(1, 0.8901961, 0.41568628, 1),
+&"fruit": Color(0.5411765, 0.2901961, 0.16470589, 1),
+&"gem": Color(1, 0.7882353, 0.22745098, 1),
+&"herb": Color(0.9411765, 0.627451, 0.627451, 1),
+&"hide": Color(0.8156863, 0.627451, 0.3764706, 1),
+&"meat": Color(0.76862746, 0.5411765, 0.3529412, 1),
+&"metal": Color(0.9411765, 0.72156864, 0.2509804, 1),
+&"stone": Color(0.8117647, 0.9098039, 0.8627451, 1),
+&"wood": Color(0.65882355, 0.52156866, 0.3137255, 1)
+})
+item_names = Dictionary[StringName, String]({
+&"dish_feast": "Oasis Banquet",
+&"dish_grill": "Spiced Camel Skewer",
+&"dish_pie": "Honeyed Dates"
+})
+story_title = "The King Who Would Not Burn"
+story_text = "Our grandmothers buried Pharos under a mile of sand, because fire would not take him. The wind has dug him out again. The seventh shard burns in his crown, and every day is hotter than the last."
+treasure_name = "Scepter of the Unburnt"
+treasure_type = &"staff"

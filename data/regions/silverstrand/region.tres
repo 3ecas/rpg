@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_6peqi"]
+[ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_0e65d"]
+
+[sub_resource type="Resource" id="Resource_pln6q"]
+script = ExtResource("2_0e65d")
+title = "Saltmere"
+size = 2
+place = Vector2(0.1, -0.1)
+
+[sub_resource type="Resource" id="Resource_jkvqq"]
+script = ExtResource("2_0e65d")
+title = "Gullwatch"
+place = Vector2(-0.5, 0.05)
+
+[sub_resource type="Resource" id="Resource_ywhqv"]
+script = ExtResource("2_0e65d")
+title = "Pearl Landing"
+size = 1
+place = Vector2(0.56, 0.2)
+
+[resource]
+script = ExtResource("1_6peqi")
+id = &"silverstrand"
+display_name = "Silverstrand"
+levels = Vector2i(11, 16)
+center = Vector2i(330, 560)
+size = Vector2(380, 230)
+settlements = Array[ExtResource("2_0e65d")]([SubResource("Resource_pln6q"), SubResource("Resource_jkvqq"), SubResource("Resource_ywhqv")])
+grass = Color(0.5529412, 0.6509804, 0.36078432, 1)
+grass_dark = Color(0.4862745, 0.59607846, 0.32156864, 1)
+road = Color(0.7607843, 0.65882355, 0.4509804, 1)
+rock = Color(0.6627451, 0.627451, 0.5803922, 1)
+water = Color(0.16470589, 0.47843137, 0.65882355, 1)
+shore = Color(0.9098039, 0.8666667, 0.6901961, 1)
+town = Color(0.7254902, 0.6431373, 0.5019608, 1)
+roof = Color(0.24705882, 0.4862745, 0.59607846, 1)
+wall = Color(0.70980394, 0.6745098, 0.6117647, 1)
+trees = 0.3
+cliffs = 0.08
+rivers = 0.7
+tree_shape = 5
+material_names = Dictionary[StringName, String]({
+&"cloth": "Sailcloth",
+&"essence": "Tide Essence",
+&"fruit": "Sea Grape",
+&"gem": "Pearl",
+&"herb": "Saltmint",
+&"hide": "Scaled Hide",
+&"meat": "Crab Meat",
+&"metal": "Iron",
+&"stone": "Coral Stone",
+&"wood": "Driftpalm"
+})
+material_colors = Dictionary[StringName, Color]({
+&"cloth": Color(0.9019608, 0.9019608, 0.8627451, 1),
+&"essence": Color(0.30980393, 0.7647059, 0.9098039, 1),
+&"fruit": Color(0.48235294, 0.37254903, 0.70980394, 1),
+&"gem": Color(0.9490196, 0.92941177, 0.89411765, 1),
+&"herb": Color(0.43529412, 0.827451, 0.6901961, 1),
+&"hide": Color(0.37254903, 0.6392157, 0.6039216, 1),
+&"meat": Color(0.9411765, 0.5411765, 0.41568628, 1),
+&"metal": Color(0.62352943, 0.6627451, 0.70980394, 1),
+&"stone": Color(0.8862745, 0.654902, 0.6039216, 1),
+&"wood": Color(0.72156864, 0.6039216, 0.44705883, 1)
+})
+item_names = Dictionary[StringName, String]({
+&"dish_feast": "Harbor Chowder",
+&"dish_grill": "Grilled Crab",
+&"dish_pie": "Sea Grape Tart"
+})
+story_title = "The Drowned Captain"
+story_text = "Every ship that left Saltmere this month came back empty. The crew of Captain Undertow sank ten years ago, and now they anchor off our beach at night. He wears the third shard on a chain. End his voyage."
+treasure_name = "Undertow's Fang"
+treasure_type = &"dagger"

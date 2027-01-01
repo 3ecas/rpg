@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fighter.tres" id="1_f43s5"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_uy4uh"]
+
+[resource]
+script = ExtResource("2_uy4uh")
+id = &"slime"
+display_name = "Slime"
+role = ExtResource("1_f43s5")
+color = Color(0.4, 0.9, 0.45, 1)
+loot = Array[StringName]([&"essence"])
+health_times = 0.8
+damage_times = 0.7
+speed_times = 0.869565
+sight_times = 1.052632
+size_times = 0.833333

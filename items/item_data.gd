@@ -1,7 +1,7 @@
 class_name ItemData
 extends Usable
-## One kind of item. Starting gear are .tres files in the folders of items/.
-## Everything that comes in tiers is built by item_catalog.gd.
+## One item. A single item is a file in data/items/, such as the starting gear.
+## Items that exist in every region are made from an ItemType instead.
 
 enum Kind { WEAPON, ARMOR, CONSUMABLE, MATERIAL }
 enum Tool { NONE, AXE, PICKAXE }
@@ -50,8 +50,7 @@ const TOOL_NAMES := {Tool.NONE: "hands", Tool.AXE: "axe", Tool.PICKAXE: "pickaxe
 
 
 func sell_price() -> int:
-	@warning_ignore("integer_division")
-	return maxi(price / 4, 1)
+	return maxi(int(price * Scaling.BALANCE.sell_part), 1)
 
 
 func is_gear() -> bool:
@@ -91,7 +90,7 @@ func facts() -> String:
 func tooltip() -> String:
 	var lines: Array[String] = [display_name]
 	if is_gear():
-		lines.append(Rarity.NAMES[rarity])
+		lines.append(Rarity.of(rarity).display_name)
 	if description != "":
 		lines.append(description)
 	if facts() != "":

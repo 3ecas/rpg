@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fast.tres" id="1_7nvvp"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_kjm5t"]
+
+[resource]
+script = ExtResource("2_kjm5t")
+id = &"shore_snapper"
+display_name = "Shore Snapper"
+role = ExtResource("1_7nvvp")
+order = 40
+shape = 3
+color = Color(0.24313726, 0.6039216, 0.53333336, 1)
+loot = Array[StringName]([&"hide"])

@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_46mtt"]
+[ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_th2w2"]
+
+[sub_resource type="Resource" id="Resource_k1fec"]
+script = ExtResource("2_th2w2")
+title = "Fenwatch"
+size = 1
+place = Vector2(-0.2, -0.3)
+
+[sub_resource type="Resource" id="Resource_mqxms"]
+script = ExtResource("2_th2w2")
+title = "Stiltmarsh"
+place = Vector2(0.4, 0.25)
+
+[sub_resource type="Resource" id="Resource_kjs7v"]
+script = ExtResource("2_th2w2")
+title = "Lanternreed"
+place = Vector2(-0.35, 0.45)
+
+[resource]
+script = ExtResource("1_46mtt")
+id = &"mirefen"
+display_name = "Mirefen"
+levels = Vector2i(16, 21)
+center = Vector2i(950, 560)
+size = Vector2(340, 250)
+settlements = Array[ExtResource("2_th2w2")]([SubResource("Resource_k1fec"), SubResource("Resource_mqxms"), SubResource("Resource_kjs7v")])
+grass = Color(0.29803923, 0.36862746, 0.23529412, 1)
+grass_dark = Color(0.25490198, 0.3254902, 0.21176471, 1)
+road = Color(0.4, 0.3529412, 0.24705882, 1)
+rock = Color(0.34117648, 0.3764706, 0.30980393, 1)
+water = Color(0.22745098, 0.32156864, 0.27450982, 1)
+shore = Color(0.4862745, 0.47843137, 0.33333334, 1)
+town = Color(0.40784314, 0.37254903, 0.2784314, 1)
+roof = Color(0.3372549, 0.3137255, 0.22745098, 1)
+wall = Color(0.3647059, 0.3529412, 0.29803923, 1)
+trees = 0.5
+rocks = 0.08
+cliffs = 0.05
+rivers = 1.0
+material_names = Dictionary[StringName, String]({
+&"cloth": "Reedcloth",
+&"essence": "Mire Essence",
+&"fruit": "Marsh Tuber",
+&"gem": "Swamp Opal",
+&"herb": "Leechroot",
+&"hide": "Slick Hide",
+&"meat": "Toad Leg",
+&"metal": "Blacktin",
+&"stone": "Peatstone",
+&"wood": "Bogwillow"
+})
+material_colors = Dictionary[StringName, Color]({
+&"cloth": Color(0.6392157, 0.64705884, 0.41568628, 1),
+&"essence": Color(0.5411765, 0.79607844, 0.22745098, 1),
+&"fruit": Color(0.70980394, 0.5411765, 0.3529412, 1),
+&"gem": Color(0.47843137, 0.8156863, 0.65882355, 1),
+&"herb": Color(0.627451, 0.2901961, 0.41568628, 1),
+&"hide": Color(0.30980393, 0.41960785, 0.3529412, 1),
+&"meat": Color(0.56078434, 0.6901961, 0.4392157, 1),
+&"metal": Color(0.37254903, 0.4, 0.44705883, 1),
+&"stone": Color(0.36078432, 0.3254902, 0.27450982, 1),
+&"wood": Color(0.4862745, 0.47843137, 0.29803923, 1)
+})
+item_names = Dictionary[StringName, String]({
+&"dish_feast": "Fenwitch Gumbo",
+&"dish_grill": "Toad Leg Skewer",
+&"dish_pie": "Tuber Mash"
+})
+story_title = "Mother of the Mire"
+story_text = "The fen used to dry out every summer. Now it climbs our stilts. Something under the black water is calling it higher. The witches call her Mother Murk, and she sings to the fourth shard. Silence her."
+treasure_name = "Murkmother's Crook"
+treasure_type = &"staff"

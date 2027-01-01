@@ -16,7 +16,6 @@ const START_REACH := 11.0
 const STRIKE_REACH := 20.0
 const SLOWED := 0.35
 const BURN_TICKS := 4
-const ELITE_STRENGTH := 2.2
 
 static var _scene: PackedScene
 
@@ -62,11 +61,11 @@ static func create(from: EnemyData, at_level: int, at: Vector2, target: Player) 
 func _ready() -> void:
 	add_to_group("hittable")
 	_home = position
-	var strength := ELITE_STRENGTH if is_elite else 1.0
+	var strength := Scaling.BALANCE.elite_strength if is_elite else 1.0
 	radius = data.radius * (1.35 if is_elite else 1.0)
 	max_health = maxi(roundi(Scaling.mob_health(level) * data.health * strength), 1)
 	health = max_health
-	damage = roundi(Scaling.mob_damage(level) * data.damage * (1.35 if is_elite else 1.0))
+	damage = roundi(Scaling.mob_damage(level) * data.damage * (Scaling.BALANCE.elite_damage if is_elite else 1.0))
 	var circle := CircleShape2D.new()
 	circle.radius = radius
 	$CollisionShape2D.shape = circle
@@ -85,7 +84,7 @@ func _ready() -> void:
 func _color_label() -> void:
 	var ahead := level - player.experience.level
 	var color := Color.WHITE
-	if data.temper != EnemyData.Temper.HOSTILE:
+	if data.temper != EnemyRole.Temper.HOSTILE:
 		color = Color(0.75, 0.95, 0.7)
 	elif ahead >= 5:
 		color = Color(1.0, 0.35, 0.3)
@@ -127,13 +126,13 @@ func _pace() -> float:
 
 func _think(delta: float) -> void:
 	var offset := player.global_position - global_position
-	if data.temper == EnemyData.Temper.SHY:
+	if data.temper == EnemyRole.Temper.SHY:
 		if offset.length() < data.sight or _provoked:
 			velocity -= offset.normalized() * _pace()
 			if offset.length() > data.sight * 2.0:
 				_provoked = false
 		return
-	if data.temper == EnemyData.Temper.CALM and not _provoked:
+	if data.temper == EnemyRole.Temper.CALM and not _provoked:
 		return
 	if global_position.distance_to(_home) > LEASH:
 		_give_up()
@@ -263,7 +262,7 @@ func _reward() -> void:
 	# Mobs far below the player teach little.
 	var behind := player.experience.level - level - 4
 	var share := clampf(1.0 - behind * 0.15, 0.1, 1.0)
-	var bonus := ELITE_STRENGTH if is_elite else 1.0
+	var bonus := Scaling.BALANCE.elite_strength if is_elite else 1.0
 	player.gain_experience(maxi(roundi(Scaling.mob_experience(level) * data.experience * bonus * share), 1))
 	Loot.drop(self)
 	player.killed.emit(data)

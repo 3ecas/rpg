@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/shy.tres" id="1_7jl54"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_tbvjl"]
+
+[resource]
+script = ExtResource("2_tbvjl")
+id = &"marsh_toad"
+display_name = "Marsh Toad"
+role = ExtResource("1_7jl54")
+color = Color(0.47843137, 0.6039216, 0.2901961, 1)
+loot = Array[StringName]([&"meat", &"hide"])

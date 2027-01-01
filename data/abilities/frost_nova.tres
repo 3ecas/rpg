@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_lvsp5"]
+
+[resource]
+script = ExtResource("1_lvsp5")
+effect = 4
+unlock_level = 25
+power = 2.0
+radius = 85.0
+slow_seconds = 5.0
+id = &"frost_nova"
+display_name = "Frost Nova"
+description = "A wave of cold that stops almost everything."
+shape = &"frost_nova"
+color = Color(0.5019608, 0.9019608, 1, 1)
+cooldown = 10.0

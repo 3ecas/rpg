@@ -4,37 +4,30 @@ Top-down RPG in Godot 4.7, using placeholder shapes for now. One big world, no l
 
 Keys: WASD move, LMB RMB Q E fight, 1 to 4 food and potions, F use or talk, Tab character, M map, P quests.
 
+**To add or tweak something, go to [`data/`](data/README.md).** That folder holds all content, one file per thing. The other folders hold the code that brings it to life.
+
 | Folder | What goes there |
 | --- | --- |
-| `progression/` | The one scale for health, damage, armor, prices and experience, and the rarities |
+| `data/` | Balance, regions, creatures, items, abilities, quests, shops and gathering |
+| `progression/` | How everything grows with level, and the rarities |
 | `player/` | Movement, fighting, casting, gathering, experience, and the bag, gear and bar |
-| `abilities/` | Every ability, and the bolts and blasts they make |
-| `enemies/` | Behaviour, ways to fight, boss attacks and loot. `types/` has the mobs of the starting cave |
-| `items/` | Starting items as files, and `item_catalog.gd`, which builds all tiers of everything else |
-| `crafting/` | Every recipe, by station |
-| `shops/` | What each kind of shop sells |
-| `quests/` | The quests of every region, and the log of the player |
+| `abilities/` | What an ability is, and the bolts and blasts they make |
+| `enemies/` | Behavior, boss attacks and loot |
+| `items/` | What an item is. `types/` has one script per sort of item |
+| `crafting/`, `shops/` | Turn the items' "Where to get it" into recipes and stock |
+| `quests/` | Writes the quests of every region, and the log of the player |
 | `npcs/` | The people of the settlements |
 | `world/` | `world.tscn`, the main scene and the only level scene |
-| `world/regions/` | One file per region: place, colors, towns, materials, mobs, animals, boss and story |
 | `world/generation/` | The functions that shape coasts, rivers, woods, roads and what stands where |
 | `world/streaming/` | Loads the world around the player, and remembers what is gathered or defeated |
-| `world/settlements/` | Streets, houses, walls and shops |
-| `world/dungeon/` | The starting cave |
-| `world/harvest/` | What can be gathered and how |
-| `world/objects/` | Chests, pickups, rubble, stations and standing stones |
+| `world/regions/`, `world/settlements/`, `world/harvest/`, `world/objects/`, `world/dungeon/` | The parts of the world |
 | `ui/` | `hud/`, `map/`, `quests/`, `action_bar/`, `character_panel/`, `slot/`, `windows/` and `screens/` |
-| `shared/` | Small pieces used by several folders |
+| `shared/` | Small pieces used by several folders, such as the loader and the checker for `data/` |
 
-Common changes:
+Changes outside `data/`:
 
-- Balance of the whole game: `progression/scaling.gd`
-- A region's look, mobs, materials or towns: its file in `world/regions/`
-- A new region: add a file there and list it in `regions.gd`
 - A different world: `SEED` in `world/generation/world_map.gd`
-- A new weapon, armor or talisman type: `items/weapons/`, `items/armor/`, `items/talismans/`
-- A new spell: one line in `abilities/spells.gd`
-- Recipes: `crafting/recipe_book.gd`
+- How the player moves: the numbers at the top of `player/player.gd`
 - Developer tab: `world/developer_tools.gd`
 - Action bar slots: `ui/action_bar/action_bar_layout.gd`
 - Keys: Project Settings > Input Map

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/boss.tres" id="1_owbx4"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_ukaq2"]
+
+[resource]
+script = ExtResource("2_ukaq2")
+id = &"vulkhar_the_emberwing"
+display_name = "Vulkhar the Emberwing"
+role = ExtResource("1_owbx4")
+shape = 3
+color = Color(1, 0.2901961, 0.101960786, 1)
+loot = Array[StringName]([&"gem", &"essence"])
+attacks = Array[StringName]([&"nova", &"charge", &"volley", &"slam", &"summon"])

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponType" format=3]
+
+[ext_resource type="Script" path="res://items/types/weapon_type.gd" id="1_phrmv"]
+
+[resource]
+script = ExtResource("1_phrmv")
+damage = 1.75
+reach = 33.0
+arc_degrees = 140.0
+cooldown = 0.66
+id = &"greatsword"
+name_ending = "Greatsword"
+material = &"metal"
+shape = &"greatsword"
+price = 3.0
+order = 210
+sold_at = Array[StringName]([&"weapons"])
+made_at = &"smith"
+ingredients = Dictionary[StringName, int]({
+&"ingot": 5,
+&"plank": 1
+})

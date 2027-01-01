@@ -1,6 +1,6 @@
 class_name HarvestData
 extends Resource
-## One kind of thing to gather from, such as a tree or a rock. See harvests.gd.
+## A thing to gather from in one region, such as its trees. Made by harvests.gd.
 
 @export var tool := ItemData.Tool.AXE
 ## Time to gather with the first tool. Better tools are faster.

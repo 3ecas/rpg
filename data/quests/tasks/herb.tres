@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="QuestTemplate" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_template.gd" id="1_nj5tf"]
+
+[resource]
+script = ExtResource("1_nj5tf")
+id = &"herb"
+title = "A Bitter Remedy"
+text = "There is fever in the house by the wall. I can treat it, if you find me {target}."
+order = 20
+target = &"herb"
+count = 6

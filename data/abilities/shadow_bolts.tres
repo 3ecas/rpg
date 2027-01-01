@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_gj0de"]
+
+[resource]
+script = ExtResource("1_gj0de")
+effect = 3
+unlock_level = 40
+power = 1.2
+count = 5
+spread = 8.0
+pierces = true
+id = &"shadow_bolts"
+display_name = "Shadow Bolts"
+description = "Five dark bolts that pass through enemies."
+shape = &"shadow_bolts"
+color = Color(0.5019608, 0.3019608, 0.7019608, 1)
+cooldown = 4.0

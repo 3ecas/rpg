@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/caster.tres" id="1_o3wm4"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_v1gdd"]
+
+[resource]
+script = ExtResource("2_v1gdd")
+id = &"sporeling"
+display_name = "Sporeling"
+role = ExtResource("1_o3wm4")
+order = 30
+color = Color(0.9137255, 0.7882353, 0.5764706, 1)
+loot = Array[StringName]([&"essence"])

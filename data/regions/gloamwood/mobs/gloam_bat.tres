@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/swarm.tres" id="1_pxvs7"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_pks13"]
+
+[resource]
+script = ExtResource("2_pks13")
+id = &"gloam_bat"
+display_name = "Gloam Bat"
+role = ExtResource("1_pxvs7")
+order = 20
+shape = 1
+color = Color(0.3529412, 0.2901961, 0.47843137, 1)
+loot = Array[StringName]([&"hide"])

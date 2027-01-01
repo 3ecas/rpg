@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TrinketType" format=3]
+
+[ext_resource type="Script" path="res://items/types/trinket_type.gd" id="1_6c3mg"]
+
+[resource]
+script = ExtResource("1_6c3mg")
+move_speed = 9.0
+id = &"talisman_swiftness"
+name_ending = "Talisman of Swiftness"
+material = &"gem"
+shape = &"talisman"
+price = 3.5
+order = 630
+made_at = &"jeweler"
+ingredients = Dictionary[StringName, int]({
+&"essence": 3,
+&"gem": 2,
+&"stone": 2
+})

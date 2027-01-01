@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_t5cfc"]
+[ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_1anbb"]
+
+[sub_resource type="Resource" id="Resource_wrkwa"]
+script = ExtResource("2_1anbb")
+title = "Starfall Bastion"
+size = 2
+place = Vector2(-0.4, 0.25)
+
+[sub_resource type="Resource" id="Resource_p1is5"]
+script = ExtResource("2_1anbb")
+title = "Edge of Silence"
+place = Vector2(0.1, 0.55)
+
+[resource]
+script = ExtResource("1_t5cfc")
+id = &"shattered_crown"
+display_name = "The Shattered Crown"
+levels = Vector2i(58, 60)
+center = Vector2i(1900, -260)
+size = Vector2(330, 380)
+settlements = Array[ExtResource("2_1anbb")]([SubResource("Resource_wrkwa"), SubResource("Resource_p1is5")])
+grass = Color(0.3529412, 0.2901961, 0.47058824, 1)
+grass_dark = Color(0.30588236, 0.2509804, 0.41568628, 1)
+road = Color(0.5411765, 0.47843137, 0.65882355, 1)
+rock = Color(0.22745098, 0.18039216, 0.3529412, 1)
+water = Color(0.16470589, 0.101960786, 0.2901961, 1)
+shore = Color(0.54901963, 0.4862745, 0.72156864, 1)
+town = Color(0.47843137, 0.41568628, 0.59607846, 1)
+roof = Color(0.6901961, 0.5411765, 0.8784314, 1)
+wall = Color(0.41568628, 0.3529412, 0.5647059, 1)
+trees = 0.35
+rocks = 0.24
+cliffs = 0.35
+rivers = 0.6
+tree_shape = 3
+material_names = Dictionary[StringName, String]({
+&"cloth": "Aetherweave",
+&"essence": "Void Essence",
+&"fruit": "Astral Plum",
+&"gem": "Prism Shard",
+&"herb": "Voidbloom",
+&"hide": "Astral Hide",
+&"meat": "Astral Fillet",
+&"metal": "Starmetal",
+&"stone": "Voidstone",
+&"wood": "Starwood"
+})
+material_colors = Dictionary[StringName, Color]({
+&"cloth": Color(0.9098039, 0.8627451, 1, 1),
+&"essence": Color(0.8156863, 0.41568628, 1, 1),
+&"fruit": Color(0.47843137, 0.3529412, 1, 1),
+&"gem": Color(1, 0.6039216, 0.9411765, 1),
+&"herb": Color(0.6901961, 0.2901961, 1, 1),
+&"hide": Color(0.5411765, 0.47843137, 0.78431374, 1),
+&"meat": Color(0.7529412, 0.5411765, 0.84705883, 1),
+&"metal": Color(0.84705883, 0.8156863, 1, 1),
+&"stone": Color(0.2901961, 0.22745098, 0.47843137, 1),
+&"wood": Color(0.6039216, 0.5411765, 0.8784314, 1)
+})
+item_names = Dictionary[StringName, String]({
+&"dish_feast": "The Last Supper",
+&"dish_grill": "Astral Fillet",
+&"dish_pie": "Starplum Tart"
+})
+story_title = "The Hollow Star"
+story_text = "It was never a star. It was a cage. Nyxara fell inside it, and every shard you carry was a bar of her prison. That is why she let you gather them. She is waiting at the crater, and this time nothing will hold her but you."
+treasure_name = "Crown of the Hollow Star"
+treasure_type = &"plate_head"

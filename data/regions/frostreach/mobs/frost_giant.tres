@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/tank.tres" id="1_0mhpt"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_aq5ai"]
+
+[resource]
+script = ExtResource("2_aq5ai")
+id = &"frost_giant"
+display_name = "Frost Giant"
+role = ExtResource("1_0mhpt")
+order = 10
+shape = 2
+color = Color(0.47843137, 0.627451, 0.78431374, 1)
+loot = Array[StringName]([&"essence"])

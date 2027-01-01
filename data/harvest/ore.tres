@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="HarvestType" format=3]
+
+[ext_resource type="Script" path="res://world/harvest/harvest_type.gd" id="1_jherl"]
+
+[resource]
+script = ExtResource("1_jherl")
+item = &"ore"
+tool = 2
+drop_min = 2
+where = 1
+share = 0.35
+order = 20
+shape = 4
+radius_min = 6.0
+radius_max = 8.0

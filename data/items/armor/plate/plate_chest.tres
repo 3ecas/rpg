@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ArmorType" format=3]
+
+[ext_resource type="Script" path="res://items/types/armor_type.gd" id="1_s25v8"]
+[ext_resource type="Resource" path="res://data/items/armor/weights/plate.tres" id="2_fjnw5"]
+
+[resource]
+script = ExtResource("1_s25v8")
+weight = ExtResource("2_fjnw5")
+share = 0.3
+id = &"plate_chest"
+name_ending = "Breastplate"
+material = &"metal"
+shape = &"vest"
+price = 1.7999999999999998
+order = 410
+sold_at = Array[StringName]([&"armor"])
+made_at = &"smith"
+ingredients = Dictionary[StringName, int]({
+&"cloth": 2,
+&"ingot": 6
+})

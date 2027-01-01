@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/caster.tres" id="1_8xnr4"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_n6f3a"]
+
+[resource]
+script = ExtResource("2_n6f3a")
+id = &"rune_keeper"
+display_name = "Rune Keeper"
+role = ExtResource("1_8xnr4")
+order = 40
+shape = 5
+color = Color(0.41568628, 0.65882355, 0.9411765, 1)
+loot = Array[StringName]([&"cloth"])

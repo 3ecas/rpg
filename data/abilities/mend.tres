@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_xy2xp"]
+
+[resource]
+script = ExtResource("1_xy2xp")
+effect = 8
+unlock_level = 3
+power = 0.25
+id = &"mend"
+display_name = "Mend"
+description = "Heal a quarter of your health."
+shape = &"mend"
+color = Color(0.4, 0.9019608, 0.4509804, 1)
+cooldown = 14.0

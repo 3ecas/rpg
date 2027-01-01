@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/caster.tres" id="1_b0my1"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_5txrs"]
+
+[resource]
+script = ExtResource("2_5txrs")
+id = &"flame_zealot"
+display_name = "Flame Zealot"
+role = ExtResource("1_b0my1")
+order = 30
+shape = 5
+color = Color(1, 0.7529412, 0.2901961, 1)
+loot = Array[StringName]([&"cloth"])

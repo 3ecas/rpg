@@ -1,61 +1,63 @@
 class_name Scaling
 ## The one scale for the whole world. Health, damage, armor, prices and rewards
 ## are all a base number times power(level), so everything rises together.
-## Change the balance of the whole game here.
+## The numbers are in data/balance.tres.
 
-const MAX_LEVEL := 60
+const BALANCE: Balance = preload("res://data/balance.tres")
 
 
-## 1 at level 1, about 2.4 at level 10, 8 at level 30 and 22 at level 60.
+static func max_level() -> int:
+	return BALANCE.max_level
+
+
+## With the first numbers: 1 at level 1, 2.4 at level 10, 8 at 30 and 22 at 60.
 static func power(level: float) -> float:
 	var above := maxf(level - 1.0, 0.0)
-	return 1.0 + 0.12 * above + 0.004 * above * above
+	return 1.0 + BALANCE.growth * above + BALANCE.growth_curve * above * above
 
 
 static func player_health(level: int) -> int:
-	return roundi(100.0 * power(level))
+	return roundi(BALANCE.player_health * power(level))
 
 
 ## Damage the player has from levels alone, on top of the weapon.
 static func player_damage(level: int) -> int:
-	return roundi(4.0 * (power(level) - 1.0))
+	return roundi(BALANCE.player_damage * (power(level) - 1.0))
 
 
 static func weapon_damage(level: int) -> float:
-	return 13.0 * power(level)
+	return BALANCE.weapon_damage * power(level)
 
 
 ## Armor of a full set of plate.
 static func armor_set(level: int) -> float:
-	return 32.0 * power(level)
+	return BALANCE.armor_set * power(level)
 
 
 ## The part of a blow that gets through armor.
 static func damage_taken(amount: int, armor: int, attacker_level: int) -> int:
-	return maxi(roundi(amount * (1.0 - armor / (armor + 40.0 * power(attacker_level)))), 1)
+	return maxi(roundi(amount * (1.0 - armor / (armor + BALANCE.armor_softness * power(attacker_level)))), 1)
 
 
-## Gear gets better than plain levels, so mobs get a little extra health.
 static func mob_health(level: int) -> float:
-	return 30.0 * power(level) * (1.0 + 0.02 * (level - 1))
+	return BALANCE.mob_health * power(level) * (1.0 + BALANCE.mob_health_growth * (level - 1))
 
 
 static func mob_damage(level: int) -> float:
-	return 11.0 * power(level)
+	return BALANCE.mob_damage * power(level)
 
 
 static func mob_experience(level: int) -> float:
-	return 12.0 * power(level)
+	return BALANCE.mob_experience * power(level)
 
 
 static func mob_coins(level: int) -> float:
-	return 2.0 * power(level)
+	return BALANCE.mob_coins * power(level)
 
 
-## About 5 kills for the first level and 60 for the last.
 static func experience_needed(level: int) -> int:
-	return roundi(mob_experience(level) * (4.0 + level * 0.95))
+	return roundi(mob_experience(level) * (BALANCE.kills_base + level * BALANCE.kills_per_level))
 
 
 static func price(level: int) -> float:
-	return 12.0 * power(level)
+	return BALANCE.price * power(level)

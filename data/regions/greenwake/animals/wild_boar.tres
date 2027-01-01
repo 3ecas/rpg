@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/calm.tres" id="1_efhrn"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_isebm"]
+
+[resource]
+script = ExtResource("2_isebm")
+id = &"wild_boar"
+display_name = "Wild Boar"
+role = ExtResource("1_efhrn")
+order = 20
+shape = 2
+color = Color(0.5411765, 0.3529412, 0.26666668, 1)
+loot = Array[StringName]([&"meat", &"hide"])

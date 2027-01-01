@@ -14,15 +14,14 @@ var is_shop := false
 var _color := Color.WHITE
 
 
-func setup(from: StringName, in_region: RegionData) -> void:
-	var type: Dictionary = StationTypes.ALL[from]
+func setup(type: StationType, in_region: RegionData) -> void:
 	size = 46.0
-	kind = from
+	kind = type.id
 	region = in_region
 	title = type.title
 	_color = type.color
-	action = type.get("action", "")
-	is_shop = type.get("shop", false)
+	action = type.action
+	is_shop = type.is_shop
 
 
 func _ready() -> void:

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/swarm.tres" id="1_tsadr"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_bhnfs"]
+
+[resource]
+script = ExtResource("2_bhnfs")
+id = &"gulch_rat"
+display_name = "Gulch Rat"
+role = ExtResource("1_tsadr")
+order = 40
+color = Color(0.5411765, 0.41568628, 0.3529412, 1)
+loot = Array[StringName]([&"hide"])

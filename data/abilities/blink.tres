@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_7ru0f"]
+
+[resource]
+script = ExtResource("1_7ru0f")
+effect = 1
+unlock_level = 15
+distance = 130.0
+id = &"blink"
+display_name = "Blink"
+description = "Appear at the mouse, if the way is clear."
+shape = &"blink"
+color = Color(0.8, 0.5019608, 1, 1)
+cooldown = 7.0

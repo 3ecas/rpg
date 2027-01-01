@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ConsumableType" format=3]
+
+[ext_resource type="Script" path="res://items/types/consumable_type.gd" id="1_xcm5i"]
+
+[resource]
+script = ExtResource("1_xcm5i")
+heal = 0.3
+haste_seconds = 12.0
+id = &"dish_pie"
+name_ending = "Pie"
+material = &"fruit"
+shape = &"pie"
+price = 0.35
+order = 810
+made_at = &"cook"
+ingredients = Dictionary[StringName, int]({
+&"fruit": 2
+})

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_a16il"]
+
+[resource]
+script = ExtResource("1_a16il")
+id = &"dash"
+display_name = "Dash"
+description = "Leap in the direction you move. Nothing can hit you meanwhile."
+shape = &"dash"
+color = Color(0.34901962, 0.78039217, 0.9490196, 1)
+cooldown = 2.5

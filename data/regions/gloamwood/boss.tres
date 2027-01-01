@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/boss.tres" id="1_ogfx0"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_ncw0m"]
+
+[resource]
+script = ExtResource("2_ncw0m")
+id = &"the_pale_countess"
+display_name = "The Pale Countess"
+role = ExtResource("1_ogfx0")
+shape = 5
+color = Color(0.8784314, 0.78431374, 0.9411765, 1)
+loot = Array[StringName]([&"gem", &"essence"])
+attacks = Array[StringName]([&"volley", &"nova", &"summon", &"charge"])

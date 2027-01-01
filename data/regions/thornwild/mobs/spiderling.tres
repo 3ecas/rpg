@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/swarm.tres" id="1_cm73d"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_jlhb7"]
+
+[resource]
+script = ExtResource("2_jlhb7")
+id = &"spiderling"
+display_name = "Spiderling"
+role = ExtResource("1_cm73d")
+order = 40
+color = Color(0.33333334, 0.33333334, 0.41568628, 1)
+loot = Array[StringName]([&"essence"])

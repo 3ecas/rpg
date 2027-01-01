@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HarvestType" format=3]
+
+[ext_resource type="Script" path="res://world/harvest/harvest_type.gd" id="1_tipnu"]
+
+[resource]
+script = ExtResource("1_tipnu")
+item = &"fruit"
+order = 50
+radius_min = 3.5
+radius_max = 4.5

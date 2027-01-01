@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="QuestTemplate" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_template.gd" id="1_sm7s6"]
+
+[resource]
+script = ExtResource("1_sm7s6")
+id = &"trouble"
+title = "Trouble with {target}"
+text = "They come closer every night. Thin out the {target} before someone gets hurt."
+goal = 0
+experience = 0.22
+coins = 2.0

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MaterialType" format=3]
+
+[ext_resource type="Script" path="res://items/types/material_type.gd" id="1_odgtc"]
+
+[resource]
+script = ExtResource("1_odgtc")
+id = &"plank"
+name_ending = "Plank"
+material = &"wood"
+shape = &"plank"
+price = 0.3
+order = 20
+made_at = &"workbench"
+ingredients = Dictionary[StringName, int]({
+&"wood": 2
+})

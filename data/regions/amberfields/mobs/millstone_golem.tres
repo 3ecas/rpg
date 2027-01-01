@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/tank.tres" id="1_gwhpx"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_om757"]
+
+[resource]
+script = ExtResource("2_om757")
+id = &"millstone_golem"
+display_name = "Millstone Golem"
+role = ExtResource("1_gwhpx")
+order = 50
+shape = 2
+color = Color(0.627451, 0.59607846, 0.53333336, 1)
+loot = Array[StringName]([&"essence"])

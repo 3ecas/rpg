@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/calm.tres" id="1_u7o7f"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_5iq2l"]
+
+[resource]
+script = ExtResource("2_5iq2l")
+id = &"desert_camel"
+display_name = "Desert Camel"
+role = ExtResource("1_u7o7f")
+shape = 2
+color = Color(0.7882353, 0.6039216, 0.38431373, 1)
+loot = Array[StringName]([&"meat", &"hide"])

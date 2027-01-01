@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/boss.tres" id="1_53y5c"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_g507o"]
+
+[resource]
+script = ExtResource("2_g507o")
+id = &"gorrak_the_scar"
+display_name = "Gorrak the Scar"
+role = ExtResource("1_53y5c")
+shape = 2
+color = Color(0.6039216, 0.18431373, 0.13333334, 1)
+loot = Array[StringName]([&"gem", &"essence"])
+attacks = Array[StringName]([&"charge", &"slam", &"nova"])

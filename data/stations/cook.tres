@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StationType" format=3]
+
+[ext_resource type="Script" path="res://world/settlements/station_type.gd" id="1_4hddr"]
+[ext_resource type="Script" path="res://items/item_data.gd" id="2_ypvkd"]
+
+[resource]
+script = ExtResource("1_4hddr")
+id = &"cook"
+title = "Cooking Fire"
+color = Color(1, 0.5, 0.15, 1)
+action = "Cook"
+order = 70
+in_village = 1
+in_city = 2

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TrinketType" format=3]
+
+[ext_resource type="Script" path="res://items/types/trinket_type.gd" id="1_b3v4a"]
+
+[resource]
+script = ExtResource("1_b3v4a")
+slot = 8
+armor = 0.08
+health = 12.0
+id = &"ring_warding"
+name_ending = "Ring of Warding"
+material = &"gem"
+shape = &"ring"
+price = 3.5
+order = 650
+made_at = &"jeweler"
+ingredients = Dictionary[StringName, int]({
+&"gem": 1,
+&"ingot": 2
+})

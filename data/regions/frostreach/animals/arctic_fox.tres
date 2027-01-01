@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/shy.tres" id="1_rq1gw"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_n0208"]
+
+[resource]
+script = ExtResource("2_n0208")
+id = &"arctic_fox"
+display_name = "Arctic Fox"
+role = ExtResource("1_rq1gw")
+order = 10
+shape = 1
+loot = Array[StringName]([&"meat", &"hide"])

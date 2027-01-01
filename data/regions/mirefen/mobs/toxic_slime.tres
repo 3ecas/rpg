@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fighter.tres" id="1_5dnrx"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_myqmf"]
+
+[resource]
+script = ExtResource("2_myqmf")
+id = &"toxic_slime"
+display_name = "Toxic Slime"
+role = ExtResource("1_5dnrx")
+order = 50
+color = Color(0.6039216, 0.85882354, 0.16470589, 1)
+loot = Array[StringName]([&"essence"])

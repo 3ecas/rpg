@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_cfwxw"]
+
+[resource]
+script = ExtResource("1_cfwxw")
+effect = 7
+unlock_level = 11
+power = 1.4
+count = 5
+distance = 130.0
+id = &"chain_lightning"
+display_name = "Chain Lightning"
+description = "Lightning that jumps between five enemies."
+shape = &"chain_lightning"
+color = Color(0.7019608, 0.8, 1, 1)
+cooldown = 5.0

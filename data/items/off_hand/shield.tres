@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TrinketType" format=3]
+
+[ext_resource type="Script" path="res://items/types/trinket_type.gd" id="1_wxc0a"]
+
+[resource]
+script = ExtResource("1_wxc0a")
+slot = 2
+armor = 0.3
+id = &"shield"
+name_ending = "Shield"
+material = &"metal"
+shape = &"shield"
+price = 2.2
+order = 300
+sold_at = Array[StringName]([&"weapons"])
+made_at = &"smith"
+ingredients = Dictionary[StringName, int]({
+&"ingot": 3,
+&"stone": 4
+})

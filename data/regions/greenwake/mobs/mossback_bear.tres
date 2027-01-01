@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/tank.tres" id="1_2st16"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_cega4"]
+
+[resource]
+script = ExtResource("2_cega4")
+id = &"mossback_bear"
+display_name = "Mossback Bear"
+role = ExtResource("1_2st16")
+order = 60
+shape = 2
+color = Color(0.41960785, 0.2901961, 0.1882353, 1)
+loot = Array[StringName]([&"hide"])

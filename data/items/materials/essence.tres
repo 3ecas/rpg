@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MaterialType" format=3]
+
+[ext_resource type="Script" path="res://items/types/material_type.gd" id="1_2avf0"]
+
+[resource]
+script = ExtResource("1_2avf0")
+id = &"essence"
+material = &"essence"
+shape = &"essence"
+price = 0.5
+order = 120

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyRole" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_role.gd" id="1_psw5q"]
+
+[resource]
+script = ExtResource("1_psw5q")
+is_boss = true
+health = 14.0
+damage = 1.7
+experience = 14.0
+speed = 42.0
+sight = 150.0
+knockback = 0.0
+radius = 17.0
+group = Vector2i(1, 1)

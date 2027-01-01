@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_m2xsv"]
+
+[resource]
+script = ExtResource("1_m2xsv")
+effect = 6
+unlock_level = 49
+power = 1.5
+count = 14
+radius = 30.0
+distance = 200.0
+seconds = 0.5
+slow_seconds = 3.0
+id = &"blizzard"
+display_name = "Blizzard"
+description = "Ice falls around the mouse and slows everything."
+shape = &"blizzard"
+color = Color(0.8, 0.9490196, 1, 1)
+cooldown = 14.0

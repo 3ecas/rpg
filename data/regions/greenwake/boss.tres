@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/boss.tres" id="1_5xe46"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_8cgme"]
+
+[resource]
+script = ExtResource("2_8cgme")
+id = &"old_briarhide"
+display_name = "Old Briarhide"
+role = ExtResource("1_5xe46")
+shape = 4
+color = Color(0.30588236, 0.47843137, 0.20784314, 1)
+loot = Array[StringName]([&"gem", &"essence"])
+attacks = Array[StringName]([&"slam", &"charge", &"summon"])

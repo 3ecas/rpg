@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_wtvwc"]
+[ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_yaej7"]
+
+[sub_resource type="Resource" id="Resource_r1dn8"]
+script = ExtResource("2_yaej7")
+title = "Stonehold"
+size = 2
+place = Vector2(0, 0.3)
+
+[sub_resource type="Resource" id="Resource_wrfib"]
+script = ExtResource("2_yaej7")
+title = "Eagle's Perch"
+place = Vector2(-0.42, -0.3)
+
+[sub_resource type="Resource" id="Resource_uqmwj"]
+script = ExtResource("2_yaej7")
+title = "Deepdelve"
+size = 1
+place = Vector2(0.45, -0.2)
+
+[resource]
+script = ExtResource("1_wtvwc")
+id = &"greyspine"
+display_name = "Greyspine Mountains"
+levels = Vector2i(38, 43)
+center = Vector2i(740, -470)
+size = Vector2(350, 310)
+settlements = Array[ExtResource("2_yaej7")]([SubResource("Resource_r1dn8"), SubResource("Resource_wrfib"), SubResource("Resource_uqmwj")])
+grass = Color(0.43529412, 0.47843137, 0.4, 1)
+grass_dark = Color(0.3882353, 0.43137255, 0.36078432, 1)
+road = Color(0.52156866, 0.47843137, 0.40784314, 1)
+rock = Color(0.33333334, 0.3372549, 0.37254903, 1)
+water = Color(0.22745098, 0.42352942, 0.5803922, 1)
+shore = Color(0.6039216, 0.5921569, 0.54901963, 1)
+town = Color(0.49411765, 0.47843137, 0.45490196, 1)
+roof = Color(0.3529412, 0.39215687, 0.47058824, 1)
+wall = Color(0.43137255, 0.4392157, 0.47058824, 1)
+trees = 0.35
+rocks = 0.28
+cliffs = 0.55
+rivers = 0.35
+tree_shape = 1
+material_names = Dictionary[StringName, String]({
+&"cloth": "Highland Wool",
+&"essence": "Stone Essence",
+&"fruit": "Cave Cap",
+&"gem": "Sapphire",
+&"herb": "Cragmoss",
+&"hide": "Shaggy Hide",
+&"meat": "Ram Shank",
+&"metal": "Deepsteel",
+&"stone": "Granite",
+&"wood": "Stonepine"
+})
+material_colors = Dictionary[StringName, Color]({
+&"cloth": Color(0.8784314, 0.8627451, 0.8156863, 1),
+&"essence": Color(0.65882355, 0.72156864, 0.8156863, 1),
+&"fruit": Color(0.7529412, 0.627451, 0.8156863, 1),
+&"gem": Color(0.18431373, 0.41568628, 0.9098039, 1),
+&"herb": Color(0.5411765, 0.6901961, 0.41568628, 1),
+&"hide": Color(0.5411765, 0.47843137, 0.40784314, 1),
+&"meat": Color(0.72156864, 0.3764706, 0.3529412, 1),
+&"metal": Color(0.43529412, 0.5254902, 0.65882355, 1),
+&"stone": Color(0.56078434, 0.57254905, 0.61960787, 1),
+&"wood": Color(0.41568628, 0.3529412, 0.27450982, 1)
+})
+item_names = Dictionary[StringName, String]({
+&"dish_feast": "Hold Feast",
+&"dish_grill": "Ram Shank Roast",
+&"dish_pie": "Cave Cap Dumplings"
+})
+story_title = "The King Below"
+story_text = "The holds were built to keep something in, not out. King Undermount dug too deep and found the eighth shard, and he has ruled the dark ever since. Hear the hammers? He is digging up. Meet him."
+treasure_name = "Undermount's Bulwark"
+treasure_type = &"shield"

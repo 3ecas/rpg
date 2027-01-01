@@ -27,7 +27,7 @@ static func add_to(world: World) -> void:
 
 static func raise(player: Player, levels: int) -> void:
 	for i in levels:
-		if player.experience.level < Scaling.MAX_LEVEL:
+		if player.experience.level < Scaling.max_level():
 			player.experience.add(player.experience.needed() - player.experience.points)
 
 
@@ -48,5 +48,5 @@ static func fit(player: Player, region: RegionData) -> void:
 
 
 static func give_materials(player: Player, region: RegionData) -> void:
-	for kind in Items.MATERIALS:
+	for kind in Items.material_types():
 		player.state.add_item(Items.tiered(kind, region.tier), 20)

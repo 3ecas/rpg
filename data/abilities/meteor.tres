@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_26x84"]
+
+[resource]
+script = ExtResource("1_26x84")
+effect = 5
+unlock_level = 18
+power = 4.2
+radius = 48.0
+distance = 190.0
+seconds = 0.9
+burn = 1.2
+id = &"meteor"
+display_name = "Meteor"
+description = "A falling rock that crushes and burns an area."
+shape = &"meteor"
+color = Color(1, 0.34901962, 0.14901961, 1)
+cooldown = 9.0

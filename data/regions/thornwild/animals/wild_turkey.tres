@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/shy.tres" id="1_e88dy"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_ir4h7"]
+
+[resource]
+script = ExtResource("2_ir4h7")
+id = &"wild_turkey"
+display_name = "Wild Turkey"
+role = ExtResource("1_e88dy")
+order = 20
+color = Color(0.41568628, 0.2901961, 0.22745098, 1)
+loot = Array[StringName]([&"meat", &"hide"])

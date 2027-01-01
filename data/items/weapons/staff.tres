@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponType" format=3]
+
+[ext_resource type="Script" path="res://items/types/weapon_type.gd" id="1_bkiy5"]
+
+[resource]
+script = ExtResource("1_bkiy5")
+damage = 1.3
+reach = 140.0
+arc_degrees = 0.0
+cooldown = 0.62
+shoots = true
+id = &"staff"
+name_ending = "Staff"
+material = &"wood"
+shape = &"staff"
+price = 3.0
+order = 270
+sold_at = Array[StringName]([&"weapons"])
+made_at = &"workbench"
+ingredients = Dictionary[StringName, int]({
+&"essence": 2,
+&"plank": 4
+})

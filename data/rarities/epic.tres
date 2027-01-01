@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RarityData" format=3]
+
+[ext_resource type="Script" path="res://progression/rarity_data.gd" id="1_3a5dd"]
+
+[resource]
+script = ExtResource("1_3a5dd")
+display_name = "Epic"
+order = 3
+color = Color(0.75, 0.45, 1, 1)
+strength = 1.4
+price = 4.5
+chance = 0.008

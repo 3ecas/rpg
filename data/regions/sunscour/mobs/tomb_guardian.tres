@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/tank.tres" id="1_0ltd1"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_tq82k"]
+
+[resource]
+script = ExtResource("2_tq82k")
+id = &"tomb_guardian"
+display_name = "Tomb Guardian"
+role = ExtResource("1_0ltd1")
+order = 10
+shape = 2
+color = Color(0.7882353, 0.6901961, 0.4392157, 1)
+loot = Array[StringName]([&"essence"])

@@ -153,10 +153,9 @@ func _plan_group(is_animals: bool) -> void:
 		var cell := middle + Vector2i(_random.randi_range(-3, 3), _random.randi_range(-3, 3))
 		if _is_inside(cell) and Ground.is_open(ground_at(cell)):
 			mobs.append([data, clampi(level + _random.randi_range(-1, 0), region.levels.x, region.levels.y), center_of(cell),
-					not is_animals and _random.randf() < 0.04])
+					not is_animals and _random.randf() < Scaling.BALANCE.elite_chance])
 
 
-## The first mobs on a region's list are the weaker ones and live near its towns.
 func _pick_mob(region: RegionData) -> EnemyData:
 	return region.mobs[_random.randi() % region.mobs.size()]
 
@@ -196,18 +195,9 @@ func _plan_resources() -> void:
 
 func _pick_resource(region: RegionData, woods: float) -> HarvestData:
 	if _random.randf() < region.trees * woods:
-		return Harvests.of(region, &"wood")
-	var roll := _random.randf() / region.rocks
-	if roll < 0.55:
-		return Harvests.of(region, &"stone")
-	if roll < 0.9:
-		return Harvests.of(region, &"ore")
-	if roll < 0.95:
-		return Harvests.of(region, &"gem")
-	roll = _random.randf()
-	if roll < 0.02:
-		return Harvests.of(region, &"herb")
-	return Harvests.of(region, &"fruit") if roll < 0.04 else null
+		return Harvests.pick(region, HarvestType.Where.FOREST, 0.0)
+	var found := Harvests.pick(region, HarvestType.Where.ROCKS, _random.randf() / region.rocks)
+	return found if found != null else Harvests.pick(region, HarvestType.Where.OPEN, _random.randf())
 
 
 func _has_room(cell: Vector2i, at: Vector2, radius: float) -> bool:
@@ -231,6 +221,6 @@ func _plan_details() -> void:
 		var region := region_at(cell)
 		var at := center_of(cell) + Vector2(_random.randf_range(-6, 6), _random.randf_range(-6, 6))
 		if _random.randf() < 0.25:
-			details.append([at, 2.0, region.materials.herb[1]])
+			details.append([at, 2.0, region.material_color(&"herb")])
 		else:
 			details.append([at, _random.randf_range(2.0, 4.0), region.grass_dark.darkened(0.18)])

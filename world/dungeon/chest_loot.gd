@@ -4,18 +4,18 @@ class_name ChestLoot
 ## Items are [item, count] pairs.
 const CHESTS := {
 	"1": [
-		[preload("res://items/armor/cap.tres"), 1],
-		[preload("res://items/consumables/health_potion.tres"), 2],
+		[preload("res://data/items/starting/cap.tres"), 1],
+		[preload("res://data/items/starting/health_potion.tres"), 2],
 	],
 	"2": [
-		[preload("res://items/weapons/sword.tres"), 1],
-		[preload("res://items/armor/shield.tres"), 1],
-		[preload("res://items/armor/trousers.tres"), 1],
+		[preload("res://data/items/starting/sword.tres"), 1],
+		[preload("res://data/items/starting/shield.tres"), 1],
+		[preload("res://data/items/starting/trousers.tres"), 1],
 	],
 	"3": [
-		[preload("res://items/armor/vest.tres"), 1],
-		[preload("res://items/armor/boots.tres"), 1],
-		[preload("res://items/consumables/swift_potion.tres"), 1],
+		[preload("res://data/items/starting/vest.tres"), 1],
+		[preload("res://data/items/starting/boots.tres"), 1],
+		[preload("res://data/items/starting/swift_potion.tres"), 1],
 	],
 }
 

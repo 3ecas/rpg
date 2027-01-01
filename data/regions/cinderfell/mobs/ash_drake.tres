@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/tank.tres" id="1_v5m0i"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_yd6hf"]
+
+[resource]
+script = ExtResource("2_yd6hf")
+id = &"ash_drake"
+display_name = "Ash Drake"
+role = ExtResource("1_v5m0i")
+order = 20
+shape = 3
+color = Color(0.5411765, 0.22745098, 0.16470589, 1)
+loot = Array[StringName]([&"hide"])

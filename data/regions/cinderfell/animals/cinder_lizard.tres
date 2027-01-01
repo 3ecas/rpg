@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/shy.tres" id="1_wad3o"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_pfkbd"]
+
+[resource]
+script = ExtResource("2_pfkbd")
+id = &"cinder_lizard"
+display_name = "Cinder Lizard"
+role = ExtResource("1_wad3o")
+shape = 3
+color = Color(0.78431374, 0.41568628, 0.22745098, 1)
+loot = Array[StringName]([&"meat", &"hide"])

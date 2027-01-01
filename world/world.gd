@@ -5,7 +5,7 @@ extends Node2D
 ## screens between regions.
 
 const SETTLEMENT_DISTANCE := 700.0
-const AXE := preload("res://items/weapons/axe.tres")
+const AXE := preload("res://data/items/starting/axe.tres")
 
 var map: WorldMap
 var painter: MapPainter
@@ -32,6 +32,8 @@ func _ready() -> void:
 	Harvests.build()
 	People.build(map)
 	QuestBook.build()
+	if OS.is_debug_build():
+		ContentCheck.report()
 	painter = MapPainter.new(map)
 	dungeon.build(player)
 	streamer.setup(map, dungeon.floor_mask(), player)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="QuestTemplate" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_template.gd" id="1_o48dt"]
+
+[resource]
+script = ExtResource("1_o48dt")
+id = &"for_my_brother"
+title = "For My Brother: {target}"
+text = "He went out to check the traps and met the {target}. Make them pay for it."
+order = 40
+goal = 0
+experience = 0.22
+coins = 2.0

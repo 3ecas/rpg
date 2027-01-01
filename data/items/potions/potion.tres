@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ConsumableType" format=3]
+
+[ext_resource type="Script" path="res://items/types/consumable_type.gd" id="1_m2u3w"]
+
+[resource]
+script = ExtResource("1_m2u3w")
+heal = 0.55
+id = &"potion"
+name_ending = "Healing Draught"
+material = &"herb"
+own_color = Color(0.9, 0.22, 0.28, 1)
+shape = &"health_potion"
+price = 0.5
+order = 700
+sold_at = Array[StringName]([&"general"])
+made_at = &"alchemist"
+ingredients = Dictionary[StringName, int]({
+&"herb": 2
+})

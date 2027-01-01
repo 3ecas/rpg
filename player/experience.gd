@@ -1,6 +1,6 @@
 class_name Experience
 extends RefCounted
-## Level and experience. What a level costs is in progression/scaling.gd.
+## Level and experience. What a level costs is in data/balance.tres.
 
 signal changed
 signal leveled_up(level: int)
@@ -16,10 +16,10 @@ func needed() -> int:
 
 func add(amount: int) -> void:
 	points += amount
-	while points >= needed() and level < Scaling.MAX_LEVEL:
+	while points >= needed() and level < Scaling.max_level():
 		points -= needed()
 		level += 1
 		leveled_up.emit(level)
-	if level == Scaling.MAX_LEVEL:
+	if level == Scaling.max_level():
 		points = 0
 	changed.emit()

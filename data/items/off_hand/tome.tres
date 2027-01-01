@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TrinketType" format=3]
+
+[ext_resource type="Script" path="res://items/types/trinket_type.gd" id="1_715o7"]
+
+[resource]
+script = ExtResource("1_715o7")
+slot = 2
+might = 12.0
+growth = 0.0
+id = &"tome"
+name_ending = "Tome"
+material = &"gem"
+shape = &"tome"
+price = 2.2
+order = 310
+sold_at = Array[StringName]([&"weapons"])
+made_at = &"jeweler"
+ingredients = Dictionary[StringName, int]({
+&"cloth": 3,
+&"essence": 2,
+&"gem": 1
+})

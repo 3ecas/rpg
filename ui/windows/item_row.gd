@@ -15,7 +15,7 @@ static func create(item: ItemData, title: String, details: String, button_text: 
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	text.alignment = BoxContainer.ALIGNMENT_CENTER
 	text.add_theme_constant_override("separation", 0)
-	text.add_child(_line(title, 15, Rarity.COLORS[item.rarity] if item.rarity > 0 else Color.WHITE))
+	text.add_child(_line(title, 15, Rarity.of(item.rarity).color if item.rarity > 0 else Color.WHITE))
 	if details != "":
 		var line := _line(details, 12, Color(0.7, 0.7, 0.77))
 		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

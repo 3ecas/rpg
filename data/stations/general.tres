@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StationType" format=3]
+
+[ext_resource type="Script" path="res://world/settlements/station_type.gd" id="1_78ovm"]
+[ext_resource type="Script" path="res://items/item_data.gd" id="2_pj3pp"]
+[ext_resource type="Resource" path="res://data/items/starting/bread.tres" id="3_24yfw"]
+[ext_resource type="Resource" path="res://data/items/starting/health_potion.tres" id="4_py4ah"]
+[ext_resource type="Resource" path="res://data/items/starting/axe.tres" id="5_05tku"]
+[ext_resource type="Resource" path="res://data/items/starting/pickaxe.tres" id="6_iefj4"]
+
+[resource]
+script = ExtResource("1_78ovm")
+id = &"general"
+title = "General Store"
+color = Color(0.35, 0.75, 0.95, 1)
+is_shop = true
+action = ""
+in_village = 1
+starter_stock = Array[ExtResource("2_pj3pp")]([ExtResource("3_24yfw"), ExtResource("4_py4ah"), ExtResource("5_05tku"), ExtResource("6_iefj4")])

@@ -1,6 +1,6 @@
 class_name Casting
 extends Node2D
-## Carries out the abilities. The numbers are in abilities/spells.gd.
+## Carries out the abilities. The numbers are in data/abilities/.
 
 const LIGHTNING_TIME := 0.2
 

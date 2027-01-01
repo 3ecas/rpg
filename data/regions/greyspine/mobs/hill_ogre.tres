@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fighter.tres" id="1_jo2bj"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_vksi1"]
+
+[resource]
+script = ExtResource("2_vksi1")
+id = &"hill_ogre"
+display_name = "Hill Ogre"
+role = ExtResource("1_jo2bj")
+order = 30
+shape = 2
+color = Color(0.64705884, 0.5411765, 0.3529412, 1)
+loot = Array[StringName]([&"hide"])

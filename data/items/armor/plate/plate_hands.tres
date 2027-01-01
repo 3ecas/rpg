@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ArmorType" format=3]
+
+[ext_resource type="Script" path="res://items/types/armor_type.gd" id="1_jd2tt"]
+[ext_resource type="Resource" path="res://data/items/armor/weights/plate.tres" id="2_tuxfo"]
+
+[resource]
+script = ExtResource("1_jd2tt")
+slot = 7
+weight = ExtResource("2_tuxfo")
+share = 0.14
+id = &"plate_hands"
+name_ending = "Gauntlets"
+material = &"metal"
+shape = &"gloves"
+price = 0.8400000000000001
+order = 430
+sold_at = Array[StringName]([&"armor"])
+made_at = &"smith"
+ingredients = Dictionary[StringName, int]({
+&"cloth": 1,
+&"ingot": 2
+})

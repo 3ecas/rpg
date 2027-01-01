@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fighter.tres" id="1_ophif"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_8m8my"]
+
+[resource]
+script = ExtResource("2_8m8my")
+id = &"poacher"
+display_name = "Poacher"
+role = ExtResource("1_ophif")
+order = 50
+shape = 1
+color = Color(0.64705884, 0.4392157, 0.22745098, 1)
+loot = Array[StringName]([&"hide"])

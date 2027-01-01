@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/shy.tres" id="1_j3l8j"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_nnpk2"]
+
+[resource]
+script = ExtResource("2_nnpk2")
+id = &"soot_crow"
+display_name = "Soot Crow"
+role = ExtResource("1_j3l8j")
+order = 20
+shape = 1
+color = Color(0.12156863, 0.101960786, 0.10980392, 1)
+loot = Array[StringName]([&"meat", &"hide"])

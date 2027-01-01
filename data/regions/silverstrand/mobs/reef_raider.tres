@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fighter.tres" id="1_f6mwf"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_q0rmt"]
+
+[resource]
+script = ExtResource("2_q0rmt")
+id = &"reef_raider"
+display_name = "Reef Raider"
+role = ExtResource("1_f6mwf")
+order = 10
+shape = 1
+color = Color(0.2901961, 0.49803922, 0.64705884, 1)
+loot = Array[StringName]([&"cloth"])

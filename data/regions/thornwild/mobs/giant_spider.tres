@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fighter.tres" id="1_k6b7j"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_xmy76"]
+
+[resource]
+script = ExtResource("2_xmy76")
+id = &"giant_spider"
+display_name = "Giant Spider"
+role = ExtResource("1_k6b7j")
+order = 30
+shape = 4
+color = Color(0.22745098, 0.22745098, 0.2901961, 1)
+loot = Array[StringName]([&"cloth"])

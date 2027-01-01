@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_tldhc"]
+
+[resource]
+script = ExtResource("1_tldhc")
+effect = 3
+unlock_level = 22
+power = 0.35
+count = 5
+spread = 9.0
+burn = 1.6
+id = &"venom_spray"
+display_name = "Venom Spray"
+description = "Five drops of strong poison."
+shape = &"venom_spray"
+color = Color(0.54901963, 0.8509804, 0.14901961, 1)
+cooldown = 5.0

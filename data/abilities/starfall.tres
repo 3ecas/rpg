@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_bojvo"]
+
+[resource]
+script = ExtResource("1_bojvo")
+effect = 6
+unlock_level = 55
+power = 2.6
+count = 12
+radius = 36.0
+distance = 210.0
+seconds = 0.7
+id = &"starfall"
+display_name = "Starfall"
+description = "Twelve stars crash down around the mouse."
+shape = &"starfall"
+color = Color(1, 0.7019608, 0.9490196, 1)
+cooldown = 18.0

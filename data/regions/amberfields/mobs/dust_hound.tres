@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fast.tres" id="1_vae5w"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_b4f61"]
+
+[resource]
+script = ExtResource("2_b4f61")
+id = &"dust_hound"
+display_name = "Dust Hound"
+role = ExtResource("1_vae5w")
+order = 40
+shape = 3
+color = Color(0.78039217, 0.6509804, 0.4745098, 1)
+loot = Array[StringName]([&"hide"])

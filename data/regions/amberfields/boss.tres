@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/boss.tres" id="1_b56o7"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_8snmu"]
+
+[resource]
+script = ExtResource("2_8snmu")
+id = &"the_hollow_reeve"
+display_name = "The Hollow Reeve"
+role = ExtResource("1_b56o7")
+shape = 5
+color = Color(0.8509804, 0.64705884, 0.22745098, 1)
+loot = Array[StringName]([&"gem", &"essence"])
+attacks = Array[StringName]([&"volley", &"summon", &"nova"])

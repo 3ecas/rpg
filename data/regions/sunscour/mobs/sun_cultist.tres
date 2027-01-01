@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/caster.tres" id="1_7rt33"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_4ihsw"]
+
+[resource]
+script = ExtResource("2_4ihsw")
+id = &"sun_cultist"
+display_name = "Sun Cultist"
+role = ExtResource("1_7rt33")
+order = 20
+shape = 5
+color = Color(1, 0.6039216, 0.22745098, 1)
+loot = Array[StringName]([&"cloth"])

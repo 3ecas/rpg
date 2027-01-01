@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ConsumableType" format=3]
+
+[ext_resource type="Script" path="res://items/types/consumable_type.gd" id="1_emu45"]
+
+[resource]
+script = ExtResource("1_emu45")
+haste_seconds = 20.0
+id = &"elixir_haste"
+name_ending = "Elixir of Haste"
+material = &"herb"
+own_color = Color(0.3, 0.8, 0.9, 1)
+shape = &"swift_potion"
+price = 0.6
+order = 710
+sold_at = Array[StringName]([&"general"])
+made_at = &"alchemist"
+ingredients = Dictionary[StringName, int]({
+&"essence": 1,
+&"herb": 2
+})

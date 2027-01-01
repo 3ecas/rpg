@@ -1,7 +1,7 @@
 class_name AbilityData
 extends Usable
-## One ability. All of them are listed in spells.gd. What each effect does
-## lives in player/casting.gd.
+## One ability. Each is a file in data/abilities/. What an effect does lives in
+## player/casting.gd, so a new ability with a known effect needs no code.
 
 enum Effect { DASH, BLINK, WHIRLWIND, BOLT, NOVA, BLAST, RAIN, CHAIN, HEAL, WARD, EMPOWER }
 

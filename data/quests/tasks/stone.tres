@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="QuestTemplate" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_template.gd" id="1_4t76q"]
+
+[resource]
+script = ExtResource("1_4t76q")
+id = &"stone"
+title = "Patching the Wall"
+text = "You could walk a cow through that gap. We need {target} to close it."
+order = 30
+target = &"stone"
+count = 10

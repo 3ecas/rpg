@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_ttrnb"]
+
+[resource]
+script = ExtResource("1_ttrnb")
+effect = 3
+unlock_level = 2
+power = 1.1
+burn = 0.5
+id = &"firebolt"
+display_name = "Firebolt"
+description = "A bolt of fire that leaves a burn."
+shape = &"firebolt"
+color = Color(1, 0.5019608, 0.14901961, 1)
+cooldown = 1.2

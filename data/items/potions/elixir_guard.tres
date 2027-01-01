@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ConsumableType" format=3]
+
+[ext_resource type="Script" path="res://items/types/consumable_type.gd" id="1_sdbu1"]
+
+[resource]
+script = ExtResource("1_sdbu1")
+guard = 20.0
+seconds = 60.0
+id = &"elixir_guard"
+name_ending = "Elixir of Stone"
+material = &"herb"
+own_color = Color(0.65, 0.65, 0.72, 1)
+shape = &"swift_potion"
+price = 0.8
+order = 730
+made_at = &"alchemist"
+ingredients = Dictionary[StringName, int]({
+&"essence": 1,
+&"herb": 2,
+&"stone": 2
+})

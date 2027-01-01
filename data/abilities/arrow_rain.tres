@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_4ie5i"]
+
+[resource]
+script = ExtResource("1_4ie5i")
+effect = 6
+unlock_level = 31
+power = 1.1
+count = 10
+radius = 24.0
+distance = 190.0
+seconds = 0.5
+id = &"arrow_rain"
+display_name = "Arrow Rain"
+description = "Ten volleys fall around the mouse."
+shape = &"arrow_rain"
+color = Color(0.8509804, 0.7490196, 0.5019608, 1)
+cooldown = 11.0

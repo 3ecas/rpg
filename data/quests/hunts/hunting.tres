@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="QuestTemplate" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_template.gd" id="1_vub6v"]
+
+[resource]
+script = ExtResource("1_vub6v")
+id = &"hunting"
+title = "Hunting {target}"
+text = "You look like you can handle yourself. Prove it against the {target}."
+order = 60
+goal = 0
+experience = 0.22
+coins = 2.0

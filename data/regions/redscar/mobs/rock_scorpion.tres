@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fighter.tres" id="1_1eurk"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_kfx5c"]
+
+[resource]
+script = ExtResource("2_kfx5c")
+id = &"rock_scorpion"
+display_name = "Rock Scorpion"
+role = ExtResource("1_1eurk")
+order = 20
+shape = 3
+color = Color(0.70980394, 0.3137255, 0.16470589, 1)
+loot = Array[StringName]([&"essence"])

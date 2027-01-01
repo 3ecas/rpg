@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MaterialType" format=3]
+
+[ext_resource type="Script" path="res://items/types/material_type.gd" id="1_420ha"]
+
+[resource]
+script = ExtResource("1_420ha")
+id = &"gem"
+material = &"gem"
+shape = &"gem"
+price = 1.2
+order = 60

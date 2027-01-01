@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fast.tres" id="1_l1g23"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_b6tk7"]
+
+[resource]
+script = ExtResource("2_b6tk7")
+id = &"vale_wolf"
+display_name = "Vale Wolf"
+role = ExtResource("1_l1g23")
+order = 20
+shape = 3
+color = Color(0.6627451, 0.6784314, 0.73333335, 1)
+loot = Array[StringName]([&"hide"])

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ConsumableType" format=3]
+
+[ext_resource type="Script" path="res://items/types/consumable_type.gd" id="1_qdurh"]
+
+[resource]
+script = ExtResource("1_qdurh")
+might = 20.0
+seconds = 60.0
+id = &"elixir_might"
+name_ending = "Elixir of Might"
+material = &"herb"
+own_color = Color(0.95, 0.55, 0.2, 1)
+shape = &"swift_potion"
+price = 0.8
+order = 720
+made_at = &"alchemist"
+ingredients = Dictionary[StringName, int]({
+&"essence": 1,
+&"herb": 3
+})

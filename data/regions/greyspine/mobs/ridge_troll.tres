@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/tank.tres" id="1_xhbny"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_1vm3w"]
+
+[resource]
+script = ExtResource("2_1vm3w")
+id = &"ridge_troll"
+display_name = "Ridge Troll"
+role = ExtResource("1_xhbny")
+shape = 2
+color = Color(0.41568628, 0.47843137, 0.41568628, 1)
+loot = Array[StringName]([&"hide"])

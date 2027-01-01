@@ -1,73 +1,69 @@
 class_name RegionData
-extends RefCounted
-## One region of the world: its place, looks, creatures, materials and story.
-## Each region has its own file in this folder. Add a new one to regions.gd.
+extends Resource
+## One region of the world: its place, looks, materials and story.
+## Each region is a folder in data/regions/ with this as region.tres, a boss.tres
+## and the folders mobs/ and animals/.
 
-const CIRCLE := EnemyData.Shape.CIRCLE
-const TRIANGLE := EnemyData.Shape.TRIANGLE
-const SQUARE := EnemyData.Shape.SQUARE
-const DIAMOND := EnemyData.Shape.DIAMOND
-const HEXAGON := EnemyData.Shape.HEXAGON
-const STAR := EnemyData.Shape.STAR
+@export var id: StringName
+@export var display_name := ""
+## From and to. Regions are ordered by this.
+@export var levels := Vector2i(1, 6)
 
-var id: StringName
-var display_name := ""
-## Order in the world, from 0. Items of this tier come from here.
-var tier := 0
-var levels := Vector2i(1, 6)
-
+@export_group("Place")
 ## In tiles. The starting cave is at (0, 0). Coasts and borders bend around this.
-var center := Vector2i.ZERO
-var size := Vector2(330, 270)
+@export var center := Vector2i.ZERO
+@export var size := Vector2(330, 270)
+@export var settlements: Array[SettlementPlace] = []
 
-# Colors of the ground.
-var grass := Color.GREEN
-var grass_dark := Color.DARK_GREEN
-var road := Color.BROWN
-var rock := Color.GRAY
-var water := Color(0.16, 0.32, 0.5)
-var shore := Color(0.76, 0.7, 0.5)
-var town := Color(0.5, 0.44, 0.34)
-var roof := Color(0.55, 0.32, 0.26)
-var wall := Color(0.45, 0.42, 0.42)
+@export_group("Colors")
+@export var grass := Color.GREEN
+@export var grass_dark := Color.DARK_GREEN
+@export var road := Color.BROWN
+@export var rock := Color.GRAY
+@export var water := Color(0.16, 0.32, 0.5)
+@export var shore := Color(0.76, 0.7, 0.5)
+@export var town := Color(0.5, 0.44, 0.34)
+@export var roof := Color(0.55, 0.32, 0.26)
+@export var wall := Color(0.45, 0.42, 0.42)
 
-## 0 to 1: how much of the land trees, rocks, cliffs and rivers take.
-var trees := 0.6
-var rocks := 0.12
-var cliffs := 0.15
-var rivers := 0.5
-var tree_shape := CIRCLE
+@export_group("Land")
+## How much of the land each of these takes.
+@export_range(0.0, 1.0, 0.01) var trees := 0.6
+@export_range(0.0, 1.0, 0.01) var rocks := 0.12
+@export_range(0.0, 1.0, 0.01) var cliffs := 0.15
+@export_range(0.0, 1.0, 0.01) var rivers := 0.5
+@export var tree_shape := EnemyData.Shape.CIRCLE
 
-## [name, "village", "town" or "city", place as a part of the region's size]
-var settlements: Array = []
+@export_group("Materials")
+## wood, stone, metal, gem, herb, fruit, meat, hide, cloth and essence.
+@export var material_names: Dictionary[StringName, String] = {}
+@export var material_colors: Dictionary[StringName, Color] = {}
+## Own names for item types here, such as "dish_pie". Others are named after their material.
+@export var item_names: Dictionary[StringName, String] = {}
 
-## wood, stone, metal, gem, herb, fruit, meat, hide, cloth, essence -> [name, color]
-var materials: Dictionary[String, Array] = {}
-## Names of the grilled dish, the pie and the feast.
-var dishes: Array[String] = []
+@export_group("Story")
+@export var story_title := ""
+@export_multiline var story_text := ""
+## The legendary of the boss: its name and the item type it is based on.
+@export var treasure_name := ""
+@export var treasure_type: StringName = &"sword"
 
+## Order in the world, from 0. Filled in by regions.gd, like everything below.
+var tier := 0
 var mobs: Array[EnemyData] = []
 var animals: Array[EnemyData] = []
 var boss: EnemyData
-## [name, type of gear]
-var boss_treasure: Array = []
-## The main story here: [title, what the quest giver says].
-var story: Array = []
 
 
-## Level of gear from here. Worn from a bit past the middle of the region.
+## Level of gear from here. Worn from a bit past the start of the region.
 func gear_level() -> int:
 	return maxi(levels.x + 1, 1)
 
 
-func mob(name: String, role: StringName, shape: EnemyData.Shape, color: Color, loot: StringName) -> void:
-	mobs.append(EnemyRoles.create(name, role, shape, color, [loot] as Array[StringName]))
+func material_name(material: StringName) -> String:
+	return material_names.get(material, "Unknown")
 
 
-func animal(name: String, role: StringName, shape: EnemyData.Shape, color: Color) -> void:
-	animals.append(EnemyRoles.create(name, role, shape, color, [&"meat", &"hide"] as Array[StringName]))
-
-
-func set_boss(name: String, shape: EnemyData.Shape, color: Color, attacks: Array[StringName]) -> void:
-	boss = EnemyRoles.create(name, &"boss", shape, color, [&"gem", &"essence"] as Array[StringName])
-	boss.attacks = attacks
+## Bright pink means the region has no color for it.
+func material_color(material: StringName) -> Color:
+	return material_colors.get(material, Color.MAGENTA)

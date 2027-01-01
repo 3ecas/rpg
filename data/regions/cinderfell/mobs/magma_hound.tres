@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fast.tres" id="1_3sxog"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_eqi25"]
+
+[resource]
+script = ExtResource("2_eqi25")
+id = &"magma_hound"
+display_name = "Magma Hound"
+role = ExtResource("1_3sxog")
+order = 40
+shape = 3
+color = Color(0.8156863, 0.2509804, 0.101960786, 1)
+loot = Array[StringName]([&"hide"])

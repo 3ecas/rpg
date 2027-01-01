@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TrinketType" format=3]
+
+[ext_resource type="Script" path="res://items/types/trinket_type.gd" id="1_sv242"]
+
+[resource]
+script = ExtResource("1_sv242")
+critical = 7.0
+id = &"talisman_precision"
+name_ending = "Talisman of Precision"
+material = &"gem"
+shape = &"talisman"
+price = 3.5
+order = 620
+made_at = &"jeweler"
+ingredients = Dictionary[StringName, int]({
+&"essence": 3,
+&"gem": 2,
+&"stone": 2
+})

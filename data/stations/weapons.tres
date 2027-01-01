@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StationType" format=3]
+
+[ext_resource type="Script" path="res://world/settlements/station_type.gd" id="1_8i6fg"]
+[ext_resource type="Script" path="res://items/item_data.gd" id="2_7lc4q"]
+
+[resource]
+script = ExtResource("1_8i6fg")
+id = &"weapons"
+title = "Weaponsmith"
+color = Color(0.9, 0.4, 0.4, 1)
+is_shop = true
+action = ""
+order = 10

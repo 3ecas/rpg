@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/shy.tres" id="1_3c8ar"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_24nof"]
+
+[resource]
+script = ExtResource("2_24nof")
+id = &"pale_deer"
+display_name = "Pale Deer"
+role = ExtResource("1_3c8ar")
+order = 10
+shape = 3
+color = Color(0.84705883, 0.8156863, 0.8784314, 1)
+loot = Array[StringName]([&"meat", &"hide"])

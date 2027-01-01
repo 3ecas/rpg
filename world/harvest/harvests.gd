@@ -1,48 +1,57 @@
 class_name Harvests
-## What can be gathered in each region, and how each kind looks.
+## Makes what can be gathered in each region from the files in data/harvest/.
 
-## Tool, drops from and to, seconds, radius from and to.
-const KINDS := {
-	&"wood": [ItemData.Tool.AXE, 2, 4, 5.0, 8.0, 14.0],
-	&"stone": [ItemData.Tool.PICKAXE, 2, 4, 5.0, 6.0, 10.0],
-	&"ore": [ItemData.Tool.PICKAXE, 2, 3, 5.0, 6.0, 8.0],
-	&"gem": [ItemData.Tool.PICKAXE, 1, 2, 5.0, 5.0, 6.0],
-	&"herb": [ItemData.Tool.NONE, 1, 3, 5.0, 3.5, 4.5],
-	&"fruit": [ItemData.Tool.NONE, 1, 3, 5.0, 3.5, 4.5],
-}
-
-static var _all: Dictionary[StringName, HarvestData] = {}
+static var _types: Array[HarvestType] = []
+## HarvestType -> the version of each region, by tier.
+static var _all: Dictionary[HarvestType, Array] = {}
 
 
-static func of(region: RegionData, kind: StringName) -> HarvestData:
-	return _all[StringName("%s_%d" % [kind, region.tier])]
+static func types() -> Array[HarvestType]:
+	return _types
+
+
+static func of(region: RegionData, type: HarvestType) -> HarvestData:
+	return _all[type][region.tier]
+
+
+## Picks one for a spot. `roll` is from 0 to 1, and null means the spot stays empty.
+static func pick(region: RegionData, where: HarvestType.Where, roll: float) -> HarvestData:
+	var limit := 0.0
+	for type in _types:
+		if type.where == where:
+			limit += type.share
+			if roll < limit:
+				return of(region, type)
+	return null
 
 
 ## Called once before any thread asks for one.
 static func build() -> void:
-	for region in Regions.all():
-		for kind: StringName in KINDS:
-			var row: Array = KINDS[kind]
-			var data := HarvestData.new()
-			data.tool = row[0]
-			data.drop = Items.tiered(kind, region.tier)
-			data.drop_min = row[1]
-			data.drop_max = row[2]
-			data.seconds = row[3]
-			data.radius_min = row[4]
-			data.radius_max = row[5]
-			data.color = data.drop.color
-			match kind:
-				&"wood":
-					data.shape = region.tree_shape
-					data.color = region.grass_dark.lerp(region.materials.wood[1], 0.25).darkened(0.12)
-					data.trunk = region.materials.wood[1]
-				&"gem":
-					data.shape = EnemyData.Shape.DIAMOND
-				&"herb":
-					data.shape = EnemyData.Shape.STAR
-				&"fruit":
-					data.shape = EnemyData.Shape.CIRCLE
-				_:
-					data.shape = EnemyData.Shape.HEXAGON
-			_all[StringName("%s_%d" % [kind, region.tier])] = data
+	_types.clear()
+	for type: HarvestType in Content.load_all("res://data/harvest"):
+		if Items.find_type(type.item) == null:
+			push_warning("data: %s: there is no item type \"%s\"" % [type.resource_path, type.item])
+			continue
+		_types.append(type)
+		_all[type] = []
+		for region in Regions.all():
+			_all[type].append(_create(type, region))
+
+
+static func _create(type: HarvestType, region: RegionData) -> HarvestData:
+	var data := HarvestData.new()
+	data.tool = type.tool
+	data.drop = Items.tiered(type.item, region.tier)
+	data.drop_min = type.drop_min
+	data.drop_max = type.drop_max
+	data.seconds = type.seconds
+	data.return_seconds = type.return_seconds
+	data.radius_min = type.radius_min
+	data.radius_max = type.radius_max
+	data.shape = type.shape
+	data.color = data.drop.color
+	if type.is_tree:
+		data.shape = region.tree_shape
+		data.color = region.grass_dark.lerp(data.drop.color, 0.25).darkened(0.12)
+		data.trunk = data.drop.color
+	return data

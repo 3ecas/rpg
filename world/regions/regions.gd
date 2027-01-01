@@ -1,30 +1,25 @@
 class_name Regions
-## The list of regions, from the easiest to the hardest.
+## Finds the regions in data/regions/, from the easiest to the hardest.
 
-const FILES: Array[GDScript] = [
-	preload("res://world/regions/greenwake.gd"),
-	preload("res://world/regions/amberfields.gd"),
-	preload("res://world/regions/silverstrand.gd"),
-	preload("res://world/regions/mirefen.gd"),
-	preload("res://world/regions/thornwild.gd"),
-	preload("res://world/regions/redscar.gd"),
-	preload("res://world/regions/sunscour.gd"),
-	preload("res://world/regions/greyspine.gd"),
-	preload("res://world/regions/gloamwood.gd"),
-	preload("res://world/regions/frostreach.gd"),
-	preload("res://world/regions/cinderfell.gd"),
-	preload("res://world/regions/shattered_crown.gd"),
-]
+const FOLDER := "res://data/regions"
 
 static var _all: Array[RegionData] = []
 
 
 static func all() -> Array[RegionData]:
 	if _all.is_empty():
-		for i in FILES.size():
-			var region: RegionData = FILES[i].new()
-			region.tier = i
+		for folder in Content.folders_in(FOLDER):
+			if not ResourceLoader.exists(folder.path_join("region.tres")) or not ResourceLoader.exists(folder.path_join("boss.tres")):
+				push_error("%s needs a region.tres and a boss.tres" % folder)
+				continue
+			var region: RegionData = load(folder.path_join("region.tres"))
+			region.boss = load(folder.path_join("boss.tres"))
+			region.mobs.assign(Content.load_all(folder.path_join("mobs")))
+			region.animals.assign(Content.load_all(folder.path_join("animals")))
 			_all.append(region)
+		_all.sort_custom(func(a: RegionData, b: RegionData) -> bool: return a.levels.x < b.levels.x)
+		for i in _all.size():
+			_all[i].tier = i
 	return _all
 
 

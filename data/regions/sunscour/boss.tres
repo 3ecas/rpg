@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/boss.tres" id="1_xlrjw"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_28coh"]
+
+[resource]
+script = ExtResource("2_28coh")
+id = &"pharos_the_unburnt"
+display_name = "Pharos the Unburnt"
+role = ExtResource("1_xlrjw")
+shape = 5
+color = Color(1, 0.70980394, 0.16470589, 1)
+loot = Array[StringName]([&"gem", &"essence"])
+attacks = Array[StringName]([&"nova", &"volley", &"slam", &"summon"])

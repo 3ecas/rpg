@@ -280,7 +280,7 @@ func can_reach(point: Vector2) -> bool:
 
 
 func gain_experience(amount: int) -> void:
-	if experience.level < Scaling.MAX_LEVEL:
+	if experience.level < Scaling.max_level():
 		FloatingText.spawn(self, "+%d XP" % amount, Color(0.75, 0.6, 1.0))
 	experience.add(amount)
 

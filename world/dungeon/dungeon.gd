@@ -5,12 +5,12 @@ extends TileMapLayer
 signal rubble_broken
 signal gate_opened
 
-const SLIME := preload("res://enemies/types/slime.tres")
-const SKELETON := preload("res://enemies/types/skeleton.tres")
-const GUARDIAN := preload("res://enemies/types/guardian.tres")
-const PICKAXE := preload("res://items/weapons/pickaxe.tres")
-const BREAD := preload("res://items/consumables/bread.tres")
-const HEALTH_POTION := preload("res://items/consumables/health_potion.tres")
+const SLIME := preload("res://data/enemies/cave/slime.tres")
+const SKELETON := preload("res://data/enemies/cave/skeleton.tres")
+const GUARDIAN := preload("res://data/enemies/cave/guardian.tres")
+const PICKAXE := preload("res://data/items/starting/pickaxe.tres")
+const BREAD := preload("res://data/items/starting/bread.tres")
+const HEALTH_POTION := preload("res://data/items/starting/health_potion.tres")
 const FLOOR := Vector2i(0, 0)
 const WALL := Vector2i(1, 0)
 const FLOOR_COLOR := Color(0.22, 0.22, 0.27)

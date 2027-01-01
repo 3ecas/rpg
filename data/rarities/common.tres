@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="RarityData" format=3]
+
+[ext_resource type="Script" path="res://progression/rarity_data.gd" id="1_pu5f5"]
+
+[resource]
+script = ExtResource("1_pu5f5")
+display_name = "Common"
+color = Color(0.8, 0.8, 0.82, 1)

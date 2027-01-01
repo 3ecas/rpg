@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="QuestTemplate" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_template.gd" id="1_ork1e"]
+
+[resource]
+script = ExtResource("1_ork1e")
+id = &"problem"
+title = "The {target} Problem"
+text = "I have tried bells, fire and shouting. Maybe you have better luck with the {target}."
+order = 50
+goal = 0
+experience = 0.22
+coins = 2.0

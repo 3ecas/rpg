@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/boss.tres" id="1_8ji3g"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_8w5da"]
+
+[resource]
+script = ExtResource("2_8w5da")
+id = &"captain_undertow"
+display_name = "Captain Undertow"
+role = ExtResource("1_8ji3g")
+shape = 1
+color = Color(0.18431373, 0.43137255, 0.61960787, 1)
+loot = Array[StringName]([&"gem", &"essence"])
+attacks = Array[StringName]([&"volley", &"charge", &"slam"])

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/calm.tres" id="1_c61ut"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_82vuv"]
+
+[resource]
+script = ExtResource("2_82vuv")
+id = &"astral_stag"
+display_name = "Astral Stag"
+role = ExtResource("1_c61ut")
+shape = 3
+color = Color(0.78431374, 0.72156864, 1, 1)
+loot = Array[StringName]([&"meat", &"hide"])

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_o2cak"]
+
+[resource]
+script = ExtResource("1_o2cak")
+effect = 5
+unlock_level = 58
+power = 13.0
+radius = 95.0
+distance = 200.0
+seconds = 1.4
+id = &"hollow_star"
+display_name = "Hollow Star"
+description = "The last shard. It leaves nothing standing."
+shape = &"hollow_star"
+color = Color(0.9019608, 0.4509804, 1, 1)
+cooldown = 30.0

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponType" format=3]
+
+[ext_resource type="Script" path="res://items/types/weapon_type.gd" id="1_8gos0"]
+
+[resource]
+script = ExtResource("1_8gos0")
+damage = 0.62
+reach = 21.0
+arc_degrees = 80.0
+cooldown = 0.2
+id = &"dagger"
+name_ending = "Dagger"
+material = &"metal"
+shape = &"dagger"
+price = 3.0
+order = 250
+sold_at = Array[StringName]([&"weapons"])
+made_at = &"smith"
+ingredients = Dictionary[StringName, int]({
+&"hide": 1,
+&"ingot": 2
+})

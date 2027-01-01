@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestTemplate" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_template.gd" id="1_ssoon"]
+
+[resource]
+script = ExtResource("1_ssoon")
+id = &"feast"
+title = "A Seat at the Table"
+text = "Nobody here has eaten properly in weeks. Cook us {target}, and there is a place for you too."
+order = 50
+target = &"dish_feast"
+count = 2
+level_offset = 1
+experience = 0.18
+coins = 2.0
+reward = &"elixir_might"

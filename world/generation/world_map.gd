@@ -139,10 +139,10 @@ func _add_site(title: String, kind: Site.Kind, region: RegionData, cell: Vector2
 
 func _place_settlements() -> void:
 	for region in regions:
-		for row: Array in region.settlements:
-			var kind: Site.Kind = {&"village": Site.Kind.VILLAGE, &"town": Site.Kind.TOWN, &"city": Site.Kind.CITY}[row[1]]
-			var wanted := region.center + Vector2i(row[2] * region.size)
-			_add_site(row[0], kind, region, _dry_spot(wanted, region, Site.SIZES[kind]))
+		for settlement in region.settlements:
+			var kind := settlement.kind()
+			var wanted := region.center + Vector2i(settlement.place * region.size)
+			_add_site(settlement.title, kind, region, _dry_spot(wanted, region, Site.SIZES[kind]))
 	_add_site("Cave mouth", Site.Kind.CAVE, regions[0], CAVE_MOUTH)
 
 

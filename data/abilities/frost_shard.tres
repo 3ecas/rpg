@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_rxe2u"]
+
+[resource]
+script = ExtResource("1_rxe2u")
+effect = 3
+unlock_level = 5
+power = 0.7
+count = 3
+slow_seconds = 3.0
+id = &"frost_shard"
+display_name = "Frost Shard"
+description = "Three shards that slow what they hit."
+shape = &"frost_shard"
+color = Color(0.54901963, 0.8509804, 1, 1)
+cooldown = 2.5

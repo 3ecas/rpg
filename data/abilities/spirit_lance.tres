@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_rpc71"]
+
+[resource]
+script = ExtResource("1_rpc71")
+effect = 3
+unlock_level = 28
+power = 2.4
+distance = 230.0
+pierces = true
+id = &"spirit_lance"
+display_name = "Spirit Lance"
+description = "A lance that goes through every enemy."
+shape = &"spirit_lance"
+color = Color(0.9019608, 0.9411765, 1, 1)
+cooldown = 3.5

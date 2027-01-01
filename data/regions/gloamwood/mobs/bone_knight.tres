@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/tank.tres" id="1_7jj5o"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_52rhi"]
+
+[resource]
+script = ExtResource("2_52rhi")
+id = &"bone_knight"
+display_name = "Bone Knight"
+role = ExtResource("1_7jj5o")
+order = 40
+shape = 2
+color = Color(0.84705883, 0.83137256, 0.76862746, 1)
+loot = Array[StringName]([&"essence"])

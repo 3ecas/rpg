@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EnemyRole" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_role.gd" id="1_06ytj"]
+
+[resource]
+script = ExtResource("1_06ytj")
+speed = 46.0
+group = Vector2i(1, 3)

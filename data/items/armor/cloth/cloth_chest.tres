@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ArmorType" format=3]
+
+[ext_resource type="Script" path="res://items/types/armor_type.gd" id="1_gvxhm"]
+[ext_resource type="Resource" path="res://data/items/armor/weights/cloth.tres" id="2_bl3b6"]
+
+[resource]
+script = ExtResource("1_gvxhm")
+weight = ExtResource("2_bl3b6")
+share = 0.3
+id = &"cloth_chest"
+name_ending = "Robe"
+material = &"cloth"
+shape = &"vest"
+price = 1.7999999999999998
+order = 510
+sold_at = Array[StringName]([&"armor"])
+made_at = &"workbench"
+ingredients = Dictionary[StringName, int]({
+&"cloth": 6
+})

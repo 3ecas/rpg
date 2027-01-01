@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ArmorWeight" format=3]
+
+[ext_resource type="Script" path="res://items/types/armor_weight.gd" id="1_fl6kk"]
+
+[resource]
+script = ExtResource("1_fl6kk")
+health = 0.5

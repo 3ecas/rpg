@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_x0b8x"]
+
+[resource]
+script = ExtResource("1_x0b8x")
+effect = 9
+unlock_level = 9
+power = 0.3
+seconds = 10.0
+id = &"stone_ward"
+display_name = "Stone Ward"
+description = "A shield that takes damage equal to 30% of your health."
+shape = &"stone_ward"
+color = Color(0.7019608, 0.72156864, 0.78039217, 1)
+cooldown = 18.0

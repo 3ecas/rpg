@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="QuestTemplate" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_template.gd" id="1_a6aga"]
+
+[resource]
+script = ExtResource("1_a6aga")
+id = &"too_many"
+title = "Too Many {target}"
+text = "One or two we could live with. Now there are {target} behind every tree."
+order = 30
+goal = 0
+experience = 0.22
+coins = 2.0

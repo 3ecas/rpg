@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="QuestTemplate" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_template.gd" id="1_eb1py"]
+
+[resource]
+script = ExtResource("1_eb1py")
+id = &"bounty"
+title = "A Bounty: {target}"
+text = "The notice says it all. Good coin for every one you bring down. The {target} have earned it."
+order = 20
+goal = 0
+experience = 0.22
+coins = 2.0

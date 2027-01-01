@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/boss.tres" id="1_p5jdk"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_c53o5"]
+
+[resource]
+script = ExtResource("2_c53o5")
+id = &"hrimgar_winterborn"
+display_name = "Hrimgar Winterborn"
+role = ExtResource("1_p5jdk")
+shape = 4
+color = Color(0.5411765, 0.84705883, 1, 1)
+loot = Array[StringName]([&"gem", &"essence"])
+attacks = Array[StringName]([&"slam", &"nova", &"volley", &"charge"])

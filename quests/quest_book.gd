@@ -1,25 +1,10 @@
 class_name QuestBook
 ## Writes the quests of every region: a story quest against the boss, hunts for
-## each kind of mob, things to gather, a meal, and a letter to the next region.
-
-const HUNTS: Array[Array] = [
-	["Trouble with %s", "They come closer every night. Thin out the %s before someone gets hurt."],
-	["%s on the Road", "No cart gets through any more. Make the road safe and clear out the %s."],
-	["A Bounty: %s", "The notice says it all. Good coin for every one you bring down. The %s have earned it."],
-	["Too Many %s", "One or two we could live with. Now there are %s behind every tree."],
-	["For My Brother: %s", "He went out to check the traps and met the %s. Make them pay for it."],
-	["The %s Problem", "I have tried bells, fire and shouting. Maybe you have better luck with the %s."],
-	["Hunting %s", "You look like you can handle yourself. Prove it against the %s."],
-]
-const ERRANDS := {
-	&"wood": ["Timber for the Roofs", "The last storm took half the roofs. Any %s you can spare will keep us dry.", 10],
-	&"ore": ["Feed the Forge", "The forge is cold and the smith is grumpy. Bring some %s and fix both.", 8],
-	&"herb": ["A Bitter Remedy", "There is fever in the house by the wall. I can treat it, if you find me %s.", 6],
-	&"stone": ["Patching the Wall", "You could walk a cow through that gap. We need %s to close it.", 10],
-	&"gem": ["Something That Shines", "My daughter marries in spring. I promised her a %s. I may have promised too much.", 2],
-}
+## each kind of mob, the tasks in data/quests/, and a letter to the next region.
 
 static var _all: Dictionary[StringName, Quest] = {}
+static var _hunts: Array[QuestTemplate] = []
+static var _tasks: Array[QuestTemplate] = []
 
 
 static func all() -> Dictionary[StringName, Quest]:
@@ -33,6 +18,8 @@ static func find(id: StringName) -> Quest:
 ## Needs the people first, because every quest belongs to one of them.
 static func build() -> void:
 	_all.clear()
+	_hunts.assign(Content.load_all("res://data/quests/hunts"))
+	_tasks.assign(Content.load_all("res://data/quests/tasks"))
 	for region in Regions.all():
 		_write_region(region)
 
@@ -40,48 +27,31 @@ static func build() -> void:
 static func _write_region(region: RegionData) -> void:
 	var people := People.in_region(region)
 	var elder: Person = people[0]
-	var story := _add(region, "story", region.story[0], region.story[1], region.levels.y, elder)
+	var story := _add(region, "story", region.story_title, region.story_text, region.levels.y, elder)
 	_hunt(story, region.boss, 1)
 	story.is_story = true
 	story.reward = Items.tiered(&"talisman_might", region.tier, Rarity.RARE)
 	_set_rewards(story, 0.6, 12.0)
 	if region.tier > 0:
-		story.after = [StringName("letter_%d" % (region.tier - 1))]
+		story.after = [StringName("letter_%s" % Regions.all()[region.tier - 1].id)]
 		# Skipping ahead is fine too, but the story should be read in order.
 		story.text += " They say you carry %d of the twelve shards already." % region.tier
 
 	var next := 1
 	for i in region.mobs.size():
 		var mob := region.mobs[i]
-		var lines: Array = HUNTS[(i + region.tier) % HUNTS.size()]
+		var words := _hunts[(i + region.tier) % _hunts.size()]
 		var name := _plural(mob.display_name)
 		var level := mini(region.levels.x + roundi(i * 0.8), region.levels.y)
-		var hunt := _add(region, "hunt_%d" % i, lines[0] % name, lines[1] % name, level, people[next % people.size()])
+		var hunt := _add(region, "hunt_%s" % mob.id, words.write_title(name), words.write_text(name), level, people[next % people.size()])
 		_hunt(hunt, mob, 12 if mob.group.y > 3 else 4 if mob.health > 1.5 else 7)
 		if i % 2 == 0:
 			hunt.reward = _gift(region, i)
-		_set_rewards(hunt, 0.22, 2.0)
+		_set_rewards(hunt, words.experience, words.coins)
 		next += 1
-	for kind: StringName in ERRANDS:
-		var row: Array = ERRANDS[kind]
-		var item := Items.tiered(kind, region.tier)
-		var errand := _add(region, String(kind), row[0], row[1] % item.display_name, region.levels.x, people[next % people.size()])
-		errand.goal = Quest.Goal.COLLECT
-		errand.target = item.id
-		errand.target_name = item.display_name
-		errand.count = row[2]
-		_set_rewards(errand, 0.16, 2.5)
-		next += 1
-	var meal := Items.tiered(&"dish_feast", region.tier)
-	var cooking := _add(region, "feast", "A Seat at the Table", "Nobody here has eaten properly in weeks. Cook us %s, and there is a place for you too."
-			% meal.display_name, region.levels.x + 1, people[next % people.size()])
-	cooking.goal = Quest.Goal.COLLECT
-	cooking.target = meal.id
-	cooking.target_name = meal.display_name
-	cooking.count = 2
-	cooking.reward = Items.tiered(&"elixir_might", region.tier)
-	_set_rewards(cooking, 0.18, 2.0)
-
+	for task in _tasks:
+		if task.fits(region) and _write_task(region, task, people[next % people.size()]):
+			next += 1
 	if region.tier + 1 < Regions.all().size():
 		var beyond: RegionData = Regions.all()[region.tier + 1]
 		var friend: Person = People.in_region(beyond)[0]
@@ -97,9 +67,31 @@ static func _write_region(region: RegionData) -> void:
 		_set_rewards(letter, 0.25, 4.0)
 
 
+## Returns false when the region does not have what the task asks for.
+static func _write_task(region: RegionData, task: QuestTemplate, giver: Person) -> bool:
+	var item := Items.tiered(task.target, region.tier) if task.goal == Quest.Goal.COLLECT else null
+	var creatures := (region.mobs + region.animals).filter(func(each: EnemyData) -> bool: return each.id == task.target)
+	if item == null and creatures.is_empty():
+		return false
+	var name: String = item.display_name if item != null else _plural(creatures[0].display_name)
+	var level := mini(region.levels.x + task.level_offset, region.levels.y)
+	var quest := _add(region, String(task.id), task.write_title(name), task.write_text(name), level, giver)
+	if item != null:
+		quest.goal = Quest.Goal.COLLECT
+		quest.target = item.id
+		quest.target_name = name
+		quest.count = task.count
+	else:
+		_hunt(quest, creatures[0], task.count)
+	if task.reward != &"":
+		quest.reward = Items.tiered(task.reward, region.tier)
+	_set_rewards(quest, task.experience, task.coins)
+	return true
+
+
 static func _add(region: RegionData, name: String, title: String, text: String, level: int, giver: Person) -> Quest:
 	var quest := Quest.new()
-	quest.id = StringName("%s_%d" % [name, region.tier])
+	quest.id = StringName("%s_%s" % [name, region.id])
 	quest.title = title
 	quest.text = text
 	quest.region = region

@@ -94,7 +94,7 @@ func _draw() -> void:
 	draw_rect(box, Color(0.11, 0.11, 0.15, 0.95))
 	var border := Color(0.36, 0.36, 0.44)
 	if thing() is ItemData and thing().rarity > 0:
-		border = Rarity.COLORS[thing().rarity].darkened(0.15)
+		border = Rarity.of(thing().rarity).color.darkened(0.15)
 	if _can_receive:
 		border = Color(0.45, 0.9, 0.5)
 	elif _hovered:

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fighter.tres" id="1_ghqh5"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_eqjc7"]
+
+[resource]
+script = ExtResource("2_eqjc7")
+id = &"skeleton"
+display_name = "Skeleton"
+role = ExtResource("1_ghqh5")
+shape = 1
+color = Color(0.85, 0.85, 0.8, 1)
+loot = Array[StringName]([&"cloth"])
+health_times = 0.9
+damage_times = 0.8
+speed_times = 0.956522
+sight_times = 1.052632

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/calm.tres" id="1_8tect"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_2tt13"]
+
+[resource]
+script = ExtResource("2_2tt13")
+id = &"mud_buffalo"
+display_name = "Mud Buffalo"
+role = ExtResource("1_8tect")
+order = 20
+shape = 2
+color = Color(0.32941177, 0.27450982, 0.22745098, 1)
+loot = Array[StringName]([&"meat", &"hide"])

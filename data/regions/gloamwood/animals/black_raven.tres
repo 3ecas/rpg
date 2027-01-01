@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/shy.tres" id="1_aqp5q"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_tinq5"]
+
+[resource]
+script = ExtResource("2_tinq5")
+id = &"black_raven"
+display_name = "Black Raven"
+role = ExtResource("1_aqp5q")
+shape = 1
+color = Color(0.16470589, 0.16470589, 0.20784314, 1)
+loot = Array[StringName]([&"meat", &"hide"])

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HarvestType" format=3]
+
+[ext_resource type="Script" path="res://world/harvest/harvest_type.gd" id="1_2wvg4"]
+
+[resource]
+script = ExtResource("1_2wvg4")
+item = &"herb"
+order = 40
+shape = 5
+radius_min = 3.5
+radius_max = 4.5

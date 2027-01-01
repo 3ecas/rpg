@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/boss.tres" id="1_7pvek"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_5sljq"]
+
+[resource]
+script = ExtResource("2_5sljq")
+id = &"nyxara,_the_hollow_star"
+display_name = "Nyxara, the Hollow Star"
+role = ExtResource("1_7pvek")
+shape = 5
+color = Color(1, 0.47843137, 0.9411765, 1)
+loot = Array[StringName]([&"gem", &"essence"])
+attacks = Array[StringName]([&"volley", &"nova", &"summon", &"slam", &"charge"])

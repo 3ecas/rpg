@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fighter.tres" id="1_oqf3y"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_2mnvg"]
+
+[resource]
+script = ExtResource("2_2mnvg")
+id = &"drowned_husk"
+display_name = "Drowned Husk"
+role = ExtResource("1_oqf3y")
+order = 40
+shape = 1
+color = Color(0.41568628, 0.5411765, 0.5411765, 1)
+loot = Array[StringName]([&"cloth"])

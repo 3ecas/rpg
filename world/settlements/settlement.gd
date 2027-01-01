@@ -30,9 +30,9 @@ func _ready() -> void:
 		_add_collision(PackedVector2Array([a + side, b + side, b - side, a - side]))
 
 	var spots := _plan.spots.duplicate()
-	for kind: StringName in StationTypes.IN_SETTLEMENT[site.kind]:
+	for type in StationTypes.in_settlement(site.kind):
 		var station := Station.new()
-		station.setup(kind, site.region)
+		station.setup(type, site.region)
 		station.position = _pixels(spots.pop_front())
 		add_child(station)
 	for person in People.in_site(site):
@@ -64,7 +64,7 @@ func _draw() -> void:
 	if site.kind == Site.Kind.CITY:
 		draw_circle(middle, 9.0, site.region.wall.lightened(0.2))
 		draw_set_transform(middle)
-		Shapes.draw(self, EnemyData.Shape.STAR, 6.0, site.region.materials.gem[1])
+		Shapes.draw(self, EnemyData.Shape.STAR, 6.0, site.region.material_color(&"gem"))
 		draw_set_transform(Vector2.ZERO)
 	for house in _plan.houses:
 		_draw_house(house)

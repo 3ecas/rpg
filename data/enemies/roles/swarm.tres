@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyRole" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_role.gd" id="1_e2jbo"]
+
+[resource]
+script = ExtResource("1_e2jbo")
+health = 0.4
+damage = 0.5
+experience = 0.5
+speed = 58.0
+sight = 105.0
+radius = 4.0
+group = Vector2i(3, 5)

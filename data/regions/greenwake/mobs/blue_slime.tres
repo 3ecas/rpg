@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/swarm.tres" id="1_ep71c"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_gatmu"]
+
+[resource]
+script = ExtResource("2_gatmu")
+id = &"blue_slime"
+display_name = "Blue Slime"
+role = ExtResource("1_ep71c")
+order = 10
+color = Color(0.30980393, 0.54509807, 0.8784314, 1)
+loot = Array[StringName]([&"essence"])

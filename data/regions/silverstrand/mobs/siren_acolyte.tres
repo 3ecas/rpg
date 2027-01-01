@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/caster.tres" id="1_jedej"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_dqael"]
+
+[resource]
+script = ExtResource("2_dqael")
+id = &"siren_acolyte"
+display_name = "Siren Acolyte"
+role = ExtResource("1_jedej")
+order = 30
+shape = 5
+color = Color(0.6901961, 0.47843137, 0.84705883, 1)
+loot = Array[StringName]([&"essence"])

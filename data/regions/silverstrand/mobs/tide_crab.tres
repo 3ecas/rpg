@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/tank.tres" id="1_m3r6e"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_66htw"]
+
+[resource]
+script = ExtResource("2_66htw")
+id = &"tide_crab"
+display_name = "Tide Crab"
+role = ExtResource("1_m3r6e")
+shape = 2
+color = Color(0.8862745, 0.4117647, 0.2901961, 1)
+loot = Array[StringName]([&"hide"])

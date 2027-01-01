@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fast.tres" id="1_bvwb7"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_4537r"]
+
+[resource]
+script = ExtResource("2_4537r")
+id = &"peak_griffin"
+display_name = "Peak Griffin"
+role = ExtResource("1_bvwb7")
+order = 20
+shape = 3
+color = Color(0.8156863, 0.65882355, 0.3529412, 1)
+loot = Array[StringName]([&"hide"])

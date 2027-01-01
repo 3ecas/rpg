@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/calm.tres" id="1_1cxth"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_hjdny"]
+
+[resource]
+script = ExtResource("2_hjdny")
+id = &"ash_hog"
+display_name = "Ash Hog"
+role = ExtResource("1_1cxth")
+order = 10
+shape = 2
+color = Color(0.41568628, 0.3529412, 0.34509805, 1)
+loot = Array[StringName]([&"meat", &"hide"])

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ConsumableType" format=3]
+
+[ext_resource type="Script" path="res://items/types/consumable_type.gd" id="1_uubru"]
+
+[resource]
+script = ExtResource("1_uubru")
+heal = 0.35
+id = &"dish_grill"
+name_ending = "Skewer"
+material = &"meat"
+shape = &"skewer"
+price = 0.35
+order = 800
+sold_at = Array[StringName]([&"general"])
+made_at = &"cook"
+ingredients = Dictionary[StringName, int]({
+&"meat": 1
+})

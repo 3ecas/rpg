@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1_7coou"]
+
+[resource]
+script = ExtResource("1_7coou")
+effect = 10
+unlock_level = 20
+power = 0.3
+seconds = 10.0
+id = &"battle_cry"
+display_name = "Battle Cry"
+description = "30% more damage for 10 seconds."
+shape = &"battle_cry"
+color = Color(1, 0.6, 0.2, 1)
+cooldown = 30.0

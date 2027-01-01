@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_e6eru"]
+[ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_65xny"]
+
+[sub_resource type="Resource" id="Resource_s40jx"]
+script = ExtResource("2_65xny")
+title = "Highcourt"
+size = 2
+place = Vector2(0.02, -0.12)
+
+[sub_resource type="Resource" id="Resource_xsjs5"]
+script = ExtResource("2_65xny")
+title = "Thistledown"
+place = Vector2(-0.5, 0.3)
+
+[sub_resource type="Resource" id="Resource_jlgh7"]
+script = ExtResource("2_65xny")
+title = "Millwater"
+size = 1
+place = Vector2(0.5, 0.42)
+
+[resource]
+script = ExtResource("1_e6eru")
+id = &"amberfields"
+display_name = "Amberfields"
+levels = Vector2i(6, 11)
+center = Vector2i(720, 130)
+size = Vector2(340, 270)
+settlements = Array[ExtResource("2_65xny")]([SubResource("Resource_s40jx"), SubResource("Resource_xsjs5"), SubResource("Resource_jlgh7")])
+grass = Color(0.65882355, 0.5803922, 0.27058825, 1)
+grass_dark = Color(0.5882353, 0.5137255, 0.23529412, 1)
+road = Color(0.54901963, 0.43529412, 0.27058825, 1)
+rock = Color(0.5411765, 0.47843137, 0.38431373, 1)
+water = Color(0.18431373, 0.38431373, 0.5647059, 1)
+shore = Color(0.8392157, 0.76862746, 0.5411765, 1)
+town = Color(0.5803922, 0.5019608, 0.3529412, 1)
+roof = Color(0.6509804, 0.3529412, 0.18039216, 1)
+wall = Color(0.6039216, 0.5647059, 0.5019608, 1)
+trees = 0.28
+rocks = 0.08
+cliffs = 0.06
+rivers = 0.4
+material_names = Dictionary[StringName, String]({
+&"cloth": "Linen",
+&"essence": "Harvest Essence",
+&"fruit": "Amber Wheat",
+&"gem": "Amber",
+&"herb": "Sunwort",
+&"hide": "Tawny Hide",
+&"meat": "Ox Haunch",
+&"metal": "Tin",
+&"stone": "Sandstone",
+&"wood": "Goldleaf Birch"
+})
+material_colors = Dictionary[StringName, Color]({
+&"cloth": Color(0.91764706, 0.8784314, 0.76862746, 1),
+&"essence": Color(1, 0.7764706, 0.3529412, 1),
+&"fruit": Color(0.8980392, 0.75686276, 0.3529412, 1),
+&"gem": Color(0.9411765, 0.627451, 0.1882353, 1),
+&"herb": Color(1, 0.84705883, 0.2901961, 1),
+&"hide": Color(0.76862746, 0.6039216, 0.38431373, 1),
+&"meat": Color(0.7882353, 0.3764706, 0.3529412, 1),
+&"metal": Color(0.7254902, 0.7607843, 0.78431374, 1),
+&"stone": Color(0.8235294, 0.69803923, 0.47843137, 1),
+&"wood": Color(0.8509804, 0.69803923, 0.3529412, 1)
+})
+item_names = Dictionary[StringName, String]({
+&"dish_feast": "Harvest Feast",
+&"dish_grill": "Oxroast Skewer",
+&"dish_pie": "Golden Wheat Loaf"
+})
+story_title = "The Hollow Harvest"
+story_text = "Half the crown's grain has turned to dust in the fields. The farmers speak of a reeve who died years ago and still walks his rounds. He carries a shard where his heart was. Take it from him."
+treasure_name = "Reeve's Last Harvest"
+treasure_type = &"greatsword"
