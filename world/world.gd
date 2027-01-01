@@ -4,13 +4,17 @@ extends Node2D
 ## the part around the player is loaded while walking. There are no loading
 ## screens between regions.
 
+## Seconds in a new area before its name shows, so a border does not flicker.
+const AREA_CHECKS := 5
 const SETTLEMENT_DISTANCE := 700.0
 const AXE := preload("res://data/items/starting/axe.tres")
 
 var map: WorldMap
 var painter: MapPainter
+var war := War.new()
 ## Where the player is now.
 var region: RegionData
+var area: AreaPlace
 var settlement: Site
 var is_in_cave := true
 ## Villages, lairs and ruins close enough to matter.
@@ -19,6 +23,7 @@ var _places: Dictionary[Site, Node2D] = {}
 var discovered: Dictionary[Vector2i, bool] = {}
 
 var _check := 0
+var _checks_in_area := 0
 
 @onready var streamer: ChunkStreamer = $Streamer
 @onready var dungeon: Dungeon = $Dungeon
@@ -35,16 +40,24 @@ func _ready() -> void:
 	if OS.is_debug_build():
 		ContentCheck.report()
 	painter = MapPainter.new(map)
+	war.setup(map, player)
+	add_child(war)
 	dungeon.build(player)
-	streamer.setup(map, dungeon.floor_mask(), player)
+	streamer.setup(map, dungeon.floor_mask(), player, war)
 	streamer.load_around(player.position)
 	region = map.regions[0]
+	area = region.areas[0]
 
 	hud.setup(player, self)
 	dungeon.rubble_broken.connect(hud.on_rubble_broken)
 	dungeon.gate_opened.connect(hud.say.bind("The guardian falls. A gate opens in the east wall."))
 	player.died.connect(hud.show_death)
-	hud.respawn_requested.connect(func() -> void: move_player(respawn_point(), true))
+	hud.respawn_requested.connect(func() -> void:
+		hud.say(player.pay_for_death())
+		move_player(respawn_point(), true))
+	player.travel_requested.connect(func(to: Site) -> void: move_player(entrance_of(to)))
+	war.said.connect(hud.say)
+	war.captured.connect(_on_outpost_captured)
 	if OS.is_debug_build():
 		DeveloperTools.add_to(self)
 
@@ -102,11 +115,36 @@ func _update_place() -> void:
 		player.in_safe_area = here != null
 		if here != null:
 			_enter_settlement(here)
-	var now := map.region_at(cell)
-	if not is_in_cave and now != region:
-		region = now
-		if here == null:
-			hud.announce(region.display_name, "Level %d to %d" % [region.levels.x, region.levels.y])
+	if is_in_cave:
+		return
+	if player.faction == &"":
+		hud.choose_side()
+	_update_area(map.area_at(cell))
+	var holds := player.faction != &"" and war.holder_of(region) == player.faction
+	player.home_bonus = 1.0 + (Scaling.BALANCE.home_bonus if holds else 0.0)
+
+
+func _update_area(now: AreaPlace) -> void:
+	_checks_in_area = 0 if now == area else _checks_in_area + 1
+	if now == area or (now.region == region and _checks_in_area < AREA_CHECKS):
+		return
+	_checks_in_area = 0
+	area = now
+	var is_new := now.region != region
+	region = now.region
+	if settlement != null:
+		return
+	if is_new:
+		var side := Factions.find(region.faction)
+		hud.announce(region.display_name, "Level %d to %d. %s" % [region.levels.x, region.levels.y,
+				"Land of %s." % side.display_name if side != null else "Both sides fight over this land."])
+	elif area.title != "":
+		hud.announce(area.title, region.display_name)
+
+
+func _on_outpost_captured(site: Site, side: StringName) -> void:
+	if war.near.has(site):
+		hud.announce("%s captured" % site.title, "%s holds %d of %d outposts" % [Factions.find(side).display_name, war.count(side), war.holders.size()])
 
 
 func _enter_settlement(site: Site) -> void:
@@ -131,7 +169,12 @@ func _load_places() -> void:
 
 func _create_place(site: Site) -> Node2D:
 	if site.is_settlement():
-		return Settlement.new(site, player.quests)
+		return Settlement.new(site, player.quests, map)
 	var pillars := Pillars.new()
 	pillars.setup(site)
+	if site.kind == Site.Kind.OUTPOST:
+		var place := Node2D.new()
+		place.add_child(pillars)
+		place.add_child(Outpost.new(site, war, player))
+		return place
 	return pillars

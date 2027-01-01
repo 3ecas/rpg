@@ -8,12 +8,20 @@ extends Resource
 @export var display_name := ""
 ## From and to. Regions are ordered by this.
 @export var levels := Vector2i(1, 6)
+## "light" or "dark" for a homeland, empty for land both sides fight over.
+@export var faction: StringName
+## Strongholds that the two sides can take from each other.
+@export var outposts := 2
 
 @export_group("Place")
 ## In tiles. The starting cave is at (0, 0). Coasts and borders bend around this.
 @export var center := Vector2i.ZERO
 @export var size := Vector2(330, 270)
 @export var settlements: Array[SettlementPlace] = []
+## Named parts, each with its own land and creatures.
+@export var areas: Array[AreaPlace] = []
+## In the sea, so no road leads here. Give a settlement a harbor.
+@export var is_island := false
 
 @export_group("Colors")
 @export var grass := Color.GREEN

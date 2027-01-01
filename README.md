@@ -8,7 +8,7 @@ Keys: WASD move, LMB RMB Q E fight, 1 to 4 food and potions, F use or talk, Tab 
 
 | Folder | What goes there |
 | --- | --- |
-| `data/` | Balance, regions, creatures, items, abilities, quests, shops and gathering |
+| `data/` | Balance, the shape of the world, the two factions, regions, creatures, items, abilities, quests, shops and gathering |
 | `progression/` | How everything grows with level, and the rarities |
 | `player/` | Movement, fighting, casting, gathering, experience, and the bag, gear and bar |
 | `abilities/` | What an ability is, and the bolts and blasts they make |
@@ -19,14 +19,16 @@ Keys: WASD move, LMB RMB Q E fight, 1 to 4 food and potions, F use or talk, Tab 
 | `npcs/` | The people of the settlements |
 | `world/` | `world.tscn`, the main scene and the only level scene |
 | `world/generation/` | The functions that shape coasts, rivers, woods, roads and what stands where |
+| `world/war/` | The two sides, who holds which outpost, attacks and garrisons |
 | `world/streaming/` | Loads the world around the player, and remembers what is gathered or defeated |
 | `world/regions/`, `world/settlements/`, `world/harvest/`, `world/objects/`, `world/dungeon/` | The parts of the world |
-| `ui/` | `hud/`, `map/`, `quests/`, `action_bar/`, `character_panel/`, `slot/`, `windows/` and `screens/` |
+| `ui/` | `hud/`, `map/`, `war/`, `quests/`, `action_bar/`, `character_panel/`, `slot/`, `windows/` and `screens/` |
 | `shared/` | Small pieces used by several folders, such as the loader and the checker for `data/` |
+
+The war: on leaving the cave you join Light or Darkness. Outposts change hands by fighting, with you or without you. Settlements are safe for both sides, and ferries reach the islands.
 
 Changes outside `data/`:
 
-- A different world: `SEED` in `world/generation/world_map.gd`
 - How the player moves: the numbers at the top of `player/player.gd`
 - Developer tab: `world/developer_tools.gd`
 - Action bar slots: `ui/action_bar/action_bar_layout.gd`

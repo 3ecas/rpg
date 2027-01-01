@@ -34,6 +34,9 @@ enum Shape { CIRCLE, TRIANGLE, SQUARE, DIAMOND, HEXAGON, STAR }
 
 static var _plain := EnemyRole.new()
 
+## The side a soldier fights for. Empty for wild creatures. Set by factions.gd.
+var faction: StringName
+
 var health: float:
 	get: return _role().health * health_times
 var damage: float:

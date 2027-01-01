@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/boss.tres" id="1_dd7u6"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_8yuvg"]
+
+[resource]
+script = ExtResource("2_8yuvg")
+id = &"hollow_regent"
+display_name = "The Hollow Regent"
+role = ExtResource("1_dd7u6")
+shape = 5
+color = Color(0.627451, 0.3137255, 1, 1)
+loot = Array[StringName]([&"gem", &"essence"])
+attacks = Array[StringName]([&"nova", &"volley", &"charge", &"summon"])

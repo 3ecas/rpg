@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/tank.tres" id="1_0is7o"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_iqs81"]
+
+[resource]
+script = ExtResource("2_iqs81")
+id = &"coral_golem"
+display_name = "Coral Golem"
+role = ExtResource("1_0is7o")
+order = 50
+shape = 4
+color = Color(0.8901961, 0.5411765, 0.5019608, 1)
+loot = Array[StringName]([&"stone"])

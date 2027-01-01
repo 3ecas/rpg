@@ -1,7 +1,49 @@
 [gd_resource type="Resource" script_class="RegionData" format=3]
 
+[ext_resource type="Script" path="res://world/regions/area_place.gd" id="1_0fypy"]
 [ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_h2fw5"]
 [ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_0fypy"]
+
+[sub_resource type="Resource" id="Resource_bt0kl"]
+script = ExtResource("1_0fypy")
+title = "Hearth Meadows"
+land = 2
+place = Vector2(0, 0.07)
+mob = &"vale_wolf"
+
+[sub_resource type="Resource" id="Resource_0tths"]
+script = ExtResource("1_0fypy")
+title = "Willowwater"
+land = 3
+place = Vector2(0.64, 0.14)
+mob = &"blue_slime"
+
+[sub_resource type="Resource" id="Resource_3uxm8"]
+script = ExtResource("1_0fypy")
+title = "Brackenwood"
+land = 1
+place = Vector2(-0.03, 0.66999996)
+mob = &"sporeling"
+
+[sub_resource type="Resource" id="Resource_8cefw"]
+script = ExtResource("1_0fypy")
+title = "Goblin Hollow"
+land = 1
+place = Vector2(-0.64, 0.14)
+mob = &"bramble_goblin"
+
+[sub_resource type="Resource" id="Resource_i87tl"]
+script = ExtResource("1_0fypy")
+title = "Old Seal Hills"
+land = 4
+place = Vector2(-0.35999998, -0.48999998)
+mob = &"mossback_bear"
+
+[sub_resource type="Resource" id="Resource_7qcti"]
+script = ExtResource("1_0fypy")
+title = "Bandit Downs"
+place = Vector2(0.35, -0.5)
+mob = &"hedge_bandit"
 
 [sub_resource type="Resource" id="Resource_apooc"]
 script = ExtResource("2_0fypy")
@@ -23,8 +65,11 @@ place = Vector2(0.3, 0.5)
 script = ExtResource("1_h2fw5")
 id = &"greenwake"
 display_name = "Greenwake Vale"
+faction = &"light"
+outposts = 1
 center = Vector2i(170, 50)
 settlements = Array[ExtResource("2_0fypy")]([SubResource("Resource_apooc"), SubResource("Resource_o7jvx"), SubResource("Resource_7ou4a")])
+areas = Array[ExtResource("1_0fypy")]([SubResource("Resource_bt0kl"), SubResource("Resource_0tths"), SubResource("Resource_3uxm8"), SubResource("Resource_8cefw"), SubResource("Resource_i87tl"), SubResource("Resource_7qcti")])
 grass = Color(0.24705882, 0.41960785, 0.22745098, 1)
 grass_dark = Color(0.21176471, 0.36862746, 0.20392157, 1)
 road = Color(0.47843137, 0.38431373, 0.25882354, 1)

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestTemplate" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_template.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"soldiers"
+title = "Thin Their Ranks"
+text = "Their patrols walk our roads in {target} as if they own them. Show them that they do not."
+order = 60
+goal = 3
+count = 10
+level_offset = 2
+experience = 0.28
+coins = 3.5
+reward = &"elixir_might"

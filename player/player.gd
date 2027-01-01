@@ -5,6 +5,13 @@ signal health_changed
 signal died
 signal said(text: String)
 signal station_changed
+signal faction_changed
+## Asked for at a ferry.
+@warning_ignore("unused_signal")
+signal travel_requested(to: Site)
+# Listened to by the quest log.
+@warning_ignore("unused_signal")
+signal captured(region: RegionData)
 # Listened to by the quest log.
 @warning_ignore("unused_signal")
 signal killed(data: EnemyData)
@@ -18,9 +25,6 @@ const DASH_TIME := 0.16
 const SWING_TIME := 0.18
 const WAKE_TIME := 2.2
 const WORLD_MASK := 1
-## Health comes back this fast after a few quiet seconds, per second.
-const REST_HEALING := 0.04
-const REST_DELAY := 6.0
 
 var max_health := 100
 var state := CharacterState.new()
@@ -35,6 +39,10 @@ var station: Station:
 		station_changed.emit()
 ## Enemies leave the player alone here.
 var in_safe_area := false
+## The side chosen on leaving the cave. Empty before that.
+var faction: StringName
+## Above 1 on land that the own side holds.
+var home_bonus := 1.0
 var gathering := Gathering.new(self)
 var casting := Casting.new(self)
 ## Damage the ward can still take.
@@ -130,8 +138,8 @@ func _tick(delta: float) -> void:
 	if _shield_left == 0.0:
 		shield = 0
 	_since_hurt += delta
-	if health > 0 and health < max_health and _since_hurt > REST_DELAY:
-		_rest += max_health * REST_HEALING * delta
+	if health > 0 and health < max_health and _since_hurt > Scaling.BALANCE.rest_delay:
+		_rest += max_health * Scaling.BALANCE.rest_healing * delta
 		if _rest >= 1.0:
 			health = mini(health + int(_rest), max_health)
 			_rest -= int(_rest)
@@ -310,6 +318,24 @@ func _update_health() -> void:
 		health_changed.emit()
 
 
+func join(side: StringName) -> void:
+	faction = side
+	faction_changed.emit()
+
+
+func can_be_attacked() -> bool:
+	return health > 0 and not in_safe_area
+
+
+## Death is not free. Returns what was lost, as text.
+func pay_for_death() -> String:
+	var coins := roundi(state.coins * Scaling.BALANCE.death_coins)
+	var points := mini(roundi(experience.needed() * Scaling.BALANCE.death_experience), experience.points)
+	state.add_coins(-coins)
+	experience.add(-points)
+	return "You lost %d coins and %d XP." % [coins, points]
+
+
 func respawn(at: Vector2) -> void:
 	teleport(at)
 	health = max_health
@@ -356,6 +382,8 @@ func _draw() -> void:
 	elif health <= 0 or _waking > 0.5:
 		color = color.darkened(0.5)
 	draw_circle(Vector2.ZERO, 6.0, color)
+	if faction != &"":
+		draw_arc(Vector2.ZERO, 6.0, 0.0, TAU, 24, Factions.color_of(faction), 1.2)
 	if shield > 0:
 		draw_arc(Vector2.ZERO, 10.0, 0.0, TAU, 32, Color(0.8, 0.88, 1.0, 0.8), 1.5)
 	if _might_left > 0.0:

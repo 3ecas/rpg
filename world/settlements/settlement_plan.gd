@@ -40,7 +40,7 @@ func _init(site: Site) -> void:
 
 
 func _place_spots() -> void:
-	var count: int = StationTypes.in_settlement(_site.kind).size() + People.NAMES.count_in(_site.kind)
+	var count: int = StationTypes.in_settlement(_site.kind).size() + People.NAMES.count_in(_site.kind) + int(_site.has_harbor)
 	# Every direction that does not block a road, shared out evenly.
 	var free: Array[float] = []
 	for i in 180:

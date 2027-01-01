@@ -2,14 +2,16 @@ class_name Site
 extends RefCounted
 ## A spot in the world that the terrain makes room for.
 
-enum Kind { CAVE, VILLAGE, TOWN, CITY, LAIR, RUIN }
+enum Kind { CAVE, VILLAGE, TOWN, CITY, LAIR, RUIN, OUTPOST }
 
-const SIZES := {Kind.CAVE: 7.0, Kind.VILLAGE: 27.0, Kind.TOWN: 32.0, Kind.CITY: 50.0, Kind.LAIR: 13.0, Kind.RUIN: 8.0}
+const SIZES := {Kind.CAVE: 7.0, Kind.VILLAGE: 27.0, Kind.TOWN: 32.0, Kind.CITY: 50.0, Kind.LAIR: 13.0, Kind.RUIN: 8.0, Kind.OUTPOST: 12.0}
 const PLAZAS := {Kind.VILLAGE: 6.0, Kind.TOWN: 9.5, Kind.CITY: 13.0}
 
 var title := ""
 var kind := Kind.VILLAGE
 var region: RegionData
+## A settlement with a ferry.
+var has_harbor := false
 ## Center, in tiles.
 var cell := Vector2i.ZERO
 ## Main roads, streets and the plaza of a settlement, as points in tiles.

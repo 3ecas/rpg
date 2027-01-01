@@ -10,16 +10,21 @@ const BATCH := 8
 ## Keys in the ledger: resources count from 0, mobs and chests from these.
 const MOB_KEYS := 1000
 const CHEST_KEYS := 2000
+const SOLDIER_KEYS := 3000
+const SOLDIER_SECONDS := 150.0
+const SQUAD_SIZE := 3
 
 var plan: ChunkPlan
 
 var _player: Player
 var _ledger: Ledger
+var _war: War
 
 
 ## Far away chunks are spread over a few frames, so walking stays smooth.
-func build(from: ChunkPlan, tiles: TileSet, player: Player, ledger: Ledger, at_once: bool) -> void:
+func build(from: ChunkPlan, tiles: TileSet, player: Player, ledger: Ledger, war: War, at_once: bool) -> void:
 	plan = from
+	_war = war
 	_player = player
 	_ledger = ledger
 	_build_ground(tiles)
@@ -34,6 +39,8 @@ func build(from: ChunkPlan, tiles: TileSet, player: Player, ledger: Ledger, at_o
 		_spawn_mob_later(i, _ledger.seconds_left(_key(MOB_KEYS + i)))
 	for i in plan.chests.size():
 		_build_chest(i)
+	for i in plan.squads.size():
+		_send_squad(i)
 
 
 func _key(number: int) -> Vector3i:
@@ -49,7 +56,7 @@ func _build_ground(tiles: TileSet) -> void:
 		for x in ChunkPlan.SIZE:
 			var at := (y + ChunkPlan.PAD) * ChunkPlan.WIDTH + x + ChunkPlan.PAD
 			if plan.ground[at] != Ground.NONE:
-				layer.set_cell(Vector2i(x, y), 0, Vector2i(plan.tiers[at] * Ground.COUNT + plan.ground[at], 0))
+				layer.set_cell(Vector2i(x, y), 0, Vector2i(plan.ground[at], plan.areas[at]))
 	add_child(layer)
 
 
@@ -89,13 +96,35 @@ func _try_to_spawn_mob(i: int) -> void:
 
 func _spawn_mob(i: int) -> void:
 	var row: Array = plan.mobs[i]
-	var enemy := Enemy.create(row[0], row[1], row[2], _player)
+	var enemy := Enemy.create(row[0], row[1], row[2], _player, row[4])
 	enemy.is_elite = row[3]
 	enemy.died.connect(func() -> void:
 		var seconds := BOSS_RESPAWN_SECONDS if enemy.data.is_boss else RESPAWN_SECONDS
 		_ledger.mark(_key(MOB_KEYS + i), seconds)
 		_spawn_mob_later(i, seconds))
 	add_child(enemy)
+
+
+## Soldiers of whoever holds the region now, or of both sides at once.
+func _send_squad(i: int) -> void:
+	var row: Array = plan.squads[i]
+	var sides: Array[StringName] = [_war.holder_of(row[2])]
+	if row[3] or sides[0] == &"":
+		sides = [&"light", &"dark"]
+	for number in sides.size() * SQUAD_SIZE:
+		@warning_ignore("integer_division")
+		var side := number / SQUAD_SIZE
+		var key := _key(SOLDIER_KEYS + i * 10 + number)
+		if _ledger.seconds_left(key) > 0.0:
+			continue
+		var at: Vector2 = row[0] + Vector2.from_angle(number * TAU / SQUAD_SIZE) * 13.0 + Vector2(side * 80.0 - (sides.size() - 1) * 40.0, 0)
+		var soldier := _war.recruit(sides[side], number + chunk_number(), row[1], at, row[2])
+		soldier.died.connect(func() -> void: _ledger.mark(key, SOLDIER_SECONDS))
+		add_child(soldier)
+
+
+func chunk_number() -> int:
+	return absi(plan.chunk.x * 3 + plan.chunk.y)
 
 
 func _build_chest(i: int) -> void:

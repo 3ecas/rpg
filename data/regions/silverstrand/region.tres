@@ -1,13 +1,56 @@
 [gd_resource type="Resource" script_class="RegionData" format=3]
 
+[ext_resource type="Script" path="res://world/regions/area_place.gd" id="1_0e65d"]
 [ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_6peqi"]
 [ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_0e65d"]
+
+[sub_resource type="Resource" id="Resource_vnbod"]
+script = ExtResource("1_0e65d")
+title = "Palmshade"
+land = 1
+place = Vector2(0.049999997, 0.049999997)
+mob = &"shore_snapper"
+
+[sub_resource type="Resource" id="Resource_qrxvu"]
+script = ExtResource("1_0e65d")
+title = "Siren Sands"
+land = 5
+place = Vector2(0.56, -0.34)
+mob = &"siren_acolyte"
+
+[sub_resource type="Resource" id="Resource_km26u"]
+script = ExtResource("1_0e65d")
+title = "Crabshell Flats"
+land = 3
+place = Vector2(0.44, 0.51)
+mob = &"tide_crab"
+
+[sub_resource type="Resource" id="Resource_fdbeb"]
+script = ExtResource("1_0e65d")
+title = "Reefwatch"
+place = Vector2(-0.35999998, 0.53999996)
+mob = &"reef_raider"
+
+[sub_resource type="Resource" id="Resource_q5pm8"]
+script = ExtResource("1_0e65d")
+title = "Brinepools"
+land = 3
+place = Vector2(-0.59999996, -0.11)
+mob = &"brine_slime"
+
+[sub_resource type="Resource" id="Resource_mwkdx"]
+script = ExtResource("1_0e65d")
+title = "Gull Dunes"
+land = 5
+place = Vector2(-0.089999996, -0.59999996)
+mob = &"sand_flea"
 
 [sub_resource type="Resource" id="Resource_pln6q"]
 script = ExtResource("2_0e65d")
 title = "Saltmere"
 size = 2
 place = Vector2(0.1, -0.1)
+has_harbor = true
 
 [sub_resource type="Resource" id="Resource_jkvqq"]
 script = ExtResource("2_0e65d")
@@ -25,9 +68,11 @@ script = ExtResource("1_6peqi")
 id = &"silverstrand"
 display_name = "Silverstrand"
 levels = Vector2i(11, 16)
+faction = &"light"
 center = Vector2i(330, 560)
 size = Vector2(380, 230)
 settlements = Array[ExtResource("2_0e65d")]([SubResource("Resource_pln6q"), SubResource("Resource_jkvqq"), SubResource("Resource_ywhqv")])
+areas = Array[ExtResource("1_0e65d")]([SubResource("Resource_vnbod"), SubResource("Resource_qrxvu"), SubResource("Resource_km26u"), SubResource("Resource_fdbeb"), SubResource("Resource_q5pm8"), SubResource("Resource_mwkdx")])
 grass = Color(0.5529412, 0.6509804, 0.36078432, 1)
 grass_dark = Color(0.4862745, 0.59607846, 0.32156864, 1)
 road = Color(0.7607843, 0.65882355, 0.4509804, 1)

@@ -1,7 +1,49 @@
 [gd_resource type="Resource" script_class="RegionData" format=3]
 
+[ext_resource type="Script" path="res://world/regions/area_place.gd" id="1_cejco"]
 [ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_fcrxu"]
 [ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_cejco"]
+
+[sub_resource type="Resource" id="Resource_tdue5"]
+script = ExtResource("1_cejco")
+title = "White Silence"
+land = 2
+place = Vector2(0.03, 0.06)
+mob = &"snow_wolf"
+
+[sub_resource type="Resource" id="Resource_e1ue6"]
+script = ExtResource("1_cejco")
+title = "Giant's Table"
+land = 4
+place = Vector2(0.64, -0.12)
+mob = &"frost_giant"
+
+[sub_resource type="Resource" id="Resource_mx8en"]
+script = ExtResource("1_cejco")
+title = "Wraithlake"
+land = 3
+place = Vector2(0.22999999, 0.63)
+mob = &"ice_wraith"
+
+[sub_resource type="Resource" id="Resource_h0i6t"]
+script = ExtResource("1_cejco")
+title = "Rimewood"
+land = 1
+place = Vector2(-0.53, 0.38)
+mob = &"rime_raider"
+
+[sub_resource type="Resource" id="Resource_qr6uj"]
+script = ExtResource("1_cejco")
+title = "Mitefrost"
+place = Vector2(-0.52, -0.32)
+mob = &"ice_mite"
+
+[sub_resource type="Resource" id="Resource_f4frb"]
+script = ExtResource("1_cejco")
+title = "Field of the Frozen"
+land = 5
+place = Vector2(0.13, -0.59)
+mob = &"frozen_dead"
 
 [sub_resource type="Resource" id="Resource_xxdrl"]
 script = ExtResource("2_cejco")
@@ -18,15 +60,18 @@ place = Vector2(-0.5, -0.05)
 script = ExtResource("2_cejco")
 title = "Aurora Point"
 place = Vector2(0.5, -0.25)
+has_harbor = true
 
 [resource]
 script = ExtResource("1_fcrxu")
 id = &"frostreach"
 display_name = "Frostreach"
 levels = Vector2i(48, 53)
+faction = &"light"
 center = Vector2i(480, -1010)
 size = Vector2(470, 280)
 settlements = Array[ExtResource("2_cejco")]([SubResource("Resource_xxdrl"), SubResource("Resource_jone8"), SubResource("Resource_p3yhu")])
+areas = Array[ExtResource("1_cejco")]([SubResource("Resource_tdue5"), SubResource("Resource_e1ue6"), SubResource("Resource_mx8en"), SubResource("Resource_h0i6t"), SubResource("Resource_qr6uj"), SubResource("Resource_f4frb")])
 grass = Color(0.8627451, 0.9019608, 0.93333334, 1)
 grass_dark = Color(0.79607844, 0.84705883, 0.89411765, 1)
 road = Color(0.65882355, 0.6901961, 0.7372549, 1)

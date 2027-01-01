@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/calm.tres" id="1_r8fr7"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_7phtw"]
+
+[resource]
+script = ExtResource("2_7phtw")
+id = &"shadow_elk"
+display_name = "Shadow Elk"
+role = ExtResource("1_r8fr7")
+order = 10
+shape = 2
+color = Color(0.2901961, 0.2509804, 0.34509805, 1)
+loot = Array[StringName]([&"meat", &"hide"])

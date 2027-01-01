@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Faction" format=3]
+
+[ext_resource type="Script" path="res://world/war/faction.gd" id="1_a64o5"]
+
+[resource]
+script = ExtResource("1_a64o5")
+id = &"dark"
+display_name = "Darkness"
+army = "Nightbound"
+color = Color(0.6627451, 0.41960785, 1, 1)
+motto = "Night takes everything."
+text = "The east learned to see without the sun. Walk with the Nightbound, and show the west how long a night can be. Your road begins behind enemy lines."

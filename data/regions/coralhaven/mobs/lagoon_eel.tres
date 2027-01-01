@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fast.tres" id="1_e20xt"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_jiwkk"]
+
+[resource]
+script = ExtResource("2_jiwkk")
+id = &"lagoon_eel"
+display_name = "Lagoon Eel"
+role = ExtResource("1_e20xt")
+order = 20
+shape = 3
+color = Color(0.24705882, 0.654902, 0.70980394, 1)
+loot = Array[StringName]([&"hide"])

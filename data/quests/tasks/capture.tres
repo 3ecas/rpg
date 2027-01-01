@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestTemplate" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_template.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"capture"
+title = "Raise the Banner"
+text = "Whoever holds the outposts holds {target}. Break the garrison, stand under the flag until ours is up, and the land is ours."
+order = 70
+goal = 4
+count = 1
+level_offset = 3
+experience = 0.35
+coins = 5.0
+reward = &"elixir_might"

@@ -11,6 +11,11 @@ Everything you add or tweak lives in this folder, one file per thing. Click a fi
 | To change | Open |
 | --- | --- |
 | Health, damage, experience, coins and loot chances of the whole game | `balance.tres` |
+| How dangerous the game is | `balance.tres`, the groups "Mobs at level 1" and "Danger" |
+| How often sides attack, how long it takes to capture, how many patrols there are | `balance.tres`, the group "War" |
+| The shape of the continent: bays, coasts, small islands, or a whole new world | `world.tres`. Each bay is x, y and size in tiles |
+| The names, colors and soldiers of Light and Darkness | `factions/` |
+| Which side a region belongs to | `Faction` in its `region.tres`: light, dark, or empty for land both fight over |
 | How good and how common each rarity is | `rarities/` |
 | All fighters, casters, swarms or bosses at once | `enemies/roles/` |
 | One creature | its file, under "Compared to its role" |
@@ -28,6 +33,9 @@ Everything you add or tweak lives in this folder, one file per thing. Click a fi
 | One single item | `items/` | Use an `ItemData`, as in `items/starting/`. Put it in a shop with "Starter Stock" of a station, or in a chest in `world/dungeon/chest_loot.gd` |
 | Material | `items/materials/` | Point `Material` at one that regions have, or add a new name and color to every region |
 | Mob or animal | `regions/<name>/mobs/` or `animals/` | Pick a role. It gets its own hunting quest |
+| Area inside a region | the list `Areas` in `region.tres` | A name, a place from -1 to 1 within the region, a kind of land, and the creature it is known for |
+| Soldier | `factions/<side>/soldiers/` | Pick a role. Patrols and garrisons use all of them in turn |
+| Island | `regions/` | Like a region, with `Is Island` on and a settlement with `Has Harbor`, so ferries go there |
 | Spell | `abilities/` | Pick an effect and the level it is learned at |
 | Quest | `quests/tasks/` | Leave `Regions` empty for everywhere. `{target}` becomes the name of what is asked for |
 | Shop or workplace | `stations/` | Then name its id in the items it sells or makes |
@@ -38,7 +46,7 @@ Everything you add or tweak lives in this folder, one file per thing. Click a fi
 
 - Materials: wood, stone, metal, gem, herb, fruit, meat, hide, cloth, essence
 - Stations: general, weapons, armor, smith, workbench, jeweler, alchemist, cook
-- Roles: fighter, fast, tank, caster, swarm, calm, shy, boss
+- Roles: fighter, fast, tank, caster, swarm, calm, shy, boss, captain
 - Boss attacks: slam, nova, volley, charge, summon
 - Placeholder patterns for items: the names in `shared/placeholder_art.gd`. Set `Icon` to use real art instead
 

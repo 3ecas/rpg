@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Faction" format=3]
+
+[ext_resource type="Script" path="res://world/war/faction.gd" id="1_yan3a"]
+
+[resource]
+script = ExtResource("1_yan3a")
+id = &"light"
+display_name = "Light"
+army = "Dawnguard"
+color = Color(1, 0.8509804, 0.47058824, 1)
+motto = "We hold the dawn."
+text = "The west has kept its fires burning since the star fell. Stand with the Dawnguard, and take back what the night has swallowed."

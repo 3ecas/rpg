@@ -1,7 +1,49 @@
 [gd_resource type="Resource" script_class="RegionData" format=3]
 
 [ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_3dg1u"]
+[ext_resource type="Script" path="res://world/regions/area_place.gd" id="1_md6gc"]
 [ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_md6gc"]
+
+[sub_resource type="Resource" id="Resource_j5vk5"]
+script = ExtResource("1_md6gc")
+title = "The Scar"
+land = 4
+place = Vector2(-0.01, 0.07)
+mob = &"scree_giant"
+
+[sub_resource type="Resource" id="Resource_46fry"]
+script = ExtResource("1_md6gc")
+title = "Harpy Spires"
+land = 4
+place = Vector2(0.59999996, 0.26)
+mob = &"canyon_harpy"
+
+[sub_resource type="Resource" id="Resource_7vino"]
+script = ExtResource("1_md6gc")
+title = "Rattail Gulch"
+land = 5
+place = Vector2(-0.16, 0.65)
+mob = &"gulch_rat"
+
+[sub_resource type="Resource" id="Resource_rsbsy"]
+script = ExtResource("1_md6gc")
+title = "Stinger Mesa"
+land = 5
+place = Vector2(-0.65, 0.02)
+mob = &"rock_scorpion"
+
+[sub_resource type="Resource" id="Resource_d36yk"]
+script = ExtResource("1_md6gc")
+title = "Raider's Table"
+place = Vector2(-0.26, -0.55)
+mob = &"redscar_raider"
+
+[sub_resource type="Resource" id="Resource_t8hxh"]
+script = ExtResource("1_md6gc")
+title = "Shaman's Dust"
+land = 5
+place = Vector2(0.44, -0.42)
+mob = &"dust_shaman"
 
 [sub_resource type="Resource" id="Resource_x6pvi"]
 script = ExtResource("2_md6gc")
@@ -25,9 +67,11 @@ script = ExtResource("1_3dg1u")
 id = &"redscar"
 display_name = "Redscar Canyons"
 levels = Vector2i(27, 32)
+outposts = 4
 center = Vector2i(1340, 240)
 size = Vector2(330, 300)
 settlements = Array[ExtResource("2_md6gc")]([SubResource("Resource_x6pvi"), SubResource("Resource_8ubln"), SubResource("Resource_luovg")])
+areas = Array[ExtResource("1_md6gc")]([SubResource("Resource_j5vk5"), SubResource("Resource_46fry"), SubResource("Resource_7vino"), SubResource("Resource_rsbsy"), SubResource("Resource_d36yk"), SubResource("Resource_t8hxh")])
 grass = Color(0.64705884, 0.38431373, 0.24705882, 1)
 grass_dark = Color(0.5882353, 0.3372549, 0.21568628, 1)
 road = Color(0.7529412, 0.5411765, 0.3529412, 1)

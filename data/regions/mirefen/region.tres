@@ -1,7 +1,49 @@
 [gd_resource type="Resource" script_class="RegionData" format=3]
 
 [ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_46mtt"]
+[ext_resource type="Script" path="res://world/regions/area_place.gd" id="1_th2w2"]
 [ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_th2w2"]
+
+[sub_resource type="Resource" id="Resource_agjqp"]
+script = ExtResource("1_th2w2")
+title = "Blackwater Heart"
+land = 3
+place = Vector2(-0.01, 0.07)
+mob = &"bog_lurker"
+
+[sub_resource type="Resource" id="Resource_ue8q0"]
+script = ExtResource("1_th2w2")
+title = "Leechpond"
+land = 3
+place = Vector2(0.62, 0.19)
+mob = &"giant_leech"
+
+[sub_resource type="Resource" id="Resource_f3c1p"]
+script = ExtResource("1_th2w2")
+title = "Witchreed"
+land = 1
+place = Vector2(-0.089999996, 0.66999996)
+mob = &"mire_witch"
+
+[sub_resource type="Resource" id="Resource_1jh7h"]
+script = ExtResource("1_th2w2")
+title = "Drowned Fields"
+land = 2
+place = Vector2(-0.65, 0.089999996)
+mob = &"drowned_husk"
+
+[sub_resource type="Resource" id="Resource_t40s3"]
+script = ExtResource("1_th2w2")
+title = "Toadstool Bank"
+land = 1
+place = Vector2(-0.31, -0.52)
+mob = &"toxic_slime"
+
+[sub_resource type="Resource" id="Resource_kr7xv"]
+script = ExtResource("1_th2w2")
+title = "Crawler Rise"
+place = Vector2(0.39, -0.45999998)
+mob = &"fen_crawler"
 
 [sub_resource type="Resource" id="Resource_k1fec"]
 script = ExtResource("2_th2w2")
@@ -13,6 +55,7 @@ place = Vector2(-0.2, -0.3)
 script = ExtResource("2_th2w2")
 title = "Stiltmarsh"
 place = Vector2(0.4, 0.25)
+has_harbor = true
 
 [sub_resource type="Resource" id="Resource_kjs7v"]
 script = ExtResource("2_th2w2")
@@ -24,9 +67,11 @@ script = ExtResource("1_46mtt")
 id = &"mirefen"
 display_name = "Mirefen"
 levels = Vector2i(16, 21)
+outposts = 4
 center = Vector2i(950, 560)
 size = Vector2(340, 250)
 settlements = Array[ExtResource("2_th2w2")]([SubResource("Resource_k1fec"), SubResource("Resource_mqxms"), SubResource("Resource_kjs7v")])
+areas = Array[ExtResource("1_th2w2")]([SubResource("Resource_agjqp"), SubResource("Resource_ue8q0"), SubResource("Resource_f3c1p"), SubResource("Resource_1jh7h"), SubResource("Resource_t40s3"), SubResource("Resource_kr7xv")])
 grass = Color(0.29803923, 0.36862746, 0.23529412, 1)
 grass_dark = Color(0.25490198, 0.3254902, 0.21176471, 1)
 road = Color(0.4, 0.3529412, 0.24705882, 1)

@@ -11,9 +11,9 @@ var damage := 0
 var pierces := false
 var slow_seconds := 0.0
 var burn := 0
-## Set for shots of enemies. They hit the player instead.
+## Set for shots of enemies. They hit only the one they were meant for.
 var shooter_level := 0
-var player: Player
+var victim: Node2D
 
 var _hit: Array[Node2D] = []
 
@@ -29,8 +29,8 @@ func _physics_process(delta: float) -> void:
 		return
 	global_position = next
 	if shooter_level > 0:
-		if player.global_position.distance_to(global_position) < radius + 6.0:
-			player.take_damage(damage, shooter_level)
+		if is_instance_valid(victim) and victim.global_position.distance_to(global_position) < radius + (victim.radius if victim is Enemy else 6.0):
+			victim.take_damage(damage, shooter_level)
 			queue_free()
 		return
 	for target: Node2D in get_tree().get_nodes_in_group("hittable"):

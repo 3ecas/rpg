@@ -15,6 +15,7 @@ static func find_problems() -> Array[String]:
 	_problems = []
 	_check_items()
 	_check_regions()
+	_check_factions()
 	_check_quests()
 	_check_ids(Spells.FOLDER)
 	_check_ids("res://data/stations")
@@ -45,6 +46,10 @@ static func _check_regions() -> void:
 	var ids: Dictionary[StringName, Resource] = {}
 	for region in Regions.all():
 		_need(region.resource_path.get_base_dir().get_file() == String(region.id), region, "the id should be the name of the folder")
+		_need(region.faction == &"" or Factions.find(region.faction) != null, region, "there is no faction \"%s\"" % region.faction)
+		_need(not region.is_island or region.settlements.any(func(place: SettlementPlace) -> bool: return place.has_harbor), region, "an island needs a settlement with a harbor")
+		for area in region.areas:
+			_need(area.mob == &"" or area.mob_data() != null, region, "there is no mob \"%s\" for the area %s" % [area.mob, area.title])
 		_need(region.levels.x <= region.levels.y, region, "the first level is above the last")
 		_need(not region.settlements.is_empty(), region, "there are no settlements")
 		_need(not region.mobs.is_empty(), region, "the folder mobs is empty")
@@ -61,6 +66,15 @@ static func _check_regions() -> void:
 				_need(attack in BossAttacks.NAMES, creature, "there is no attack \"%s\"" % attack)
 		_need(region.boss.role != null and region.boss.is_boss, region.boss, "the role of a boss should have Is Boss on")
 		_need(not region.boss.attacks.is_empty(), region.boss, "a boss needs at least one attack")
+
+
+static func _check_factions() -> void:
+	for faction in Factions.all():
+		_need(not faction.soldiers.is_empty(), faction, "the folder soldiers is empty")
+		for soldier: EnemyData in faction.soldiers + [faction.commander]:
+			_need(soldier.role != null, soldier, "the role is empty")
+			for material in soldier.loot:
+				_need(Items.find_type(material) != null, soldier, "there is no item type \"%s\" to drop" % material)
 
 
 static func _check_quests() -> void:

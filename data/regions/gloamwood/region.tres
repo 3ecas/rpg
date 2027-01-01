@@ -1,7 +1,49 @@
 [gd_resource type="Resource" script_class="RegionData" format=3]
 
+[ext_resource type="Script" path="res://world/regions/area_place.gd" id="1_g7dro"]
 [ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_rpu1h"]
 [ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_g7dro"]
+
+[sub_resource type="Resource" id="Resource_knuye"]
+script = ExtResource("1_g7dro")
+title = "The Hush"
+land = 1
+place = Vector2(0.01, 0.07)
+mob = &"restless_ghost"
+
+[sub_resource type="Resource" id="Resource_2m52d"]
+script = ExtResource("1_g7dro")
+title = "Bonefield"
+land = 5
+place = Vector2(0.65, 0.03)
+mob = &"bone_knight"
+
+[sub_resource type="Resource" id="Resource_mesuk"]
+script = ExtResource("1_g7dro")
+title = "Coven Clearing"
+land = 2
+place = Vector2(0.08, 0.66999996)
+mob = &"coven_witch"
+
+[sub_resource type="Resource" id="Resource_ayeln"]
+script = ExtResource("1_g7dro")
+title = "Ghoul's Supper"
+place = Vector2(-0.59999996, 0.24)
+mob = &"grave_ghoul"
+
+[sub_resource type="Resource" id="Resource_1ppwa"]
+script = ExtResource("1_g7dro")
+title = "Batwing Thicket"
+land = 1
+place = Vector2(-0.42999998, -0.42999998)
+mob = &"gloam_bat"
+
+[sub_resource type="Resource" id="Resource_ppmrb"]
+script = ExtResource("1_g7dro")
+title = "Hound's Moor"
+land = 3
+place = Vector2(0.26999998, -0.55)
+mob = &"night_hound"
 
 [sub_resource type="Resource" id="Resource_rmtdm"]
 script = ExtResource("2_g7dro")
@@ -24,9 +66,11 @@ script = ExtResource("1_rpu1h")
 id = &"gloamwood"
 display_name = "Gloamwood"
 levels = Vector2i(43, 48)
+faction = &"dark"
 center = Vector2i(1310, -330)
 size = Vector2(330, 290)
 settlements = Array[ExtResource("2_g7dro")]([SubResource("Resource_rmtdm"), SubResource("Resource_qy20q"), SubResource("Resource_2t1sv")])
+areas = Array[ExtResource("1_g7dro")]([SubResource("Resource_knuye"), SubResource("Resource_2m52d"), SubResource("Resource_mesuk"), SubResource("Resource_ayeln"), SubResource("Resource_1ppwa"), SubResource("Resource_ppmrb")])
 grass = Color(0.22745098, 0.22745098, 0.32156864, 1)
 grass_dark = Color(0.19607843, 0.19607843, 0.28235295, 1)
 road = Color(0.3529412, 0.3137255, 0.3764706, 1)

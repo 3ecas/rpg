@@ -14,11 +14,13 @@ const QUIET := 9.0
 var chunk: Vector2i
 ## Ground in this chunk and PAD tiles around it, row by row.
 var ground := PackedByteArray()
-var tiers := PackedByteArray()
+var areas := PackedByteArray()
 ## [HarvestData, position, radius]
 var resources: Array = []
-## [EnemyData, level, position, is elite]
+## [EnemyData, level, position, is elite, region]
 var mobs: Array = []
+## Soldiers on the roads: [position, level, region, both sides at once]
+var squads: Array = []
 ## [position, size, color] of small things on the ground.
 var details: Array = []
 ## Chests: positions and the tier of what is inside.
@@ -34,7 +36,7 @@ func _init(map: WorldMap, cave: PackedByteArray, at: Vector2i) -> void:
 	_map = map
 	_cave = cave
 	chunk = at
-	_random.seed = hash([WorldMap.SEED, at])
+	_random.seed = hash([WorldMap.SHAPE.world_seed, at])
 	var middle := Vector2(chunk * SIZE) + Vector2(SIZE, SIZE) / 2.0
 	for site in map.sites:
 		if Vector2(site.cell).distance_to(middle) < site.size() * 1.25 + SIZE:
@@ -42,6 +44,7 @@ func _init(map: WorldMap, cave: PackedByteArray, at: Vector2i) -> void:
 	_plan_ground()
 	_plan_sites()
 	_plan_mobs()
+	_plan_squads()
 	_plan_resources()
 	_plan_details()
 
@@ -55,9 +58,9 @@ func ground_at(cell: Vector2i) -> int:
 	return ground[local.y * WIDTH + local.x]
 
 
-func region_at(cell: Vector2i) -> RegionData:
+func area_at(cell: Vector2i) -> AreaPlace:
 	var local := cell - origin() + Vector2i(PAD, PAD)
-	return _map.regions[tiers[local.y * WIDTH + local.x]]
+	return _map.areas[areas[local.y * WIDTH + local.x]]
 
 
 static func center_of(cell: Vector2i) -> Vector2:
@@ -66,7 +69,7 @@ static func center_of(cell: Vector2i) -> Vector2:
 
 func _plan_ground() -> void:
 	ground.resize(WIDTH * WIDTH)
-	tiers.resize(WIDTH * WIDTH)
+	areas.resize(WIDTH * WIDTH)
 	var start := origin() - Vector2i(PAD, PAD)
 	var near_cave := WorldMap.CAVE_RECT.grow(20).intersects(Rect2i(start, Vector2i(WIDTH, WIDTH)))
 	for y in WIDTH:
@@ -78,10 +81,11 @@ func _plan_ground() -> void:
 			for site in _sites:
 				var depth := site.depth(cell)
 				if depth < 1.0:
-					found = Vector2i(site.region.tier, Ground.TOWN if depth < 0.72 and site.is_settlement() else Ground.SHORE \
+					var area := found.x if _map.areas[found.x].region == site.region else site.region.areas[0].index
+					found = Vector2i(area, Ground.TOWN if depth < 0.72 and site.is_settlement() else Ground.SHORE \
 							if depth < 0.55 else Ground.GRASS)
 			ground[y * WIDTH + x] = found.y
-			tiers[y * WIDTH + x] = found.x
+			areas[y * WIDTH + x] = found.x
 	for stamp in _map.stamps_in(chunk):
 		var reach := stamp.z
 		for y in range(maxi(floori(stamp.y - reach) - start.y, 0), mini(ceili(stamp.y + reach) - start.y + 1, WIDTH)):
@@ -127,12 +131,12 @@ func _plan_sites() -> void:
 			continue
 		var region := site.region
 		if site.kind == Site.Kind.LAIR:
-			mobs.append([region.boss, region.levels.y, site.position(), false])
+			mobs.append([region.boss, region.levels.y, site.position(), false, region])
 		elif site.kind == Site.Kind.RUIN:
 			chests.append([site.position(), region.tier])
 			for i in 3:
 				var at := site.position() + Vector2.from_angle(i * TAU / 3.0 + _random.randf()) * 48.0
-				mobs.append([_pick_mob(region), mini(_map.level_at(site.cell, region) + 1, region.levels.y), at, i == 0])
+				mobs.append([_pick_mob(area_at(site.cell)), mini(_map.level_at(site.cell, region) + 1, region.levels.y), at, i == 0, region])
 
 
 func _plan_mobs() -> void:
@@ -146,17 +150,41 @@ func _plan_group(is_animals: bool) -> void:
 	var middle := origin() + Vector2i(_random.randi_range(2, SIZE - 3), _random.randi_range(2, SIZE - 3))
 	if not _is_quiet(middle):
 		return
-	var region := region_at(middle)
-	var data: EnemyData = region.animals[_random.randi() % region.animals.size()] if is_animals else _pick_mob(region)
+	var area := area_at(middle)
+	var region := area.region
+	var data: EnemyData = region.animals[_random.randi() % region.animals.size()] if is_animals else _pick_mob(area)
 	var level := _map.level_at(middle, region)
 	for i in _random.randi_range(data.group.x, data.group.y):
 		var cell := middle + Vector2i(_random.randi_range(-3, 3), _random.randi_range(-3, 3))
 		if _is_inside(cell) and Ground.is_open(ground_at(cell)):
 			mobs.append([data, clampi(level + _random.randi_range(-1, 0), region.levels.x, region.levels.y), center_of(cell),
-					not is_animals and _random.randf() < Scaling.BALANCE.elite_chance])
+					not is_animals and _random.randf() < Scaling.BALANCE.elite_chance, region])
 
 
-func _pick_mob(region: RegionData) -> EnemyData:
+## Patrols walk the roads, and where no side rules they run into each other.
+## The first region is too far from the war.
+func _plan_squads() -> void:
+	var stamps := _map.stamps_in(chunk)
+	if stamps.is_empty() or _random.randf() > Scaling.BALANCE.patrol_chance:
+		return
+	var stamp := stamps[_random.randi() % stamps.size()]
+	var cell := Vector2i(Vector2(stamp.x, stamp.y).round())
+	if not _is_inside(cell):
+		return
+	var region := area_at(cell).region
+	for site in _sites:
+		if Vector2(site.cell).distance_to(cell) < site.size() * 1.25 + QUIET:
+			return
+	if region.tier > 0:
+		squads.append([center_of(cell), _map.level_at(cell, region), region, region.faction == &"" and _random.randf() < 0.6])
+
+
+## Half of them are the creature this area is known for.
+func _pick_mob(area: AreaPlace) -> EnemyData:
+	var favorite := area.mob_data()
+	if favorite != null and _random.randf() < 0.5:
+		return favorite
+	var region := area.region
 	return region.mobs[_random.randi() % region.mobs.size()]
 
 
@@ -183,8 +211,7 @@ func _plan_resources() -> void:
 			var cell := origin() + Vector2i(x, y) + Vector2i(_random.randi_range(0, 2), _random.randi_range(0, 2))
 			if not _is_inside(cell) or not Ground.is_open(ground_at(cell)):
 				continue
-			var region := region_at(cell)
-			var data := _pick_resource(region, _map.forest(cell.x, cell.y))
+			var data := _pick_resource(area_at(cell), _map.forest(cell.x, cell.y))
 			if data == null:
 				continue
 			var radius := _random.randf_range(data.radius_min, data.radius_max)
@@ -193,10 +220,11 @@ func _plan_resources() -> void:
 				resources.append([data, at, radius])
 
 
-func _pick_resource(region: RegionData, woods: float) -> HarvestData:
-	if _random.randf() < region.trees * woods:
+func _pick_resource(area: AreaPlace, woods: float) -> HarvestData:
+	var region := area.region
+	if _random.randf() < area.trees * woods:
 		return Harvests.pick(region, HarvestType.Where.FOREST, 0.0)
-	var found := Harvests.pick(region, HarvestType.Where.ROCKS, _random.randf() / region.rocks)
+	var found := Harvests.pick(region, HarvestType.Where.ROCKS, _random.randf() / maxf(area.rocks, 0.01))
 	return found if found != null else Harvests.pick(region, HarvestType.Where.OPEN, _random.randf())
 
 
@@ -218,9 +246,9 @@ func _plan_details() -> void:
 		var cell := origin() + Vector2i(_random.randi_range(0, SIZE - 1), _random.randi_range(0, SIZE - 1))
 		if not Ground.is_open(ground_at(cell)):
 			continue
-		var region := region_at(cell)
+		var area := area_at(cell)
 		var at := center_of(cell) + Vector2(_random.randf_range(-6, 6), _random.randf_range(-6, 6))
 		if _random.randf() < 0.25:
-			details.append([at, 2.0, region.material_color(&"herb")])
+			details.append([at, 2.0, area.region.material_color(&"herb")])
 		else:
-			details.append([at, _random.randf_range(2.0, 4.0), region.grass_dark.darkened(0.18)])
+			details.append([at, _random.randf_range(2.0, 4.0), area.tint(area.region.grass_dark).darkened(0.18)])

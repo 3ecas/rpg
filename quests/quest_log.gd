@@ -17,6 +17,7 @@ var _player: Player
 func _init(player: Player) -> void:
 	_player = player
 	player.killed.connect(_on_killed)
+	player.captured.connect(_on_captured)
 	player.state.changed.connect(changed.emit)
 
 
@@ -29,6 +30,9 @@ func quests() -> Array[Quest]:
 
 func can_take(quest: Quest) -> bool:
 	if active.has(quest.id) or done.has(quest.id) or quest.level > _player.experience.level + 1:
+		return false
+	# No war to fight at home.
+	if quest.is_war() and (_player.faction == &"" or quest.region.faction == _player.faction):
 		return false
 	for id in quest.after:
 		if not done.has(id):
@@ -81,7 +85,19 @@ func finish(quest: Quest) -> void:
 func _on_killed(data: EnemyData) -> void:
 	for id in active:
 		var quest := QuestBook.find(id)
-		if quest.goal == Quest.Goal.KILL and quest.target == data.id and active[id] < quest.count:
-			active[id] += 1
-			said.emit(quest.describe_goal(active[id]))
-			changed.emit()
+		if (quest.goal == Quest.Goal.KILL and quest.target == data.id) or (quest.goal == Quest.Goal.SOLDIERS and data.faction != &""):
+			_count(quest)
+
+
+func _on_captured(region: RegionData) -> void:
+	for id in active:
+		var quest := QuestBook.find(id)
+		if quest.goal == Quest.Goal.CAPTURE and quest.region == region:
+			_count(quest)
+
+
+func _count(quest: Quest) -> void:
+	if active[quest.id] < quest.count:
+		active[quest.id] += 1
+		said.emit(quest.describe_goal(active[quest.id]))
+		changed.emit()

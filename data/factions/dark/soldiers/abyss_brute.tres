@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/tank.tres" id="1_eou37"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_sdiw0"]
+
+[resource]
+script = ExtResource("2_sdiw0")
+id = &"abyss_brute"
+display_name = "Abyss Brute"
+role = ExtResource("1_eou37")
+order = 20
+shape = 2
+color = Color(0.2901961, 0.21960784, 0.4392157, 1)
+loot = Array[StringName]([&"cloth", &"ingot"])

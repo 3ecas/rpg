@@ -1,13 +1,17 @@
 class_name Enemy
 extends CharacterBody2D
-## Any creature: mobs, animals and bosses. How it acts follows from its data.
+## Any creature: mobs, animals, bosses and the soldiers of both sides. How it
+## acts follows from its data. Soldiers also fight the soldiers of the other side.
 
 signal died
 
 ## Further away than this, an enemy with nothing to do rests.
 const REST_DISTANCE := 420.0
+const SOLDIER_REST_DISTANCE := 560.0
 ## It gives up the chase this far from home and walks back.
-const LEASH := 320.0
+const LEASH := 400.0
+## Seconds between two looks around for soldiers of the other side.
+const SEARCH_PAUSE := 0.35
 const WINDUP := 0.4
 const ATTACK_COOLDOWN := 0.9
 const SHOT_COOLDOWN := 1.7
@@ -23,6 +27,12 @@ var data: EnemyData
 
 var player: Player
 var level := 1
+## Where it lives, which decides its loot.
+var region: RegionData
+## Who it fights: the player, or for soldiers also each other.
+var target: Node2D
+## A soldier of the side the player chose.
+var is_ally := false
 ## Elites are bigger, stronger and give more.
 var is_elite := false
 var radius := 5.0
@@ -42,11 +52,13 @@ var _burn := 0
 var _burn_ticks := 0
 var _burn_wait := 0.0
 var _provoked := false
+var _search := 0.0
+var _hurt_by_player := false
 var _label: WorldLabel
 var _boss: BossAttacks
 
 
-static func create(from: EnemyData, at_level: int, at: Vector2, target: Player) -> Enemy:
+static func create(from: EnemyData, at_level: int, at: Vector2, by: Player, lives_in: RegionData = null) -> Enemy:
 	# Loaded here instead of preloaded, because the scene needs this script first.
 	if _scene == null:
 		_scene = load("res://enemies/enemy.tscn")
@@ -54,12 +66,12 @@ static func create(from: EnemyData, at_level: int, at: Vector2, target: Player) 
 	enemy.data = from
 	enemy.level = at_level
 	enemy.position = at
-	enemy.player = target
+	enemy.player = by
+	enemy.region = lives_in if lives_in != null else Regions.all()[Regions.tier_for_level(at_level)]
 	return enemy
 
 
 func _ready() -> void:
-	add_to_group("hittable")
 	_home = position
 	var strength := Scaling.BALANCE.elite_strength if is_elite else 1.0
 	radius = data.radius * (1.35 if is_elite else 1.0)
@@ -77,14 +89,49 @@ func _ready() -> void:
 		add_child(_boss)
 	if player != null:
 		player.experience.leveled_up.connect(_color_label.unbind(1))
-		_color_label()
+		player.faction_changed.connect(_take_side)
+		_take_side()
+
+
+func is_soldier() -> bool:
+	return data.faction != &""
+
+
+## The player cannot hurt soldiers of the own side.
+func _take_side() -> void:
+	is_ally = is_soldier() and data.faction == player.faction
+	target = null if is_soldier() else player
+	_last_seen = Vector2.INF
+	if is_soldier():
+		add_to_group("soldiers")
+	if is_ally:
+		remove_from_group("hittable")
+	else:
+		add_to_group("hittable")
+	_color_label()
+
+
+## Lets a soldier walk to a place and guard it.
+func send_to(post: Vector2) -> void:
+	_home = post
+
+
+func can_be_attacked() -> bool:
+	return health > 0
+
+
+## Much stronger creatures notice the player from further away.
+func sight() -> float:
+	return data.sight * clampf(1.0 + (level - player.experience.level) * 0.05, 0.75, 1.6)
 
 
 ## Gray is easy, white is fair, orange and red are dangerous.
 func _color_label() -> void:
 	var ahead := level - player.experience.level
 	var color := Color.WHITE
-	if data.temper != EnemyRole.Temper.HOSTILE:
+	if is_ally:
+		color = Color(0.6, 0.85, 1.0)
+	elif data.temper != EnemyRole.Temper.HOSTILE:
 		color = Color(0.75, 0.95, 0.7)
 	elif ahead >= 5:
 		color = Color(1.0, 0.35, 0.3)
@@ -99,7 +146,7 @@ func _physics_process(delta: float) -> void:
 	if player == null:
 		return
 	if _last_seen == Vector2.INF and not _going_home and _knockback == Vector2.ZERO and _burn_ticks == 0 \
-			and global_position.distance_to(player.global_position) > REST_DISTANCE:
+			and global_position.distance_to(player.global_position) > (SOLDIER_REST_DISTANCE if is_soldier() else REST_DISTANCE):
 		return
 	_flash = maxf(_flash - delta, 0.0)
 	_slow = maxf(_slow - delta, 0.0)
@@ -111,13 +158,37 @@ func _physics_process(delta: float) -> void:
 	if health <= 0:
 		return
 
+	if is_soldier():
+		_look_for_foes(delta)
 	if _going_home:
 		_walk_home()
-	elif player.health > 0 and not player.in_safe_area:
+	elif is_instance_valid(target) and target.can_be_attacked():
 		_think(delta)
 	elif _last_seen != Vector2.INF:
 		_give_up()
+	elif is_soldier() and global_position.distance_to(_home) > 24.0:
+		velocity += global_position.direction_to(_home) * _pace()
 	move_and_slide()
+
+
+func _look_for_foes(delta: float) -> void:
+	_search -= delta
+	if _search > 0.0:
+		return
+	_search = SEARCH_PAUSE
+	var best: Node2D = null
+	var closest := data.sight * 1.3
+	for node: Enemy in get_tree().get_nodes_in_group("soldiers"):
+		var away := node.global_position.distance_to(global_position)
+		if node.data.faction != data.faction and away < closest and node.can_be_attacked():
+			closest = away
+			best = node
+	if not is_ally and player.faction != &"" and player.can_be_attacked() \
+			and player.global_position.distance_to(global_position) < closest:
+		best = player
+	if best != null:
+		target = best
+		_going_home = false
 
 
 func _pace() -> float:
@@ -125,11 +196,12 @@ func _pace() -> float:
 
 
 func _think(delta: float) -> void:
-	var offset := player.global_position - global_position
+	var offset := target.global_position - global_position
+	var sees := sight()
 	if data.temper == EnemyRole.Temper.SHY:
-		if offset.length() < data.sight or _provoked:
+		if offset.length() < sees or _provoked:
 			velocity -= offset.normalized() * _pace()
-			if offset.length() > data.sight * 2.0:
+			if offset.length() > sees * 2.0:
 				_provoked = false
 		return
 	if data.temper == EnemyRole.Temper.CALM and not _provoked:
@@ -145,8 +217,8 @@ func _think(delta: float) -> void:
 			_attack(offset)
 		return
 
-	if offset.length() < data.sight and _can_see_player():
-		_last_seen = player.global_position
+	if offset.length() < sees and _can_see_target():
+		_last_seen = target.global_position
 		if data.shoots and offset.length() < data.sight * 0.75:
 			if _cooldown <= 0.0:
 				_windup = WINDUP
@@ -171,8 +243,12 @@ func _attack(offset: Vector2) -> void:
 		shoot(offset.normalized(), 1.0)
 		return
 	_cooldown = ATTACK_COOLDOWN
-	if offset.length() < radius + STRIKE_REACH and _can_see_player():
-		player.take_damage(damage, level)
+	if offset.length() < radius + STRIKE_REACH and _can_see_target():
+		target.take_damage(_damage_to_target(), level)
+
+
+func _damage_to_target() -> int:
+	return damage if target == player else maxi(roundi(damage * Scaling.BALANCE.soldier_damage), 1)
 
 
 func shoot(direction: Vector2, strength: float) -> void:
@@ -180,10 +256,10 @@ func shoot(direction: Vector2, strength: float) -> void:
 	shot.direction = direction
 	shot.speed = 115.0
 	shot.distance = 190.0
-	shot.damage = roundi(damage * strength)
+	shot.damage = roundi(_damage_to_target() * strength)
 	shot.color = data.color.lightened(0.3)
 	shot.shooter_level = level
-	shot.player = player
+	shot.victim = target
 	shot.position = position + direction * radius
 	get_parent().add_child(shot)
 
@@ -206,12 +282,12 @@ func _walk_home() -> void:
 
 ## True while it is after the player.
 func is_hunting() -> bool:
-	return _last_seen != Vector2.INF
+	return _last_seen != Vector2.INF and target == player
 
 
-func _can_see_player() -> bool:
+func _can_see_target() -> bool:
 	var query := PhysicsRayQueryParameters2D.create(
-			global_position, player.global_position, Player.WORLD_MASK)
+			global_position, target.global_position, Player.WORLD_MASK)
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 
@@ -219,12 +295,41 @@ func take_hit(amount: int, direction: Vector2, _weapon: ItemData) -> void:
 	if health <= 0:
 		return
 	_knockback = direction * data.knockback
+	if _last_seen == Vector2.INF:
+		_call_for_help()
+	_hurt_by_player = true
 	_going_home = false
 	_provoked = true
 	# Getting hit always wakes it up, even from out of sight.
 	if player != null:
+		target = player
 		_last_seen = player.global_position
 	_lose(amount, Color.WHITE)
+
+
+## A blow from a soldier of the other side.
+func take_damage(amount: int, _attacker_level: int) -> void:
+	_going_home = false
+	_lose(amount, Color(0.75, 0.75, 0.8))
+
+
+## Nobody fights alone: others of its kind nearby join in.
+func _call_for_help() -> void:
+	if player == null or data.temper == EnemyRole.Temper.SHY:
+		return
+	for node in get_tree().get_nodes_in_group("hittable"):
+		if node is Enemy and node != self and node.data.faction == data.faction \
+				and (node.data.id == data.id or is_soldier()) \
+				and node.global_position.distance_to(global_position) < Scaling.BALANCE.help_distance:
+			node.join_hunt(player)
+
+
+func join_hunt(prey: Player) -> void:
+	if health > 0 and _last_seen == Vector2.INF:
+		_provoked = true
+		_going_home = false
+		target = prey
+		_last_seen = prey.global_position
 
 
 func afflict(slow_seconds: float, burn: int) -> void:
@@ -252,7 +357,7 @@ func _lose(amount: int, color: Color) -> void:
 	_flash = 0.12
 	FloatingText.spawn(self, str(amount), color)
 	if health <= 0:
-		if player != null:
+		if player != null and _hurt_by_player:
 			_reward()
 		died.emit()
 		queue_free()
@@ -263,7 +368,7 @@ func _reward() -> void:
 	var behind := player.experience.level - level - 4
 	var share := clampf(1.0 - behind * 0.15, 0.1, 1.0)
 	var bonus := Scaling.BALANCE.elite_strength if is_elite else 1.0
-	player.gain_experience(maxi(roundi(Scaling.mob_experience(level) * data.experience * bonus * share), 1))
+	player.gain_experience(maxi(roundi(Scaling.mob_experience(level) * data.experience * bonus * share * player.home_bonus), 1))
 	Loot.drop(self)
 	player.killed.emit(data)
 
@@ -279,10 +384,12 @@ func _draw() -> void:
 	var outline := Color.TRANSPARENT
 	if is_elite:
 		outline = Color(1.0, 0.85, 0.3)
+	elif is_soldier():
+		outline = Factions.color_of(data.faction)
 	elif data.is_boss:
 		outline = Color(0.1, 0.05, 0.1)
 	Shapes.draw(self, data.shape, radius, color, outline)
 	if health < max_health:
 		var width := radius * 2.0 + 4.0
 		draw_rect(Rect2(-width / 2.0, -radius - 7, width, 2), Color(0, 0, 0, 0.7))
-		draw_rect(Rect2(-width / 2.0, -radius - 7, width * health / max_health, 2), Color(0.9, 0.25, 0.25))
+		draw_rect(Rect2(-width / 2.0, -radius - 7, width * health / max_health, 2), Color(0.35, 0.7, 1.0) if is_ally else Color(0.9, 0.25, 0.25))

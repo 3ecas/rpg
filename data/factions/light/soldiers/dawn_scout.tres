@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fast.tres" id="1_gsqua"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_uj55f"]
+
+[resource]
+script = ExtResource("2_uj55f")
+id = &"dawn_scout"
+display_name = "Dawn Scout"
+role = ExtResource("1_gsqua")
+order = 30
+shape = 3
+color = Color(1, 0.9490196, 0.78431374, 1)
+loot = Array[StringName]([&"cloth"])

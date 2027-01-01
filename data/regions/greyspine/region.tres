@@ -1,7 +1,49 @@
 [gd_resource type="Resource" script_class="RegionData" format=3]
 
 [ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_wtvwc"]
+[ext_resource type="Script" path="res://world/regions/area_place.gd" id="1_yaej7"]
 [ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_yaej7"]
+
+[sub_resource type="Resource" id="Resource_qvij3"]
+script = ExtResource("1_yaej7")
+title = "Ogre Shoulders"
+land = 4
+place = Vector2(-0.01, 0.07)
+mob = &"hill_ogre"
+
+[sub_resource type="Resource" id="Resource_pwsou"]
+script = ExtResource("1_yaej7")
+title = "Griffin Crown"
+land = 4
+place = Vector2(0.59999996, 0.24)
+mob = &"peak_griffin"
+
+[sub_resource type="Resource" id="Resource_w3v63"]
+script = ExtResource("1_yaej7")
+title = "Trollbridge"
+place = Vector2(-0.14, 0.65999997)
+mob = &"ridge_troll"
+
+[sub_resource type="Resource" id="Resource_cpqwi"]
+script = ExtResource("1_yaej7")
+title = "Deep Gate"
+land = 4
+place = Vector2(-0.65, 0.04)
+mob = &"deep_dweller"
+
+[sub_resource type="Resource" id="Resource_8fa72"]
+script = ExtResource("1_yaej7")
+title = "Runestone Vale"
+land = 2
+place = Vector2(-0.26999998, -0.55)
+mob = &"rune_keeper"
+
+[sub_resource type="Resource" id="Resource_qtmux"]
+script = ExtResource("1_yaej7")
+title = "Impfall"
+land = 4
+place = Vector2(0.42999998, -0.42999998)
+mob = &"stone_imp"
 
 [sub_resource type="Resource" id="Resource_r1dn8"]
 script = ExtResource("2_yaej7")
@@ -25,9 +67,11 @@ script = ExtResource("1_wtvwc")
 id = &"greyspine"
 display_name = "Greyspine Mountains"
 levels = Vector2i(38, 43)
+outposts = 4
 center = Vector2i(740, -470)
 size = Vector2(350, 310)
 settlements = Array[ExtResource("2_yaej7")]([SubResource("Resource_r1dn8"), SubResource("Resource_wrfib"), SubResource("Resource_uqmwj")])
+areas = Array[ExtResource("1_yaej7")]([SubResource("Resource_qvij3"), SubResource("Resource_pwsou"), SubResource("Resource_w3v63"), SubResource("Resource_cpqwi"), SubResource("Resource_8fa72"), SubResource("Resource_qtmux")])
 grass = Color(0.43529412, 0.47843137, 0.4, 1)
 grass_dark = Color(0.3882353, 0.43137255, 0.36078432, 1)
 road = Color(0.52156866, 0.47843137, 0.40784314, 1)

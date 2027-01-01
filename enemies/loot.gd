@@ -1,11 +1,11 @@
 class_name Loot
-## Decides what a defeated enemy leaves behind. The tier follows its level.
+## Decides what a defeated enemy leaves behind. The materials are those of its region.
 ## The chances are in data/balance.tres.
 
 
 static func drop(enemy: Enemy) -> void:
 	var data := enemy.data
-	var tier := Regions.tier_for_level(enemy.level)
+	var tier := enemy.region.tier
 	var balance := Scaling.BALANCE
 	if data.temper == EnemyRole.Temper.HOSTILE:
 		var coins := Scaling.mob_coins(enemy.level) * randf_range(0.7, 1.3) * (balance.boss_coins if data.is_boss else balance.elite_coins if enemy.is_elite else 1.0)

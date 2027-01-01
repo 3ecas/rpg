@@ -32,10 +32,13 @@ static func _write_region(region: RegionData) -> void:
 	story.is_story = true
 	story.reward = Items.tiered(&"talisman_might", region.tier, Rarity.RARE)
 	_set_rewards(story, 0.6, 12.0)
-	if region.tier > 0:
-		story.after = [StringName("letter_%s" % Regions.all()[region.tier - 1].id)]
+	# Islands stand outside the main story.
+	var chain := Regions.mainland()
+	var chapter := chain.find(region)
+	if chapter > 0:
+		story.after = [StringName("letter_%s" % chain[chapter - 1].id)]
 		# Skipping ahead is fine too, but the story should be read in order.
-		story.text += " They say you carry %d of the twelve shards already." % region.tier
+		story.text += " They say you carry %d of the twelve shards already." % chapter
 
 	var next := 1
 	for i in region.mobs.size():
@@ -52,8 +55,8 @@ static func _write_region(region: RegionData) -> void:
 	for task in _tasks:
 		if task.fits(region) and _write_task(region, task, people[next % people.size()]):
 			next += 1
-	if region.tier + 1 < Regions.all().size():
-		var beyond: RegionData = Regions.all()[region.tier + 1]
+	if chapter >= 0 and chapter + 1 < chain.size():
+		var beyond := chain[chapter + 1]
 		var friend: Person = People.in_region(beyond)[0]
 		var letter := _add(region, "letter", "The Road to %s" % beyond.display_name,
 				"One shard is quiet, but the others are singing. Take this letter to %s in %s. They will know where to look next."
@@ -69,6 +72,8 @@ static func _write_region(region: RegionData) -> void:
 
 ## Returns false when the region does not have what the task asks for.
 static func _write_task(region: RegionData, task: QuestTemplate, giver: Person) -> bool:
+	if task.goal == Quest.Goal.SOLDIERS or task.goal == Quest.Goal.CAPTURE:
+		return _write_war_task(region, task, giver)
 	var item := Items.tiered(task.target, region.tier) if task.goal == Quest.Goal.COLLECT else null
 	var creatures := (region.mobs + region.animals).filter(func(each: EnemyData) -> bool: return each.id == task.target)
 	if item == null and creatures.is_empty():
@@ -83,6 +88,20 @@ static func _write_task(region: RegionData, task: QuestTemplate, giver: Person) 
 		quest.count = task.count
 	else:
 		_hunt(quest, creatures[0], task.count)
+	if task.reward != &"":
+		quest.reward = Items.tiered(task.reward, region.tier)
+	_set_rewards(quest, task.experience, task.coins)
+	return true
+
+
+## The first region is too far from the war for these.
+static func _write_war_task(region: RegionData, task: QuestTemplate, giver: Person) -> bool:
+	if region.tier == 0 or region.outposts == 0:
+		return false
+	var quest := _add(region, String(task.id), task.write_title(region.display_name), task.write_text(region.display_name),
+			mini(region.levels.x + task.level_offset, region.levels.y), giver)
+	quest.goal = task.goal
+	quest.count = task.count
 	if task.reward != &"":
 		quest.reward = Items.tiered(task.reward, region.tier)
 	_set_rewards(quest, task.experience, task.coins)

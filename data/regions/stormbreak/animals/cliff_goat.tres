@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/calm.tres" id="1_s1b0h"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_p3vxq"]
+
+[resource]
+script = ExtResource("2_p3vxq")
+id = &"cliff_goat"
+display_name = "Cliff Goat"
+role = ExtResource("1_s1b0h")
+order = 20
+shape = 2
+color = Color(0.78431374, 0.7607843, 0.7058824, 1)
+loot = Array[StringName]([&"meat", &"hide"])

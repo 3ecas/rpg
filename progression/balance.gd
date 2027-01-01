@@ -11,7 +11,7 @@ extends Resource
 @export var growth_curve := 0.004
 
 @export_group("Player at level 1")
-@export var player_health := 100.0
+@export var player_health := 70.0
 ## Damage that levels add on top of the weapon.
 @export var player_damage := 4.0
 @export var weapon_damage := 13.0
@@ -21,18 +21,30 @@ extends Resource
 @export var armor_softness := 40.0
 
 @export_group("Mobs at level 1")
-@export var mob_health := 30.0
+@export var mob_health := 42.0
 ## Extra health per level, because gear gets better faster than levels.
 @export var mob_health_growth := 0.02
-@export var mob_damage := 11.0
+@export var mob_damage := 19.0
 @export var mob_experience := 12.0
 @export var mob_coins := 2.0
 
+## Creatures of one kind this close to each other fight together.
+@export var help_distance := 85.0
+
+@export_group("Danger")
+## Health that comes back per second after a quiet moment, as a part of all health.
+@export_range(0.0, 0.2, 0.005) var rest_healing := 0.02
+## How long that quiet moment is, in seconds.
+@export var rest_delay := 9.0
+## What dying costs: a part of the coins, and a part of the level in progress.
+@export_range(0.0, 1.0, 0.01) var death_coins := 0.1
+@export_range(0.0, 1.0, 0.01) var death_experience := 0.15
+
 @export_group("Elites and bosses")
-@export_range(0.0, 1.0, 0.01) var elite_chance := 0.04
+@export_range(0.0, 1.0, 0.01) var elite_chance := 0.06
 ## Times the health and experience of a normal mob.
 @export var elite_strength := 2.2
-@export var elite_damage := 1.35
+@export var elite_damage := 1.5
 @export var elite_coins := 4.0
 @export var boss_coins := 20.0
 
@@ -40,6 +52,21 @@ extends Resource
 ## Mobs of the same level to beat for the next level: kills_base + level * kills_per_level.
 @export var kills_base := 4.0
 @export var kills_per_level := 0.95
+
+@export_group("War")
+## Chance that soldiers walk a stretch of road.
+@export_range(0.0, 1.0, 0.01) var patrol_chance := 0.3
+## Seconds between attacks on outposts, and how long one lasts.
+@export var attack_pause := 110.0
+@export var attack_seconds := 150.0
+## Chance that an outpost falls when the player does not come to help.
+@export_range(0.0, 1.0, 0.01) var attack_success := 0.5
+## Seconds to take an outpost once its defenders are gone.
+@export var capture_seconds := 12.0
+## Soldiers hurt each other only this much, so battles last.
+@export var soldier_damage := 0.35
+## Extra experience on land that your side holds.
+@export var home_bonus := 0.1
 
 @export_group("Coins")
 @export var price := 12.0

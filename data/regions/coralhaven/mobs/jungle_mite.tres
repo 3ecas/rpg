@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/swarm.tres" id="1_oa2xv"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_xbhe2"]
+
+[resource]
+script = ExtResource("2_xbhe2")
+id = &"jungle_mite"
+display_name = "Jungle Mite"
+role = ExtResource("1_oa2xv")
+color = Color(0.70980394, 0.7882353, 0.29803923, 1)
+loot = Array[StringName]([&"essence"])

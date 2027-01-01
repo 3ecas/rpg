@@ -1,0 +1,116 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://world/regions/area_place.gd" id="1_yq6e4"]
+[ext_resource type="Script" path="res://world/regions/region_data.gd" id="2_pe3js"]
+[ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="3_7a1cb"]
+
+[sub_resource type="Resource" id="Resource_dl13c"]
+script = ExtResource("1_yq6e4")
+title = "Thunderhead"
+land = 4
+place = Vector2(0.01, 0.07)
+mob = &"storm_giant"
+
+[sub_resource type="Resource" id="Resource_40mxt"]
+script = ExtResource("1_yq6e4")
+title = "Wrecked Armada"
+land = 5
+place = Vector2(0.65, 0.02)
+mob = &"drowned_marine"
+
+[sub_resource type="Resource" id="Resource_dbcbg"]
+script = ExtResource("1_yq6e4")
+title = "Gale Woods"
+land = 1
+place = Vector2(0.099999994, 0.66999996)
+mob = &"gale_wisp"
+
+[sub_resource type="Resource" id="Resource_fchal"]
+script = ExtResource("1_yq6e4")
+title = "Seal Shallows"
+land = 3
+place = Vector2(-0.59999996, 0.26)
+mob = &"spark_eel"
+
+[sub_resource type="Resource" id="Resource_stbo6"]
+script = ExtResource("1_yq6e4")
+title = "Lightning Field"
+land = 2
+place = Vector2(-0.44, -0.42)
+mob = &"thunder_ram"
+
+[sub_resource type="Resource" id="Resource_ax6lg"]
+script = ExtResource("1_yq6e4")
+title = "Mutineers' Camp"
+place = Vector2(0.25, -0.55)
+mob = &"mutineer"
+
+[sub_resource type="Resource" id="Resource_xiykg"]
+script = ExtResource("3_7a1cb")
+title = "Anchorhold"
+size = 1
+place = Vector2(-0.3, -0.2)
+has_harbor = true
+
+[sub_resource type="Resource" id="Resource_vk7yk"]
+script = ExtResource("3_7a1cb")
+title = "Thunder Rock"
+place = Vector2(0.45, 0.3)
+
+[resource]
+script = ExtResource("2_pe3js")
+id = &"stormbreak"
+display_name = "Stormbreak Isle"
+levels = Vector2i(30, 35)
+outposts = 4
+center = Vector2i(950, 1130)
+size = Vector2(230, 165)
+settlements = Array[ExtResource("3_7a1cb")]([SubResource("Resource_xiykg"), SubResource("Resource_vk7yk")])
+areas = Array[ExtResource("1_yq6e4")]([SubResource("Resource_dl13c"), SubResource("Resource_40mxt"), SubResource("Resource_dbcbg"), SubResource("Resource_fchal"), SubResource("Resource_stbo6"), SubResource("Resource_ax6lg")])
+is_island = true
+grass = Color(0.37254903, 0.49803922, 0.45490196, 1)
+grass_dark = Color(0.32156864, 0.4392157, 0.41568628, 1)
+road = Color(0.56078434, 0.5254902, 0.44705883, 1)
+rock = Color(0.41568628, 0.44705883, 0.5019608, 1)
+water = Color(0.16470589, 0.30980393, 0.4, 1)
+shore = Color(0.6627451, 0.6431373, 0.54901963, 1)
+town = Color(0.49803922, 0.5019608, 0.47058824, 1)
+roof = Color(0.24705882, 0.37254903, 0.47058824, 1)
+wall = Color(0.5411765, 0.5647059, 0.627451, 1)
+trees = 0.3
+rocks = 0.2
+cliffs = 0.28
+tree_shape = 1
+material_names = Dictionary[StringName, String]({
+&"cloth": "Stormsilk",
+&"essence": "Thunder Essence",
+&"fruit": "Saltberry",
+&"gem": "Lightning Opal",
+&"herb": "Windsage",
+&"hide": "Sealskin",
+&"meat": "Seal Meat",
+&"metal": "Stormsteel",
+&"stone": "Thunderslate",
+&"wood": "Galewood"
+})
+material_colors = Dictionary[StringName, Color]({
+&"cloth": Color(0.7764706, 0.827451, 0.9019608, 1),
+&"essence": Color(0.62352943, 0.8156863, 1, 1),
+&"fruit": Color(0.47843137, 0.37254903, 0.6901961, 1),
+&"gem": Color(1, 0.9490196, 0.47843137, 1),
+&"herb": Color(0.64705884, 0.84705883, 0.7529412, 1),
+&"hide": Color(0.37254903, 0.41960785, 0.45882353, 1),
+&"meat": Color(0.65882355, 0.3529412, 0.34509805, 1),
+&"metal": Color(0.56078434, 0.7058824, 0.8509804, 1),
+&"stone": Color(0.34901962, 0.38431373, 0.4509804, 1),
+&"wood": Color(0.49019608, 0.5411765, 0.57254905, 1)
+})
+item_names = Dictionary[StringName, String]({
+&"dish_feast": "Storm Kettle",
+&"dish_grill": "Charred Seal",
+&"dish_pie": "Saltberry Pie"
+})
+story_title = "Eye of the Storm"
+story_text = "The storm has not moved in nine years. Both armies land here, and both blame the other for the thunder. They are wrong. The Tempest Queen sits in the eye and laughs. End her, and let us see the sun."
+treasure_name = "Crown of Thunder"
+treasure_type = &"staff"

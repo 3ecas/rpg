@@ -10,7 +10,7 @@ static var _all: Dictionary[StringName, Person] = {}
 static func build(map: WorldMap) -> void:
 	_all.clear()
 	var random := RandomNumberGenerator.new()
-	random.seed = WorldMap.SEED
+	random.seed = WorldMap.SHAPE.world_seed
 	var used := {}
 	for region in map.regions:
 		var number := 0

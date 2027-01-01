@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/boss.tres" id="1_qbaai"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_usajg"]
+
+[resource]
+script = ExtResource("2_usajg")
+id = &"tempest_queen"
+display_name = "Tempest Queen"
+role = ExtResource("1_qbaai")
+shape = 5
+color = Color(0.56078434, 0.72156864, 1, 1)
+loot = Array[StringName]([&"gem", &"essence"])
+attacks = Array[StringName]([&"volley", &"nova", &"summon"])

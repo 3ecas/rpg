@@ -9,6 +9,7 @@ const KEEP_DISTANCE := 2
 
 var ledger := Ledger.new()
 
+var _war: War
 var _map: WorldMap
 var _cave: PackedByteArray
 var _player: Player
@@ -19,7 +20,8 @@ var _finished: Dictionary[Vector2i, ChunkPlan] = {}
 var _lock := Mutex.new()
 
 
-func setup(map: WorldMap, cave: PackedByteArray, player: Player) -> void:
+func setup(map: WorldMap, cave: PackedByteArray, player: Player, war: War) -> void:
+	_war = war
 	_map = map
 	_cave = cave
 	_player = player
@@ -93,7 +95,7 @@ func _build(at: Vector2i, at_once: bool) -> void:
 	_lock.unlock()
 	var chunk := Chunk.new()
 	add_child(chunk)
-	chunk.build(plan, _tiles, _player, ledger, at_once)
+	chunk.build(plan, _tiles, _player, ledger, _war, at_once)
 	_chunks[at] = chunk
 
 

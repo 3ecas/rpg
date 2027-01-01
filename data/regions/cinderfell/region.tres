@@ -1,7 +1,49 @@
 [gd_resource type="Resource" script_class="RegionData" format=3]
 
 [ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_2d2ey"]
+[ext_resource type="Script" path="res://world/regions/area_place.gd" id="1_e04fu"]
 [ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_e04fu"]
+
+[sub_resource type="Resource" id="Resource_87tk8"]
+script = ExtResource("1_e04fu")
+title = "Obsidian Steps"
+land = 4
+place = Vector2(0, 0.07)
+mob = &"obsidian_sentinel"
+
+[sub_resource type="Resource" id="Resource_e54jb"]
+script = ExtResource("1_e04fu")
+title = "Drake's Roost"
+land = 4
+place = Vector2(0.63, 0.16)
+mob = &"ash_drake"
+
+[sub_resource type="Resource" id="Resource_agema"]
+script = ExtResource("1_e04fu")
+title = "Burning Fen"
+land = 3
+place = Vector2(-0.049999997, 0.66999996)
+mob = &"lava_slime"
+
+[sub_resource type="Resource" id="Resource_8lf4d"]
+script = ExtResource("1_e04fu")
+title = "Zealot's March"
+place = Vector2(-0.64, 0.13)
+mob = &"flame_zealot"
+
+[sub_resource type="Resource" id="Resource_che4s"]
+script = ExtResource("1_e04fu")
+title = "Char Forest"
+land = 1
+place = Vector2(-0.34, -0.5)
+mob = &"ember_imp"
+
+[sub_resource type="Resource" id="Resource_82lxg"]
+script = ExtResource("1_e04fu")
+title = "Houndfire"
+land = 5
+place = Vector2(0.37, -0.48999998)
+mob = &"magma_hound"
 
 [sub_resource type="Resource" id="Resource_anect"]
 script = ExtResource("2_e04fu")
@@ -13,6 +55,7 @@ place = Vector2(-0.25, 0.25)
 script = ExtResource("2_e04fu")
 title = "Emberwatch"
 place = Vector2(0.4, 0.3)
+has_harbor = true
 
 [sub_resource type="Resource" id="Resource_vajyu"]
 script = ExtResource("2_e04fu")
@@ -24,9 +67,11 @@ script = ExtResource("1_2d2ey")
 id = &"cinderfell"
 display_name = "Cinderfell"
 levels = Vector2i(53, 58)
+faction = &"dark"
 center = Vector2i(1370, -930)
 size = Vector2(400, 300)
 settlements = Array[ExtResource("2_e04fu")]([SubResource("Resource_anect"), SubResource("Resource_hpkh3"), SubResource("Resource_vajyu")])
+areas = Array[ExtResource("1_e04fu")]([SubResource("Resource_87tk8"), SubResource("Resource_e54jb"), SubResource("Resource_agema"), SubResource("Resource_8lf4d"), SubResource("Resource_che4s"), SubResource("Resource_82lxg")])
 grass = Color(0.2901961, 0.22745098, 0.21960784, 1)
 grass_dark = Color(0.24705882, 0.19215687, 0.1882353, 1)
 road = Color(0.43137255, 0.3254902, 0.28235295, 1)

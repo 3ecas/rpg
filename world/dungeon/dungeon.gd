@@ -26,7 +26,7 @@ var _gate: Block
 func build(player: Player) -> void:
 	_rows = DungeonMap.MAP.strip_edges().split("\n")
 	_round_corners()
-	tile_set = FlatTiles.create([FLOOR_COLOR, WALL_COLOR], [1])
+	tile_set = FlatTiles.create([FLOOR_COLOR, WALL_COLOR], [1], 2)
 	for y in _rows.size():
 		for x in _rows[y].length():
 			var cell := Vector2i(x, y)
@@ -118,7 +118,7 @@ func _add_pickup(item: ItemData, at: Vector2) -> void:
 
 
 func _add_enemy(data: EnemyData, level: int, at: Vector2, player: Player) -> Enemy:
-	var enemy := Enemy.create(data, level, at, player)
+	var enemy := Enemy.create(data, level, at, player, Regions.all()[0])
 	add_child(enemy)
 	return enemy
 

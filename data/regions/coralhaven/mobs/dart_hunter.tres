@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/caster.tres" id="1_gj02r"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_dexyt"]
+
+[resource]
+script = ExtResource("2_dexyt")
+id = &"dart_hunter"
+display_name = "Dart Hunter"
+role = ExtResource("1_gj02r")
+order = 30
+shape = 1
+color = Color(0.49803922, 0.7490196, 0.3529412, 1)
+loot = Array[StringName]([&"cloth"])

@@ -9,12 +9,14 @@ var _player: Player
 var _map: WorldMap
 var _painter: MapPainter
 var _discovered: Dictionary
+var _war: War
 ## Screen pixels per tile, and the tile in the middle of the screen.
 var _scale := 0.25
 var _middle := Vector2.ZERO
 
 
-func setup(player: Player, map: WorldMap, painter: MapPainter, discovered: Dictionary) -> void:
+func setup(player: Player, map: WorldMap, painter: MapPainter, discovered: Dictionary, war: War) -> void:
+	_war = war
 	_player = player
 	_map = map
 	_painter = painter
@@ -66,6 +68,11 @@ func _draw() -> void:
 		return
 	var corner := _on_screen(WorldMap.BOUNDS.position)
 	draw_texture_rect(_painter.texture, Rect2(corner, Vector2(WorldMap.BOUNDS.size) * _scale), false)
+	for region in _map.regions:
+		var side := _war.holder_of(region)
+		var strength := 0.34 if region.faction != &"" else 0.24
+		draw_texture_rect(_painter.lands[region.tier], Rect2(corner, Vector2(WorldMap.BOUNDS.size) * _scale), false,
+				Color(Factions.color_of(side), strength))
 	for road in _map.roads:
 		var line := PackedVector2Array()
 		for point in road:
@@ -75,9 +82,16 @@ func _draw() -> void:
 	var zoomed := _scale > _fit() * 1.5
 	for region in _map.regions:
 		# Higher when zoomed in, to leave room for the names of towns.
-		var at := _on_screen(region.center) - Vector2(0, 45 if zoomed else 0)
+		var at := _on_screen(_map.middle_of(region)) - Vector2(0, 45 if zoomed else 0)
 		_write(at - Vector2(0, 8), region.display_name, 21 if zoomed else 16, Color(1.0, 0.95, 0.8))
-		_write(at + Vector2(0, 10), "Level %d to %d" % [region.levels.x, region.levels.y], 12, _danger_color(region))
+		_write(at + Vector2(0, 10), "Level %d to %d%s" % [region.levels.x, region.levels.y, "" if region.faction != &"" else ", contested"], 12, _danger_color(region))
+	if _scale > _fit() * 2.3:
+		# An outpost already carries the name of its area.
+		var named := _war.holders.keys().map(func(site: Site) -> AreaPlace: return _map.area_at(site.cell))
+		for area in _map.areas:
+			if area in named:
+				continue
+			_write(_on_screen(_map.middles[area.index]), area.title, 13, Color(0.85, 0.95, 0.8))
 	for site in _map.sites:
 		_draw_site(site, zoomed)
 	_draw_quests()
@@ -86,6 +100,7 @@ func _draw() -> void:
 	draw_circle(you, 7.0, Color.BLACK)
 	draw_circle(you, 5.0, Color(0.35, 0.65, 1.0))
 	_write(Vector2(size.x / 2.0, 34), "World map", 24, PanelStyle.TITLE_COLOR)
+	_write(Vector2(size.x / 2.0, 58), "Light %d     Darkness %d     Flags are outposts" % [_war.count(&"light"), _war.count(&"dark")], 14, Color.WHITE)
 	_write(Vector2(size.x / 2.0, size.y - 18), "Wheel: zoom     Drag: move     M: close", 14, Color.WHITE)
 
 
@@ -109,6 +124,15 @@ func _draw_site(site: Site, zoomed: bool) -> void:
 		draw_line(at - Vector2(5, 5), at + Vector2(5, 5), Color(1.0, 0.25, 0.2), 3.0)
 		draw_line(at - Vector2(5, -5), at + Vector2(5, -5), Color(1.0, 0.25, 0.2), 3.0)
 		_write(at + Vector2(0, 19), site.region.boss.display_name, 12, Color(1.0, 0.6, 0.55))
+	elif site.kind == Site.Kind.OUTPOST:
+		var color := Factions.color_of(_war.holders[site])
+		if site == _war.attacked:
+			draw_arc(at, 9.0 + 3.0 * sin(Time.get_ticks_msec() * 0.008), 0.0, TAU, 24, Color(1.0, 0.3, 0.2), 2.5)
+		draw_line(at, at - Vector2(0, 11), Color.BLACK, 3.0)
+		draw_rect(Rect2(at - Vector2(0, 12), Vector2(9, 7)), Color.BLACK)
+		draw_rect(Rect2(at - Vector2(-1, 11), Vector2(7, 5)), color)
+		if zoomed:
+			_write(at + Vector2(0, 12), site.title, 11, color.lightened(0.3))
 	elif site.kind == Site.Kind.CAVE and zoomed:
 		_write(at, site.title, 12, Color.WHITE)
 

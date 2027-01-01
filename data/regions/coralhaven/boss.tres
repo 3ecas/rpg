@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/boss.tres" id="1_bxccm"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_tihav"]
+
+[resource]
+script = ExtResource("2_tihav")
+id = &"old_maw"
+display_name = "Old Maw"
+role = ExtResource("1_bxccm")
+color = Color(0.18431373, 0.49803922, 0.56078434, 1)
+loot = Array[StringName]([&"gem", &"essence"])
+attacks = Array[StringName]([&"slam", &"charge", &"nova"])

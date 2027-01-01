@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/swarm.tres" id="1_u8l0j"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_cy8md"]
+
+[resource]
+script = ExtResource("2_cy8md")
+id = &"spark_eel"
+display_name = "Spark Eel"
+role = ExtResource("1_u8l0j")
+order = 20
+shape = 3
+color = Color(0.9607843, 0.9019608, 0.3882353, 1)
+loot = Array[StringName]([&"hide"])

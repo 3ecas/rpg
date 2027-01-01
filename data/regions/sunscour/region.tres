@@ -1,13 +1,56 @@
 [gd_resource type="Resource" script_class="RegionData" format=3]
 
+[ext_resource type="Script" path="res://world/regions/area_place.gd" id="1_bjvcn"]
 [ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_ujmo8"]
 [ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_bjvcn"]
+
+[sub_resource type="Resource" id="Resource_6gy1n"]
+script = ExtResource("1_bjvcn")
+title = "Sea of Glass"
+land = 5
+place = Vector2(0.01, 0.07)
+mob = &"glass_scorpion"
+
+[sub_resource type="Resource" id="Resource_23kda"]
+script = ExtResource("1_bjvcn")
+title = "Sunken Tombs"
+land = 4
+place = Vector2(0.65, 0.02)
+mob = &"tomb_guardian"
+
+[sub_resource type="Resource" id="Resource_1kr2i"]
+script = ExtResource("1_bjvcn")
+title = "Mummy's Walk"
+land = 5
+place = Vector2(0.099999994, 0.66999996)
+mob = &"sand_mummy"
+
+[sub_resource type="Resource" id="Resource_amvlf"]
+script = ExtResource("1_bjvcn")
+title = "Green Mirage"
+land = 3
+place = Vector2(-0.59999996, 0.26)
+mob = &"sun_cultist"
+
+[sub_resource type="Resource" id="Resource_56nrd"]
+script = ExtResource("1_bjvcn")
+title = "Scarab Dunes"
+land = 5
+place = Vector2(-0.44, -0.42)
+mob = &"scarab"
+
+[sub_resource type="Resource" id="Resource_m4ip4"]
+script = ExtResource("1_bjvcn")
+title = "Stalker's Reach"
+place = Vector2(0.25, -0.55)
+mob = &"dune_stalker"
 
 [sub_resource type="Resource" id="Resource_pcso2"]
 script = ExtResource("2_bjvcn")
 title = "Qasira"
 size = 2
 place = Vector2(-0.12, 0)
+has_harbor = true
 
 [sub_resource type="Resource" id="Resource_cpnpx"]
 script = ExtResource("2_bjvcn")
@@ -24,9 +67,11 @@ script = ExtResource("1_ujmo8")
 id = &"sunscour"
 display_name = "The Sunscour"
 levels = Vector2i(32, 38)
+faction = &"dark"
 center = Vector2i(1480, 790)
 size = Vector2(400, 270)
 settlements = Array[ExtResource("2_bjvcn")]([SubResource("Resource_pcso2"), SubResource("Resource_cpnpx"), SubResource("Resource_g1ihj")])
+areas = Array[ExtResource("1_bjvcn")]([SubResource("Resource_6gy1n"), SubResource("Resource_23kda"), SubResource("Resource_1kr2i"), SubResource("Resource_amvlf"), SubResource("Resource_56nrd"), SubResource("Resource_m4ip4")])
 grass = Color(0.8509804, 0.72156864, 0.44313726, 1)
 grass_dark = Color(0.8, 0.6627451, 0.38431373, 1)
 road = Color(0.72156864, 0.5764706, 0.3529412, 1)

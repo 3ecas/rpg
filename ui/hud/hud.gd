@@ -18,6 +18,7 @@ var _message: MessageLabel
 var _announcement: Announcement
 var _fade: ScreenFade
 var _dead := false
+var _choosing := false
 ## Input action -> the screen it opens and closes.
 var _screens: Dictionary[StringName, Control] = {}
 
@@ -30,6 +31,8 @@ func setup(player: Player, world: World) -> void:
 	var prompt := PromptLabel.new()
 	var experience_bar := ExperienceBar.new()
 	var tracker := QuestTracker.new()
+	var war_bar := WarBar.new()
+	var glow := DangerGlow.new()
 	_hint = HintLabel.new()
 	_message = MessageLabel.new()
 	_announcement = Announcement.new()
@@ -41,10 +44,12 @@ func setup(player: Player, world: World) -> void:
 	_screens = {&"toggle_panel": panel, &"toggle_quests": quest_panel, &"toggle_map": map_screen}
 	for screen: Control in _screens.values():
 		screen.visible = false
-	for part: Control in [health_bar, coin_label, prompt, experience_bar, tracker, _hint, _announcement, _message,
+	for part: Control in [glow, war_bar, health_bar, coin_label, prompt, experience_bar, tracker, _hint, _announcement, _message,
 			_action_bar, panel, quest_panel, map_screen, _fade]:
 		add_child(part)
 
+	glow.setup(player)
+	war_bar.setup(world.war)
 	health_bar.setup(player)
 	coin_label.setup(player.state)
 	prompt.setup(player)
@@ -53,7 +58,7 @@ func setup(player: Player, world: World) -> void:
 	panel.setup(player)
 	quest_panel.setup(player)
 	quest_panel.close_pressed.connect(close_screens)
-	map_screen.setup(player, world.map, world.painter, world.discovered)
+	map_screen.setup(player, world.map, world.painter, world.discovered, world.war)
 	_hint.setup(player.state, panel)
 	_message.setup()
 	_announcement.setup()
@@ -66,7 +71,7 @@ func setup(player: Player, world: World) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _dead:
+	if _dead or _choosing:
 		return
 	if window != null:
 		for action in ["interact", "ui_cancel", "toggle_panel"]:
@@ -128,6 +133,24 @@ func close_window() -> void:
 	window.queue_free()
 	window = null
 	get_tree().paused = false
+
+
+## Asks for a side and waits. The game stands still meanwhile.
+func choose_side() -> void:
+	if _choosing:
+		return
+	_choosing = true
+	close_screens()
+	get_tree().paused = true
+	var choice := FactionWindow.new()
+	add_child(choice)
+	choice.setup()
+	choice.chosen.connect(func(side: StringName) -> void:
+		choice.queue_free()
+		_choosing = false
+		get_tree().paused = false
+		_player.join(side)
+		announce(Factions.find(side).army, Factions.find(side).motto))
 
 
 func say(text: String) -> void:

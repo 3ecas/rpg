@@ -2,7 +2,8 @@ class_name Quest
 extends RefCounted
 ## One task from a person. All of them are written by quest_book.gd.
 
-enum Goal { KILL, COLLECT, TALK }
+## Soldiers are those of the other side, and capture is an outpost in the region.
+enum Goal { KILL, COLLECT, TALK, SOLDIERS, CAPTURE }
 
 var id: StringName
 var title := ""
@@ -25,12 +26,20 @@ var coins := 0
 var reward: ItemData
 
 
+func is_war() -> bool:
+	return goal == Goal.SOLDIERS or goal == Goal.CAPTURE
+
+
 func describe_goal(progress: int) -> String:
 	match goal:
 		Goal.KILL:
 			return "Defeat %s  %d/%d" % [target_name, progress, count]
 		Goal.COLLECT:
 			return "Bring %s  %d/%d" % [target_name, progress, count]
+		Goal.SOLDIERS:
+			return "Defeat enemy soldiers  %d/%d" % [progress, count]
+		Goal.CAPTURE:
+			return "Capture outposts in %s  %d/%d" % [region.display_name, progress, count]
 	return "Speak to %s" % target_name
 
 

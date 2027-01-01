@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fighter.tres" id="1_dfcrb"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_a68x6"]
+
+[resource]
+script = ExtResource("2_a68x6")
+id = &"dawn_footman"
+display_name = "Dawn Footman"
+role = ExtResource("1_dfcrb")
+shape = 1
+color = Color(0.9098039, 0.8509804, 0.627451, 1)
+loot = Array[StringName]([&"cloth"])

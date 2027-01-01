@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fighter.tres" id="1_xmumm"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_vpq80"]
+
+[resource]
+script = ExtResource("2_vpq80")
+id = &"mangrove_lurker"
+display_name = "Mangrove Lurker"
+role = ExtResource("1_xmumm")
+order = 40
+shape = 5
+color = Color(0.47843137, 0.2901961, 0.23529412, 1)
+loot = Array[StringName]([&"hide"])

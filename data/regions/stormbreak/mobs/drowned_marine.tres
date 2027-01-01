@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fighter.tres" id="1_jd1a7"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_2cfc5"]
+
+[resource]
+script = ExtResource("2_2cfc5")
+id = &"drowned_marine"
+display_name = "Drowned Marine"
+role = ExtResource("1_jd1a7")
+order = 40
+shape = 2
+color = Color(0.3529412, 0.49803922, 0.5411765, 1)
+loot = Array[StringName]([&"essence"])

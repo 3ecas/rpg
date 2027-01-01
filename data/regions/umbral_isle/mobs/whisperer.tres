@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/caster.tres" id="1_ei7iu"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_dx8r8"]
+
+[resource]
+script = ExtResource("2_dx8r8")
+id = &"whisperer"
+display_name = "Whisperer"
+role = ExtResource("1_ei7iu")
+order = 30
+shape = 5
+color = Color(0.62352943, 0.49803922, 1, 1)
+loot = Array[StringName]([&"essence"])

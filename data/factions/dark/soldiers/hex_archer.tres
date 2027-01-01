@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/caster.tres" id="1_6403d"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_f70ex"]
+
+[resource]
+script = ExtResource("2_f70ex")
+id = &"hex_archer"
+display_name = "Hex Archer"
+role = ExtResource("1_6403d")
+order = 10
+shape = 1
+color = Color(0.5647059, 0.3764706, 0.7529412, 1)
+loot = Array[StringName]([&"cloth"])

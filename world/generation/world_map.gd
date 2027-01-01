@@ -4,27 +4,42 @@ extends RefCounted
 ## any part can be worked out at any time, in any order and on any thread.
 ## After _init nothing in here changes.
 
-## Same number, same world.
-const SEED := 7
-const BOUNDS := Rect2i(-420, -1420, 2740, 2580)
+const SHAPE: WorldShape = preload("res://data/world.tres")
+const BOUNDS := Rect2i(-640, -1480, 3136, 2880)
 const CAVE_RECT := Rect2i(0, 0, 52, 26)
 const CAVE_MOUTH := Vector2i(59, 19)
 ## Roads are searched on a coarse grid of this many tiles.
 const ROAD_STEP := 16
 ## Places without a settlement in each region.
 const RUINS_PER_REGION := 4
+const OUTPOST_NAMES: Array[String] = ["Keep", "Watch", "Hold", "Gate"]
 
 var regions: Array[RegionData]
+var areas: Array[AreaPlace]
 var sites: Array[Site] = []
 ## For drawing the map.
 var roads: Array[PackedVector2Array] = []
+## Regions that a road connects.
+var neighbors: Dictionary[RegionData, Array] = {}
+## The middle of each area as it turned out, in tiles, for names on the map.
+var middles := PackedVector2Array()
 
 var _random := RandomNumberGenerator.new()
 var _centers := PackedVector2Array()
 var _scales := PackedVector2Array()
-var _warp_x := _noise(1, 0.006, 3)
-var _warp_y := _noise(2, 0.006, 3)
-var _coast := _noise(3, 0.008, 4)
+## 0 for the continent, and a number of its own for every island.
+var _lands := PackedInt32Array()
+var _area_places := PackedVector2Array()
+var _bend_x := _noise(1, 0.0021, 2)
+var _bend_y := _noise(2, 0.0021, 2)
+var _warp_x := _noise(8, 0.0075, 2)
+var _warp_y := _noise(9, 0.0075, 2)
+var _edge := _noise(10, 0.022, 2)
+var _coast := _noise(3, 0.0062, 3)
+var _islets := _noise(11, 0.021, 2)
+var _lakes := _noise(12, 0.028, 2)
+## Ground on the coarse grid: area and kind, row by row.
+var _samples: Array = []
 var _river := _noise(4, 0.0035, 3)
 var _ridge := _noise(5, 0.022, 3)
 var _patch := _noise(6, 0.03, 2)
@@ -34,55 +49,132 @@ var _stamps: Dictionary[Vector2i, PackedVector3Array] = {}
 
 
 func _init() -> void:
-	_random.seed = SEED
+	_random.seed = SHAPE.world_seed
 	regions = Regions.all()
+	areas = Regions.areas()
 	for region in regions:
 		_centers.append(Vector2(region.center))
 		_scales.append(Vector2.ONE / region.size)
+		_lands.append(region.tier + 1 if region.is_island else 0)
+		neighbors[region] = []
+	for area in areas:
+		_area_places.append(area.place)
+	_take_samples()
 	_place_settlements()
 	_place_lairs_and_ruins()
+	_place_outposts()
 	_build_roads()
 
 
 static func _noise(number: int, frequency: float, octaves: int) -> FastNoiseLite:
 	var noise := FastNoiseLite.new()
-	noise.seed = SEED * 100 + number
+	noise.seed = SHAPE.world_seed * 100 + number
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	noise.frequency = frequency
 	noise.fractal_octaves = octaves
 	return noise
 
 
-## Natural ground, before sites and roads. x is the region's tier, y the Ground.
+## Where a tile lies before coasts and borders were bent.
+func _bend(x: float, y: float) -> Vector2:
+	var edge := _edge.get_noise_2d(x, y) * SHAPE.ragged
+	return Vector2(x + _bend_x.get_noise_2d(x, y) * SHAPE.big_bends + _warp_x.get_noise_2d(x, y) * SHAPE.small_bends + edge,
+			y + _bend_y.get_noise_2d(x, y) * SHAPE.big_bends + _warp_y.get_noise_2d(x, y) * SHAPE.small_bends - edge)
+
+
+## The tile that ends up at a place of the plain plan. The opposite of _bend.
+func _unbend(wanted: Vector2) -> Vector2:
+	var at := wanted
+	for i in 8:
+		at += (wanted - _bend(at.x, at.y)) * 0.7
+	return at
+
+
+## Natural ground, before sites and roads. x is the number of the area, y the Ground.
 func terrain(x: float, y: float) -> Vector2i:
-	# Bending the position first makes every border and coast wind about.
-	var point := Vector2(x + _warp_x.get_noise_2d(x, y) * 90.0, y + _warp_y.get_noise_2d(x, y) * 90.0)
+	var point := _bend(x, y)
 	var tier := 0
 	var nearest := INF
+	# The closest region across the water, to keep a sea around islands.
+	var across := INF
 	for i in _centers.size():
 		var distance := ((point - _centers[i]) * _scales[i]).length_squared()
 		if distance < nearest:
+			if _lands[i] != _lands[tier]:
+				across = nearest
 			nearest = distance
 			tier = i
-	var region := regions[tier]
-	var land := 1.06 + _coast.get_noise_2d(x, y) * 0.3 - sqrt(nearest)
-	if land < -0.3:
+		elif distance < across and _lands[i] != _lands[tier]:
+			across = distance
+	var away := sqrt(nearest)
+	var coast := _coast.get_noise_2d(x, y)
+	var land := 1.05 + coast * SHAPE.coast - away
+	if across < 9.0:
+		land = minf(land, (sqrt(across) - away - SHAPE.island_gap + coast * 0.3) * 0.7)
+	for bay in SHAPE.bays:
+		var from := Vector2(point.x - bay.x, point.y - bay.y).length_squared()
+		if from < bay.z * bay.z * 2.0:
+			land = minf(land, sqrt(from) / bay.z - 1.0 + coast * 0.5)
+	# Nothing may flood the way out of the starting cave.
+	if x < 190.0 and x > -60.0 and absf(y) < 110.0:
+		land = maxf(land, 0.5 - Vector2(x - CAVE_MOUTH.x, y - CAVE_MOUTH.y).length() / 150.0)
+	if land < -0.1 and land > -0.6:
+		var islet := _islets.get_noise_2d(x, y) - SHAPE.islets
+		if islet > -0.06:
+			land = islet * 0.8
+	if land < -0.13:
 		# The open sea looks the same everywhere.
 		return Vector2i(0, Ground.WATER)
+	var region := regions[tier]
+	var number := region.areas[0].index
+	var place := (point - _centers[tier]) * _scales[tier]
+	var closest := INF
+	for i in range(number, number + region.areas.size()):
+		var distance := place.distance_squared_to(_area_places[i])
+		if distance < closest:
+			closest = distance
+			number = i
 	if land < 0.0:
-		return Vector2i(tier, Ground.WATER)
+		return Vector2i(number, Ground.WATER)
 	if land < 0.03:
-		return Vector2i(tier, Ground.SHORE)
+		return Vector2i(number, Ground.SHORE)
+	var area := areas[number]
 	# A river follows the line where this noise changes sign.
 	var river := absf(_river.get_noise_2d(x, y))
 	if river < region.rivers * 0.014:
-		return Vector2i(tier, Ground.WATER)
+		return Vector2i(number, Ground.WATER)
 	if river < region.rivers * 0.014 + 0.005:
-		return Vector2i(tier, Ground.SHORE)
-	if _ridge.get_noise_2d(x, y) > 0.62 - region.cliffs * 0.85:
-		return Vector2i(tier, Ground.ROCK)
-	return Vector2i(tier, Ground.GRASS_DARK if _patch.get_noise_2d(x, y) > 0.1 else Ground.GRASS)
+		return Vector2i(number, Ground.SHORE)
+	if area.lakes > 0.0:
+		var lake := _lakes.get_noise_2d(x, y) - 0.55 + area.lakes * 0.6
+		if lake > 0.0:
+			return Vector2i(number, Ground.WATER if lake > 0.05 else Ground.SHORE)
+	if _ridge.get_noise_2d(x, y) > 0.62 - area.cliffs * 0.85:
+		return Vector2i(number, Ground.ROCK)
+	return Vector2i(number, Ground.GRASS_DARK if _patch.get_noise_2d(x, y) > 0.1 else Ground.GRASS)
 
+
+## Looks at the whole world once on a coarse grid, on all processor cores.
+func _take_samples() -> void:
+	@warning_ignore("integer_division")
+	var grid := BOUNDS.size / ROAD_STEP
+	_samples.resize(grid.y)
+	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(func(y: int) -> void:
+		var row := PackedVector2Array()
+		for x in grid.x:
+			row.append(terrain(BOUNDS.position.x + x * ROAD_STEP, BOUNDS.position.y + y * ROAD_STEP))
+		_samples[y] = row, grid.y, -1, true))
+	var counts := PackedInt32Array()
+	counts.resize(areas.size())
+	middles.resize(areas.size())
+	for y in grid.y:
+		for x in grid.x:
+			var found: Vector2 = _samples[y][x]
+			if found.y != Ground.WATER:
+				middles[int(found.x)] += Vector2(BOUNDS.position + Vector2i(x, y) * ROAD_STEP)
+				counts[int(found.x)] += 1
+	for i in areas.size():
+		middles[i] = middles[i] / counts[i] if counts[i] > 0 else _unbend(Vector2(regions[areas[i].region.tier].center))
 
 ## How thick the woods are here, from 0 to 1.
 func forest(x: float, y: float) -> float:
@@ -90,7 +182,16 @@ func forest(x: float, y: float) -> float:
 
 
 func region_at(cell: Vector2i) -> RegionData:
-	return regions[terrain(cell.x, cell.y).x]
+	return area_at(cell).region
+
+
+func area_at(cell: Vector2i) -> AreaPlace:
+	return areas[terrain(cell.x, cell.y).x]
+
+
+## The middle of a region as it turned out, in tiles.
+func middle_of(region: RegionData) -> Vector2:
+	return _unbend(Vector2(region.center))
 
 
 ## Mobs get stronger further from the region's first settlement.
@@ -107,10 +208,10 @@ func settlement_of(region: RegionData) -> Site:
 	return null
 
 
-func nearest_settlement(cell: Vector2i) -> Site:
+func nearest_settlement(cell: Vector2i, from: Site = null) -> Site:
 	var best: Site = null
 	for site in sites:
-		if site.is_settlement() and (best == null
+		if site.is_settlement() and (from == null or _can_join(site, from)) and (best == null
 				or site.cell.distance_squared_to(cell) < best.cell.distance_squared_to(cell)):
 			best = site
 	return best
@@ -121,6 +222,19 @@ func lair_of(region: RegionData) -> Site:
 		if site.region == region and site.kind == Site.Kind.LAIR:
 			return site
 	return null
+
+
+## Roads do not cross the open sea.
+func _can_join(a: Site, b: Site) -> bool:
+	return _lands[a.region.tier] == _lands[b.region.tier]
+
+
+func harbors() -> Array[Site]:
+	return sites.filter(func(site: Site) -> bool: return site.has_harbor)
+
+
+func outposts() -> Array[Site]:
+	return sites.filter(func(site: Site) -> bool: return site.kind == Site.Kind.OUTPOST)
 
 
 func stamps_in(chunk: Vector2i) -> PackedVector3Array:
@@ -141,26 +255,58 @@ func _place_settlements() -> void:
 	for region in regions:
 		for settlement in region.settlements:
 			var kind := settlement.kind()
-			var wanted := region.center + Vector2i(settlement.place * region.size)
-			_add_site(settlement.title, kind, region, _dry_spot(wanted, region, Site.SIZES[kind]))
+			var wanted := Vector2i(_unbend(Vector2(region.center) + settlement.place * region.size))
+			var site := _add_site(settlement.title, kind, region,
+					_dry_spot(wanted, region, Site.SIZES[kind], settlement.has_harbor))
+			site.has_harbor = settlement.has_harbor
 	_add_site("Cave mouth", Site.Kind.CAVE, regions[0], CAVE_MOUTH)
 
 
 ## The closest place to `wanted` with mostly open ground around it.
-func _dry_spot(wanted: Vector2i, region: RegionData, radius: float) -> Vector2i:
+func _dry_spot(wanted: Vector2i, region: RegionData, radius: float, by_sea := false) -> Vector2i:
 	var best := wanted
 	var best_score := -INF
-	for i in 60:
+	for i in 110:
 		# A spiral, so closer spots come first.
 		var cell := wanted + Vector2i(Vector2.from_angle(i * 2.4) * i * 1.8)
 		var score := -i * 0.05
+		if _crowded(cell, radius):
+			continue
 		for step in 12:
 			var ground := terrain(cell.x + cos(step * TAU / 12.0) * radius, cell.y + sin(step * TAU / 12.0) * radius)
-			score += 1.0 if ground.x == region.tier and not Ground.is_solid(ground.y) else -1.0
+			score += 1.0 if areas[ground.x].region == region and not Ground.is_solid(ground.y) else -1.0
+			if by_sea and step % 2 == 0:
+				var further := terrain(cell.x + cos(step * TAU / 12.0) * radius * 1.7, cell.y + sin(step * TAU / 12.0) * radius * 1.7)
+				score += 1.2 if further.y == Ground.WATER else 0.0
 		if score > best_score:
 			best_score = score
 			best = cell
 	return best
+
+
+## Too close to another site.
+func _crowded(cell: Vector2i, radius: float) -> bool:
+	for site in sites:
+		if Vector2(site.cell).distance_to(cell) < site.size() * 1.25 + radius * 1.25 + 8.0:
+			return true
+	return false
+
+
+## Every stronghold watches over one of the areas.
+func _place_outposts() -> void:
+	for region in regions:
+		for i in region.outposts:
+			@warning_ignore("integer_division")
+			var area := region.areas[(i * region.areas.size() / region.outposts + 1) % region.areas.size()]
+			var spot := Vector2i.MAX
+			for attempt in 60:
+				var cell := Vector2i(middles[area.index] + Vector2.from_angle(_random.randf() * TAU) * _random.randf() * (30.0 + attempt * 2.0))
+				var ground := terrain(cell.x, cell.y)
+				if areas[ground.x].region == region and Ground.is_open(ground.y) and not _crowded(cell, Site.SIZES[Site.Kind.OUTPOST]):
+					spot = cell
+					break
+			if spot != Vector2i.MAX:
+				_add_site("%s %s" % [area.title, OUTPOST_NAMES[i % OUTPOST_NAMES.size()]], Site.Kind.OUTPOST, region, spot)
 
 
 func _place_lairs_and_ruins() -> void:
@@ -174,13 +320,13 @@ func _place_lairs_and_ruins() -> void:
 ## Tries random spots and keeps the one furthest from everything else.
 ## `reach` limits how much distance counts, so not all end up at the border.
 func _lonely_spot(region: RegionData, tries: int, reach: float) -> Vector2i:
-	var best := region.center
+	var best := Vector2i(middles[region.areas[0].index])
 	var best_distance := -1.0
 	for i in tries:
-		var cell := region.center + Vector2i(Vector2.from_angle(_random.randf() * TAU)
-				* sqrt(_random.randf()) * 0.8 * region.size)
+		var cell := Vector2i(_unbend(Vector2(region.center) + Vector2.from_angle(_random.randf() * TAU)
+				* sqrt(_random.randf()) * 0.8 * region.size))
 		var ground := terrain(cell.x, cell.y)
-		if ground.x != region.tier or not Ground.is_open(ground.y):
+		if areas[ground.x].region != region or not Ground.is_open(ground.y):
 			continue
 		var distance := INF
 		for site in sites:
@@ -199,18 +345,23 @@ func _build_roads() -> void:
 	# connected net with a few loops and no needless roads.
 	for i in hubs.size():
 		for j in range(i + 1, hubs.size()):
+			if not _can_join(hubs[i], hubs[j]):
+				continue
 			var length := hubs[i].cell.distance_squared_to(hubs[j].cell)
 			var joined := true
 			for other in hubs:
-				if other.cell.distance_squared_to(hubs[i].cell) < length \
+				if _can_join(other, hubs[i]) and other.cell.distance_squared_to(hubs[i].cell) < length \
 						and other.cell.distance_squared_to(hubs[j].cell) < length:
 					joined = false
 					break
 			if joined:
 				_join(grid, hubs[i], hubs[j], 1.7)
+				if hubs[i].region != hubs[j].region and hubs[j].region not in neighbors[hubs[i].region]:
+					neighbors[hubs[i].region].append(hubs[j].region)
+					neighbors[hubs[j].region].append(hubs[i].region)
 	for site in sites:
-		if site.kind == Site.Kind.LAIR or site.kind == Site.Kind.RUIN:
-			_join(grid, site, nearest_settlement(site.cell), 1.0)
+		if site.kind == Site.Kind.LAIR or site.kind == Site.Kind.RUIN or site.kind == Site.Kind.OUTPOST:
+			_join(grid, site, nearest_settlement(site.cell, site), 1.0)
 	for site in sites:
 		if site.is_settlement():
 			_build_streets(site)
@@ -229,7 +380,7 @@ func _road_grid() -> AStarGrid2D:
 		for x in grid.region.size.x:
 			var cell := BOUNDS.position + Vector2i(x, y) * ROAD_STEP
 			var cost := 1.0 + _random.randf() * 0.8
-			match terrain(cell.x, cell.y).y:
+			match int(_samples[y][x].y):
 				Ground.WATER: cost = 9.0
 				Ground.ROCK: cost = 4.0
 			grid.set_point_weight_scale(Vector2i(x, y), cost)

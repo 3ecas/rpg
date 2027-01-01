@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyRole" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_role.gd" id="1_xiuxp"]
+
+[resource]
+script = ExtResource("1_xiuxp")
+health = 4.0
+damage = 1.5
+experience = 4.0
+sight = 130.0
+knockback = 40.0
+radius = 9.0
+group = Vector2i(1, 1)
+loot_chance = 1.0

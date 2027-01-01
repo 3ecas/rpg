@@ -1,7 +1,49 @@
 [gd_resource type="Resource" script_class="RegionData" format=3]
 
+[ext_resource type="Script" path="res://world/regions/area_place.gd" id="1_65xny"]
 [ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_e6eru"]
 [ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_65xny"]
+
+[sub_resource type="Resource" id="Resource_8dn71"]
+script = ExtResource("1_65xny")
+title = "King's Acres"
+land = 2
+place = Vector2(0.04, 0.06)
+mob = &"crop_locust"
+
+[sub_resource type="Resource" id="Resource_nbv75"]
+script = ExtResource("1_65xny")
+title = "Millstone Heights"
+land = 4
+place = Vector2(0.62, -0.22)
+mob = &"millstone_golem"
+
+[sub_resource type="Resource" id="Resource_ixfc4"]
+script = ExtResource("1_65xny")
+title = "Gnollgrass"
+place = Vector2(0.32, 0.59)
+mob = &"field_gnoll"
+
+[sub_resource type="Resource" id="Resource_q1dt6"]
+script = ExtResource("1_65xny")
+title = "Strawman's Rest"
+land = 5
+place = Vector2(-0.47, 0.45999998)
+mob = &"straw_fiend"
+
+[sub_resource type="Resource" id="Resource_13doe"]
+script = ExtResource("1_65xny")
+title = "Robber's Copse"
+land = 1
+place = Vector2(-0.56, -0.22999999)
+mob = &"highway_robber"
+
+[sub_resource type="Resource" id="Resource_2ei8t"]
+script = ExtResource("1_65xny")
+title = "Dusthound Run"
+land = 5
+place = Vector2(0.04, -0.61)
+mob = &"dust_hound"
 
 [sub_resource type="Resource" id="Resource_s40jx"]
 script = ExtResource("2_65xny")
@@ -25,9 +67,11 @@ script = ExtResource("1_e6eru")
 id = &"amberfields"
 display_name = "Amberfields"
 levels = Vector2i(6, 11)
+faction = &"light"
 center = Vector2i(720, 130)
 size = Vector2(340, 270)
 settlements = Array[ExtResource("2_65xny")]([SubResource("Resource_s40jx"), SubResource("Resource_xsjs5"), SubResource("Resource_jlgh7")])
+areas = Array[ExtResource("1_65xny")]([SubResource("Resource_8dn71"), SubResource("Resource_nbv75"), SubResource("Resource_ixfc4"), SubResource("Resource_q1dt6"), SubResource("Resource_13doe"), SubResource("Resource_2ei8t")])
 grass = Color(0.65882355, 0.5803922, 0.27058825, 1)
 grass_dark = Color(0.5882353, 0.5137255, 0.23529412, 1)
 road = Color(0.54901963, 0.43529412, 0.27058825, 1)

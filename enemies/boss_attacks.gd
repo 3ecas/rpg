@@ -83,10 +83,10 @@ func _do_charge(delta: float) -> void:
 
 
 func _summon() -> void:
-	var region := Regions.of_boss(_boss.data)
+	var region := _boss.region
 	for i in 3:
 		var at := _boss.position + Vector2.from_angle(i * TAU / 3.0 + _next) * (_boss.radius + 16.0)
-		_boss.get_parent().add_child(Enemy.create(region.mobs[i % region.mobs.size()], maxi(_boss.level - 2, 1), at, _boss.player))
+		_boss.get_parent().add_child(Enemy.create(region.mobs[i % region.mobs.size()], maxi(_boss.level - 2, 1), at, _boss.player, region))
 
 
 func _draw() -> void:

@@ -4,11 +4,12 @@ class_name FlatTiles
 const SIZE := 16
 
 
-## Tile number i is at atlas position (i, 0). Tiles listed in `solid` block movement.
-static func create(colors: Array[Color], solid: Array[int]) -> TileSet:
-	var image := Image.create(SIZE * colors.size(), SIZE, false, Image.FORMAT_RGBA8)
+## Tiles are laid out in rows of `columns`. Those listed in `solid` block movement.
+static func create(colors: Array[Color], solid: Array[int], columns: int) -> TileSet:
+	var rows := ceili(float(colors.size()) / columns)
+	var image := Image.create(SIZE * columns, SIZE * rows, false, Image.FORMAT_RGBA8)
 	for i in colors.size():
-		image.fill_rect(Rect2i(i * SIZE, 0, SIZE, SIZE), colors[i])
+		image.fill_rect(Rect2i(_place(i, columns) * SIZE, Vector2i(SIZE, SIZE)), colors[i])
 
 	var tiles := TileSet.new()
 	tiles.tile_size = Vector2i(SIZE, SIZE)
@@ -24,9 +25,14 @@ static func create(colors: Array[Color], solid: Array[int]) -> TileSet:
 	var square := PackedVector2Array([Vector2(-half, -half), Vector2(half, -half),
 			Vector2(half, half), Vector2(-half, half)])
 	for i in colors.size():
-		source.create_tile(Vector2i(i, 0))
+		source.create_tile(_place(i, columns))
 		if i in solid:
-			var data := source.get_tile_data(Vector2i(i, 0), 0)
+			var data := source.get_tile_data(_place(i, columns), 0)
 			data.add_collision_polygon(0)
 			data.set_collision_polygon_points(0, 0, square)
 	return tiles
+
+
+static func _place(number: int, columns: int) -> Vector2i:
+	@warning_ignore("integer_division")
+	return Vector2i(number % columns, number / columns)

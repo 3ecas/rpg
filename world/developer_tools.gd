@@ -10,7 +10,11 @@ static func add_to(world: World) -> void:
 	var sections: Dictionary[String, Dictionary] = {"Teleport to": {
 		"Starting cave": go.bind(world.dungeon.entrance),
 		"Cave mouth": go.bind(ChunkPlan.center_of(WorldMap.CAVE_MOUTH)),
-	}, "Boss lairs": {}, "Character": {
+	}, "Boss lairs": {}, "War": {
+		"Nearest outpost": func() -> void: go.call(nearest_outpost(world).position() + Vector2(0, 170)),
+		"Attack nearest outpost": func() -> void: world.war.start_attack(nearest_outpost(world)),
+		"Change sides": func() -> void: player.join(Factions.enemy_of(player.faction).id),
+	}, "Character": {
 		"Level +1": raise.bind(player, 1),
 		"Level +5": raise.bind(player, 5),
 		"Fit this region": func() -> void: fit(player, world.region),
@@ -23,6 +27,12 @@ static func add_to(world: World) -> void:
 		var lair := world.map.lair_of(region)
 		sections["Boss lairs"][region.boss.display_name] = go.bind(lair.position() + Vector2.from_angle(lair.gates[0]) * 230.0)
 	world.hud.panel.tabs.add_child(DeveloperTab.create(sections))
+
+
+static func nearest_outpost(world: World) -> Site:
+	var at := world.player.position
+	return world.map.outposts().reduce(func(best: Site, site: Site) -> Site:
+		return site if site.position().distance_to(at) < best.position().distance_to(at) else best)
 
 
 static func raise(player: Player, levels: int) -> void:

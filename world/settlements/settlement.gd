@@ -6,13 +6,15 @@ const WALL_WIDTH := 9.0
 
 var site: Site
 
+var _map: WorldMap
 var _plan: SettlementPlan
 var _quests: QuestLog
 var _body := StaticBody2D.new()
 
 
-func _init(from: Site, quests: QuestLog) -> void:
+func _init(from: Site, quests: QuestLog, map: WorldMap) -> void:
 	site = from
+	_map = map
 	_quests = quests
 	_plan = SettlementPlan.new(site)
 
@@ -35,6 +37,11 @@ func _ready() -> void:
 		station.setup(type, site.region)
 		station.position = _pixels(spots.pop_front())
 		add_child(station)
+	if site.has_harbor:
+		var ferry := Ferry.new()
+		ferry.place_at(site, _map)
+		ferry.position = _pixels(spots.pop_front())
+		add_child(ferry)
 	for person in People.in_site(site):
 		var npc := Npc.new()
 		npc.set_person(person, _quests)
@@ -66,6 +73,12 @@ func _draw() -> void:
 		draw_set_transform(middle)
 		Shapes.draw(self, EnemyData.Shape.STAR, 6.0, site.region.material_color(&"gem"))
 		draw_set_transform(Vector2.ZERO)
+	# Banners of the side this land belongs to.
+	if site.region.faction != &"":
+		for side: float in [-1.0, 1.0]:
+			var pole := middle + Vector2(side * 30.0, -6.0)
+			draw_line(pole, pole - Vector2(0, 26), Color(0.35, 0.28, 0.22), 2.0)
+			draw_rect(Rect2(pole - Vector2(5, 26), Vector2(10, 15)), Factions.color_of(site.region.faction))
 	for house in _plan.houses:
 		_draw_house(house)
 	for wall in _plan.walls:

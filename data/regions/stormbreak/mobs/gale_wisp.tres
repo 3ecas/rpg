@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/roles/fast.tres" id="1_4td3y"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="2_s13w7"]
+
+[resource]
+script = ExtResource("2_s13w7")
+id = &"gale_wisp"
+display_name = "Gale Wisp"
+role = ExtResource("1_4td3y")
+shape = 5
+color = Color(0.7882353, 0.9019608, 1, 1)
+loot = Array[StringName]([&"essence"])

@@ -1,7 +1,49 @@
 [gd_resource type="Resource" script_class="RegionData" format=3]
 
+[ext_resource type="Script" path="res://world/regions/area_place.gd" id="1_1anbb"]
 [ext_resource type="Script" path="res://world/regions/region_data.gd" id="1_t5cfc"]
 [ext_resource type="Script" path="res://world/regions/settlement_place.gd" id="2_1anbb"]
+
+[sub_resource type="Resource" id="Resource_5esaj"]
+script = ExtResource("1_1anbb")
+title = "The Crater"
+land = 5
+place = Vector2(0.04, 0.06)
+mob = &"void_walker"
+
+[sub_resource type="Resource" id="Resource_k08sk"]
+script = ExtResource("1_1anbb")
+title = "Starless Wood"
+land = 1
+place = Vector2(0.59999996, -0.25)
+mob = &"shard_beast"
+
+[sub_resource type="Resource" id="Resource_1xcon"]
+script = ExtResource("1_1anbb")
+title = "Riftwater"
+land = 3
+place = Vector2(0.35999998, 0.57)
+mob = &"riftling"
+
+[sub_resource type="Resource" id="Resource_4kua3"]
+script = ExtResource("1_1anbb")
+title = "Hall of Champions"
+place = Vector2(-0.44, 0.48)
+mob = &"fallen_champion"
+
+[sub_resource type="Resource" id="Resource_mnpkh"]
+script = ExtResource("1_1anbb")
+title = "Devourer's Ridge"
+land = 4
+place = Vector2(-0.57, -0.19999999)
+mob = &"star_devourer"
+
+[sub_resource type="Resource" id="Resource_s7gsx"]
+script = ExtResource("1_1anbb")
+title = "Crownfall"
+land = 2
+place = Vector2(0, -0.61)
+mob = &"crown_zealot"
 
 [sub_resource type="Resource" id="Resource_wrkwa"]
 script = ExtResource("2_1anbb")
@@ -13,15 +55,19 @@ place = Vector2(-0.4, 0.25)
 script = ExtResource("2_1anbb")
 title = "Edge of Silence"
 place = Vector2(0.1, 0.55)
+has_harbor = true
 
 [resource]
 script = ExtResource("1_t5cfc")
 id = &"shattered_crown"
 display_name = "The Shattered Crown"
 levels = Vector2i(58, 60)
+faction = &"dark"
+outposts = 3
 center = Vector2i(1900, -260)
 size = Vector2(330, 380)
 settlements = Array[ExtResource("2_1anbb")]([SubResource("Resource_wrkwa"), SubResource("Resource_p1is5")])
+areas = Array[ExtResource("1_1anbb")]([SubResource("Resource_5esaj"), SubResource("Resource_k08sk"), SubResource("Resource_1xcon"), SubResource("Resource_4kua3"), SubResource("Resource_mnpkh"), SubResource("Resource_s7gsx")])
 grass = Color(0.3529412, 0.2901961, 0.47058824, 1)
 grass_dark = Color(0.30588236, 0.2509804, 0.41568628, 1)
 road = Color(0.5411765, 0.47843137, 0.65882355, 1)
