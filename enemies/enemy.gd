@@ -75,6 +75,11 @@ func _think(delta: float) -> void:
 			velocity += global_position.direction_to(_last_seen) * data.speed
 
 
+## True while it is after the player.
+func is_hunting() -> bool:
+	return _last_seen != Vector2.INF
+
+
 func _can_see_player() -> bool:
 	var query := PhysicsRayQueryParameters2D.create(
 			global_position, player.global_position, Player.WORLD_MASK)

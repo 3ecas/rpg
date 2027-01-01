@@ -1,19 +1,17 @@
 class_name Harvestable
 extends StaticBody2D
-## A tree or rock. Hit it with the right tool until it gives its material.
-## It leaves a stump behind and grows back later.
+## A tree or rock. The player clicks it to gather, see player/gathering.gd.
+## It disappears when gathered and comes back later, while nobody is looking.
 
-const HINT_PAUSE_MS := 2500
-
-static var _last_hint := -HINT_PAUSE_MS
+const RETRY_SECONDS := 3.0
 
 var data: HarvestData
-var player: Player
 var radius := 10.0
-var hits_left := 1
+var is_gathered := false
 
 var _shape: CollisionShape2D
-var _flash := 0.0
+var _highlighted := false
+var _shake := 0.0
 
 
 func _ready() -> void:
@@ -27,76 +25,50 @@ func _ready() -> void:
 		_shape.shape = RectangleShape2D.new()
 		_shape.shape.size = Vector2(radius, radius) * 2.0
 	add_child(_shape)
-	set_process(false)
-	_grow()
 
 
-func _process(delta: float) -> void:
-	_flash -= delta
-	if _flash <= 0.0:
-		set_process(false)
-		queue_redraw()
+## Removes it from the world and returns how much material it gave.
+func gather() -> int:
+	_set_gathered(true)
+	_return_after(data.return_seconds)
+	return randi_range(data.drop_min, data.drop_max)
 
 
-func take_hit(_damage: int, _direction: Vector2, weapon: ItemData) -> void:
-	if weapon == null or hits_left <= 0:
-		return
-	if weapon.tool != data.tool:
-		_show_hint()
-		return
-	hits_left -= weapon.tool_power
-	_flash = 0.08
-	set_process(true)
+func set_highlighted(on: bool) -> void:
+	_highlighted = on
 	queue_redraw()
-	if hits_left <= 0:
-		_give()
-		_fall()
 
 
-## Fighting next to trees would repeat this all the time, so it has a pause.
-func _show_hint() -> void:
-	if Time.get_ticks_msec() - _last_hint < HINT_PAUSE_MS:
-		return
-	_last_hint = Time.get_ticks_msec()
-	FloatingText.spawn(self, data.hint, Color(0.85, 0.85, 0.85))
+func shake(amount: float) -> void:
+	_shake = amount
+	queue_redraw()
 
 
-func _give() -> void:
-	var count := randi_range(data.drop_min, data.drop_max)
-	FloatingText.spawn(self, "+%d %s" % [count, data.drop.display_name], data.drop.color.lightened(0.3))
-	var left := player.state.add_item(data.drop, count)
-	if left > 0:
-		player.said.emit("Your inventory is full.")
-		Pickup.drop(get_parent(), data.drop, left, position)
+func _return_after(seconds: float) -> void:
+	get_tree().create_timer(seconds, false).timeout.connect(_try_to_return)
 
 
-func _fall() -> void:
-	remove_from_group("hittable")
-	_shape.set_deferred("disabled", true)
-	get_tree().create_timer(data.regrow_seconds, false).timeout.connect(_try_to_grow)
-
-
-func _try_to_grow() -> void:
-	if player.global_position.distance_to(global_position) < radius + 14.0:
-		get_tree().create_timer(3.0, false).timeout.connect(_try_to_grow)
+func _try_to_return() -> void:
+	if View.shows(self, global_position):
+		_return_after(RETRY_SECONDS)
 	else:
-		_grow()
+		_set_gathered(false)
 
 
-func _grow() -> void:
-	hits_left = data.hits
-	add_to_group("hittable")
-	_shape.set_deferred("disabled", false)
-	queue_redraw()
+func _set_gathered(gathered: bool) -> void:
+	is_gathered = gathered
+	visible = not gathered
+	_shape.set_deferred("disabled", gathered)
 
 
 func _draw() -> void:
-	if hits_left <= 0:
-		draw_circle(Vector2.ZERO, 3.0, data.color.darkened(0.4))
-		return
-	var color := Color.WHITE if _flash > 0.0 else data.color
-	var r := radius * lerpf(0.7, 1.0, float(hits_left) / data.hits)
+	draw_set_transform(Vector2(_shake, 0.0))
 	if data.shape == HarvestData.Shape.CIRCLE:
-		draw_circle(Vector2.ZERO, r, color)
+		draw_circle(Vector2.ZERO, radius, data.color)
+		if _highlighted:
+			draw_arc(Vector2.ZERO, radius, 0.0, TAU, 32, Color.WHITE, 1.0)
 	else:
-		draw_rect(Rect2(-r, -r, r * 2.0, r * 2.0), color)
+		var box := Rect2(-radius, -radius, radius * 2.0, radius * 2.0)
+		draw_rect(box, data.color)
+		if _highlighted:
+			draw_rect(box, Color.WHITE, false, 1.0)

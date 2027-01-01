@@ -79,7 +79,6 @@ func _place_harvestables() -> void:
 			if _is_open_ground(at, radius):
 				var harvestable := Harvestable.new()
 				harvestable.data = data
-				harvestable.player = _player
 				harvestable.radius = radius
 				_add(harvestable, at)
 				_harvestables.append(harvestable)
@@ -143,7 +142,7 @@ func _respawn_later(data: EnemyData, at: Vector2, seconds: float) -> void:
 
 
 func _respawn(data: EnemyData, at: Vector2) -> void:
-	if _player.global_position.distance_to(at) < ForestSettings.RESPAWN_CLEARANCE:
+	if View.shows(self, at):
 		_respawn_later(data, at, 3.0)
 	else:
 		_spawn(data, at)

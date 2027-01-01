@@ -123,6 +123,19 @@ func wield(item: ItemData) -> bool:
 	return false
 
 
+## The strongest carried or worn tool of a type, or null.
+func best_tool(type: ItemData.Tool) -> ItemData:
+	var best: ItemData = null
+	var carried: Array = gear.values()
+	for stack in bag:
+		if stack != null:
+			carried.append(stack.item)
+	for item: ItemData in carried:
+		if item.tool == type and (best == null or item.tool_power > best.tool_power):
+			best = item
+	return best
+
+
 func weapon() -> ItemData:
 	return gear.get(ItemData.GearSlot.WEAPON)
 

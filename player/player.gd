@@ -29,6 +29,7 @@ var station: Station:
 		station_changed.emit()
 ## Enemies leave the player alone here.
 var in_safe_area := false
+var gathering := Gathering.new(self)
 
 var _aim := Vector2.RIGHT
 var _waking := WAKE_TIME
@@ -40,9 +41,12 @@ var _dash := 0.0
 var _dash_direction := Vector2.ZERO
 var _haste := 0.0
 var _flash := 0.0
+## The held click started on a resource, so it does not attack.
+var _click_used := false
 
 
 func _ready() -> void:
+	add_child(gathering)
 	health = max_health
 	experience.leveled_up.connect(_on_leveled_up)
 	for ability in starting_abilities:
@@ -55,9 +59,26 @@ func _physics_process(delta: float) -> void:
 	if health <= 0 or _waking > 0.0:
 		return
 
+	if gathering.is_active():
+		if Input.is_action_just_pressed("ui_cancel"):
+			gathering.cancel()
+		else:
+			gathering.work(delta)
+		return
+
 	var to_mouse := get_global_mouse_position() - global_position
 	if to_mouse.length() > 1.0 and _swing <= 0.0:
 		_aim = to_mouse.normalized()
+
+	gathering.hover(global_position + to_mouse)
+	if Input.is_action_just_pressed("slot_left_click"):
+		_click_used = gathering.click(global_position + to_mouse)
+		if gathering.is_active():
+			_aim = global_position.direction_to(gathering.target.global_position)
+			velocity = Vector2.ZERO
+			return
+	elif not Input.is_action_pressed("slot_left_click"):
+		_click_used = false
 
 	var move := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = _dash_direction * DASH_SPEED if _dash > 0.0 else move * speed()
@@ -69,6 +90,8 @@ func _physics_process(delta: float) -> void:
 		var pressed: bool = Input.is_action_just_pressed(slot.action)
 		if slot.accepts == ActionBarLayout.Accepts.COMBAT:
 			pressed = Input.is_action_pressed(slot.action)
+		if slot.action == "slot_left_click" and _click_used:
+			pressed = false
 		if pressed:
 			use_slot(i, move)
 
@@ -207,6 +230,9 @@ func take_damage(amount: int) -> void:
 	var taken := maxi(amount - state.total_armor(), 1)
 	health = maxi(health - taken, 0)
 	_flash = 0.15
+	if gathering.is_active():
+		gathering.cancel()
+		said.emit("Gathering interrupted.")
 	FloatingText.spawn(self, "-%d" % taken, Color(1.0, 0.4, 0.4))
 	health_changed.emit()
 	if health == 0:
@@ -228,6 +254,9 @@ func _draw() -> void:
 		draw_arc(Vector2.ZERO, _swing_reach - 3.0, _aim.angle() - _swing_arc / 2.0,
 				angle, 16, Color(1, 1, 1, 0.45), 3.0)
 	var weapon := state.weapon()
+	if gathering.is_active():
+		weapon = gathering.tool
+		angle += gathering.chop_angle()
 	if weapon != null:
 		# Patterns point up, so turn them a quarter to face the aim direction.
 		draw_set_transform(Vector2.from_angle(angle) * 12.0, angle + PI / 2.0)

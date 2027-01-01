@@ -4,7 +4,7 @@ Top-down pixel art RPG in Godot 4.7, using placeholder shapes for now.
 
 | Folder | What goes there |
 | --- | --- |
-| `player/` | Player scene, movement and combat, experience, and the character's bag, gear and bar |
+| `player/` | Player scene, movement and combat, gathering, experience, and the character's bag, gear and bar |
 | `enemies/` | Enemy scene and behaviour, with one file per enemy in `types/` |
 | `items/` | `weapons/`, `armor/`, `consumables/` and `materials/`, one file per item |
 | `crafting/` | `cooking/` and `smithing/`, one file per recipe |
@@ -14,7 +14,7 @@ Top-down pixel art RPG in Godot 4.7, using placeholder shapes for now.
 | `world/dungeon/` | The dungeon map, chest contents, tiles and the code that builds them |
 | `world/forest/` | The forest and its settings |
 | `world/village/` | The village map, its stations and its settings |
-| `world/harvest/` | Trees and rocks: what they need, give and how fast they grow back |
+| `world/harvest/` | Trees and rocks: what they need and give, how long gathering takes and when they return |
 | `world/objects/` | Chests, pickups, rubble, the gate, and the stations in the village |
 | `ui/` | `hud/`, `action_bar/`, `character_panel/`, `slot/`, `windows/` and `screens/` |
 | `shared/` | Small pieces used by several folders |

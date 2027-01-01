@@ -7,11 +7,11 @@
 script = ExtResource("1")
 tool = 2
 hint = "Needs a pickaxe"
-hits = 4
+seconds = 5.0
 drop = ExtResource("2")
 drop_min = 2
 drop_max = 4
-regrow_seconds = 75.0
+return_seconds = 600.0
 shape = 1
 color = Color(0.55, 0.55, 0.6, 1)
 radius_min = 6.0

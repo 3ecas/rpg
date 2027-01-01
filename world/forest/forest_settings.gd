@@ -25,8 +25,6 @@ const SAFE_DISTANCE := 11
 
 const ENEMY_COUNT := 130
 const RESPAWN_SECONDS := 25.0
-## Enemies do not come back while the player is closer than this, in pixels.
-const RESPAWN_CLEARANCE := 260.0
 ## Enemies start at least this many tiles from the path.
 const PATH_CLEARANCE := 3.0
 

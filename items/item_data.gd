@@ -17,7 +17,7 @@ enum GearSlot { NONE, WEAPON, OFFHAND, HEAD, CHEST, LEGS, FEET }
 @export var reach := 24.0
 @export var arc_degrees := 100.0
 @export var tool := Tool.NONE
-## How much gathering work one hit does.
+## Gathers this many times faster, and breaks rubble in fewer hits.
 @export var tool_power := 1
 
 @export_group("Armor")
