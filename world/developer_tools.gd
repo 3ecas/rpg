@@ -19,6 +19,9 @@ static func add_to(world: World) -> void:
 		"Level +5": raise.bind(player, 5),
 		"Fit this region": func() -> void: fit(player, world.region),
 		"1000 coins": player.state.add_coins.bind(1000),
+		"10 snares and orbs": func() -> void:
+			for type: StringName in [&"snare", &"soul_orb", &"treat"]:
+				player.state.add_item(Items.tiered(type, world.region.tier), 10),
 		"All materials here": func() -> void: give_materials(player, world.region),
 	}}
 	for region in world.map.regions:

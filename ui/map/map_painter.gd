@@ -52,7 +52,9 @@ func _paint() -> void:
 			var found := _map.terrain(at.x, at.y)
 			var area := _map.areas[found.x]
 			var color := Ground.color(area, found.y)
-			if Ground.is_open(found.y) and _map.forest(at.x, at.y) * area.trees > 0.42:
+			if found.y == Ground.SHORE and _map.is_by_river(at.x, at.y, area.region):
+				color = Ground.color(area, Ground.WATER)
+			elif Ground.is_open(found.y) and _map.forest(at.x, at.y) * area.trees > 0.42:
 				color = area.tint(area.region.grass_dark).darkened(0.2)
 			_image.set_pixel(x, y, color)
 			if x % COARSE == 0 and y % COARSE == 0 and found.y != Ground.WATER:

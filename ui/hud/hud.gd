@@ -33,6 +33,7 @@ func setup(player: Player, world: World) -> void:
 	var tracker := QuestTracker.new()
 	var war_bar := WarBar.new()
 	var glow := DangerGlow.new()
+	var companion_bars := CompanionBars.new()
 	_hint = HintLabel.new()
 	_message = MessageLabel.new()
 	_announcement = Announcement.new()
@@ -44,11 +45,12 @@ func setup(player: Player, world: World) -> void:
 	_screens = {&"toggle_panel": panel, &"toggle_quests": quest_panel, &"toggle_map": map_screen}
 	for screen: Control in _screens.values():
 		screen.visible = false
-	for part: Control in [glow, war_bar, health_bar, coin_label, prompt, experience_bar, tracker, _hint, _announcement, _message,
+	for part: Control in [glow, companion_bars, war_bar, health_bar, coin_label, prompt, experience_bar, tracker, _hint, _announcement, _message,
 			_action_bar, panel, quest_panel, map_screen, _fade]:
 		add_child(part)
 
 	glow.setup(player)
+	companion_bars.setup(player.companions)
 	war_bar.setup(world.war)
 	health_bar.setup(player)
 	coin_label.setup(player.state)

@@ -34,14 +34,20 @@ var _bend_x := _noise(1, 0.0021, 2)
 var _bend_y := _noise(2, 0.0021, 2)
 var _warp_x := _noise(8, 0.0075, 2)
 var _warp_y := _noise(9, 0.0075, 2)
-var _edge := _noise(10, 0.022, 2)
-var _coast := _noise(3, 0.0062, 3)
-var _islets := _noise(11, 0.021, 2)
-var _lakes := _noise(12, 0.028, 2)
+var _edge := _noise(10, 0.022, 1)
+var _coast := _noise(3, 0.0062, 2)
+var _islets := _noise(11, 0.017, 1)
+var _lakes := _noise(12, 0.016, 1)
+## How far above the sea the land is, on a grid of ROAD_STEP. Above 0 is land.
+var _heights := PackedFloat32Array()
+## 1 near islands that are too small for rivers, ponds and cliffs.
+var _plain := PackedByteArray()
+@warning_ignore("integer_division")
+var _grid := BOUNDS.size / ROAD_STEP + Vector2i.ONE
 ## Ground on the coarse grid: area and kind, row by row.
 var _samples: Array = []
-var _river := _noise(4, 0.0035, 3)
-var _ridge := _noise(5, 0.022, 3)
+var _river := _noise(4, 0.0035, 2)
+var _ridge := _noise(5, 0.02, 1)
 var _patch := _noise(6, 0.03, 2)
 var _forest := _noise(7, 0.014, 2)
 ## Road stamps by chunk: x and y in tiles, z is half the width.
@@ -59,6 +65,8 @@ func _init() -> void:
 		neighbors[region] = []
 	for area in areas:
 		_area_places.append(area.place)
+	_shape_land()
+	_deepen_sea()
 	_take_samples()
 	_place_settlements()
 	_place_lairs_and_ruins()
@@ -90,8 +98,8 @@ func _unbend(wanted: Vector2) -> Vector2:
 	return at
 
 
-## Natural ground, before sites and roads. x is the number of the area, y the Ground.
-func terrain(x: float, y: float) -> Vector2i:
+## How far above the sea a place lies, before small islands are taken away.
+func _height(x: float, y: float) -> float:
 	var point := _bend(x, y)
 	var tier := 0
 	var nearest := INF
@@ -122,9 +130,92 @@ func terrain(x: float, y: float) -> Vector2i:
 		var islet := _islets.get_noise_2d(x, y) - SHAPE.islets
 		if islet > -0.06:
 			land = islet * 0.8
+	return land
+
+
+## Works out the height of the whole world, then sinks the dots in the sea.
+func _shape_land() -> void:
+	var rows: Array = []
+	rows.resize(_grid.y)
+	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(func(y: int) -> void:
+		var row := PackedFloat32Array()
+		for x in _grid.x:
+			row.append(_height(BOUNDS.position.x + x * ROAD_STEP, BOUNDS.position.y + y * ROAD_STEP))
+		rows[y] = row, _grid.y, -1, true))
+	for row: PackedFloat32Array in rows:
+		_heights.append_array(row)
+	_plain.resize(_heights.size())
+	var seen := PackedByteArray()
+	seen.resize(_heights.size())
+	for start in _heights.size():
+		if seen[start] == 1:
+			continue
+		var is_land := _heights[start] > 0.0
+		var piece := _connected(start, seen)
+		if piece.size() < SHAPE.smallest_island:
+			for at in piece:
+				_heights[at] = -0.4 if is_land else 0.06
+		elif is_land and piece.size() <= SHAPE.plain_island:
+			for at in piece:
+				for next: int in [at - _grid.x - 1, at - _grid.x, at - _grid.x + 1, at - 1, at, at + 1, at + _grid.x - 1, at + _grid.x, at + _grid.x + 1]:
+					if next >= 0 and next < _plain.size():
+						_plain[next] = 1
+
+
+## Shallow water only lies along the land, not as patches in the open sea.
+func _deepen_sea() -> void:
+	var land := PackedByteArray()
+	for height in _heights:
+		land.append(int(height > 0.0))
+	for y in range(1, _grid.y - 1):
+		for x in range(1, _grid.x - 1):
+			var at := y * _grid.x + x
+			var near_land := 0
+			for row: int in [-_grid.x, 0, _grid.x]:
+				near_land += land[at + row - 1] + land[at + row] + land[at + row + 1]
+			if near_land == 0:
+				_heights[at] = minf(_heights[at], -0.4)
+
+
+## All places that hang together with this one, either all land or all water.
+func _connected(start: int, seen: PackedByteArray) -> PackedInt32Array:
+	var piece := PackedInt32Array([start])
+	var is_land := _heights[start] > 0.0
+	seen[start] = 1
+	var i := 0
+	while i < piece.size():
+		var at := piece[i]
+		var column := at % _grid.x
+		i += 1
+		for next: int in [at - 1 if column > 0 else -1, at + 1 if column < _grid.x - 1 else -1, at - _grid.x, at + _grid.x]:
+			if next >= 0 and next < seen.size() and seen[next] == 0 and (_heights[next] > 0.0) == is_land:
+				seen[next] = 1
+				piece.append(next)
+	return piece
+
+
+## Natural ground, before sites and roads. x is the number of the area, y the Ground.
+func terrain(x: float, y: float) -> Vector2i:
+	var wave := _edge.get_noise_2d(x, y) * SHAPE.ragged
+	var on_grid := (Vector2(x + wave, y - wave) - Vector2(BOUNDS.position)) / ROAD_STEP
+	var corner := Vector2i(on_grid.floor())
+	if corner.x < 0 or corner.y < 0 or corner.x >= _grid.x - 1 or corner.y >= _grid.y - 1:
+		return Vector2i(0, Ground.WATER)
+	var inside := on_grid - Vector2(corner)
+	var at := corner.y * _grid.x + corner.x
+	var land := lerpf(lerpf(_heights[at], _heights[at + 1], inside.x),
+			lerpf(_heights[at + _grid.x], _heights[at + _grid.x + 1], inside.x), inside.y)
 	if land < -0.13:
 		# The open sea looks the same everywhere.
 		return Vector2i(0, Ground.WATER)
+	var point := _bend(x, y)
+	var tier := 0
+	var nearest := INF
+	for i in _centers.size():
+		var distance := ((point - _centers[i]) * _scales[i]).length_squared()
+		if distance < nearest:
+			nearest = distance
+			tier = i
 	var region := regions[tier]
 	var number := region.areas[0].index
 	var place := (point - _centers[tier]) * _scales[tier]
@@ -139,17 +230,20 @@ func terrain(x: float, y: float) -> Vector2i:
 	if land < 0.03:
 		return Vector2i(number, Ground.SHORE)
 	var area := areas[number]
-	# A river follows the line where this noise changes sign.
-	var river := absf(_river.get_noise_2d(x, y))
-	if river < region.rivers * 0.014:
-		return Vector2i(number, Ground.WATER)
-	if river < region.rivers * 0.014 + 0.005:
-		return Vector2i(number, Ground.SHORE)
+	if _plain[at] == 1:
+		return Vector2i(number, Ground.GRASS)
+	# A river follows the line where this noise changes sign. It ends at the
+	# beach, so it does not cut the coast into crumbs.
+	var river := absf(_river.get_noise_2d(x, y)) - region.rivers * 0.014 + maxf(0.1 - land, 0.0) * 0.4
+	# Lakes keep away from the coast, so they do not cut it into crumbs.
+	var lake := -1.0
 	if area.lakes > 0.0:
-		var lake := _lakes.get_noise_2d(x, y) - 0.55 + area.lakes * 0.6
-		if lake > 0.0:
-			return Vector2i(number, Ground.WATER if lake > 0.05 else Ground.SHORE)
-	if _ridge.get_noise_2d(x, y) > 0.62 - area.cliffs * 0.85:
+		lake = _lakes.get_noise_2d(x, y) - 0.62 + area.lakes * 0.6 - maxf(0.3 - land, 0.0) * 4.0
+	if river < 0.0 or lake > 0.05:
+		return Vector2i(number, Ground.WATER)
+	if river < 0.005 or lake > 0.0:
+		return Vector2i(number, Ground.SHORE)
+	if _ridge.get_noise_2d(x, y) > 0.68 - area.cliffs * 0.85:
 		return Vector2i(number, Ground.ROCK)
 	return Vector2i(number, Ground.GRASS_DARK if _patch.get_noise_2d(x, y) > 0.1 else Ground.GRASS)
 
@@ -175,6 +269,11 @@ func _take_samples() -> void:
 				counts[int(found.x)] += 1
 	for i in areas.size():
 		middles[i] = middles[i] / counts[i] if counts[i] > 0 else _unbend(Vector2(regions[areas[i].region.tier].center))
+
+## True close to a river, so that the map can draw thin ones without gaps.
+func is_by_river(x: float, y: float, region: RegionData) -> bool:
+	return absf(_river.get_noise_2d(x, y)) < region.rivers * 0.014 + 0.007
+
 
 ## How thick the woods are here, from 0 to 1.
 func forest(x: float, y: float) -> float:
@@ -272,6 +371,8 @@ func _dry_spot(wanted: Vector2i, region: RegionData, radius: float, by_sea := fa
 		var score := -i * 0.05
 		if _crowded(cell, radius):
 			continue
+		if terrain(cell.x, cell.y).y == Ground.WATER:
+			score -= 6.0
 		for step in 12:
 			var ground := terrain(cell.x + cos(step * TAU / 12.0) * radius, cell.y + sin(step * TAU / 12.0) * radius)
 			score += 1.0 if areas[ground.x].region == region and not Ground.is_solid(ground.y) else -1.0

@@ -80,6 +80,7 @@ wall = Color(0.5411765, 0.5647059, 0.627451, 1)
 trees = 0.3
 rocks = 0.2
 cliffs = 0.28
+rivers = 0.0
 tree_shape = 1
 material_names = Dictionary[StringName, String]({
 &"cloth": "Stormsilk",

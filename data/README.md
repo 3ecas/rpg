@@ -12,6 +12,9 @@ Everything you add or tweak lives in this folder, one file per thing. Click a fi
 | --- | --- |
 | Health, damage, experience, coins and loot chances of the whole game | `balance.tres` |
 | How dangerous the game is | `balance.tres`, the groups "Mobs at level 1" and "Danger" |
+| How strong companions are, how many you can have, how hard they are to catch | `balance.tres`, the group "Companions" |
+| One snare, orb or treat | its file in `items/companions/` |
+| How small an island can be, and which ones stay plain | `world.tres`, the group "Sea" |
 | How often sides attack, how long it takes to capture, how many patrols there are | `balance.tres`, the group "War" |
 | The shape of the continent: bays, coasts, small islands, or a whole new world | `world.tres`. Each bay is x, y and size in tiles |
 | The names, colors and soldiers of Light and Darkness | `factions/` |
@@ -30,6 +33,7 @@ Everything you add or tweak lives in this folder, one file per thing. Click a fi
 | To add | Make a file in | Good to know |
 | --- | --- | --- |
 | Weapon, armor, ring, potion, food | the folders of `items/` | One file gives you the item in every region. "Where to get it" holds the shops, the workplace and the ingredients |
+| Snare | `items/companions/` | Duplicate one. `Power` is the chance to catch a creature that is almost beaten |
 | One single item | `items/` | Use an `ItemData`, as in `items/starting/`. Put it in a shop with "Starter Stock" of a station, or in a chest in `world/dungeon/chest_loot.gd` |
 | Material | `items/materials/` | Point `Material` at one that regions have, or add a new name and color to every region |
 | Mob or animal | `regions/<name>/mobs/` or `animals/` | Pick a role. It gets its own hunting quest |

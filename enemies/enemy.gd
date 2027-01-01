@@ -54,6 +54,8 @@ var _burn_wait := 0.0
 var _provoked := false
 var _search := 0.0
 var _hurt_by_player := false
+## Seconds it is held in a snare.
+var _held := 0.0
 var _label: WorldLabel
 var _boss: BossAttacks
 
@@ -157,18 +159,28 @@ func _physics_process(delta: float) -> void:
 	_tick_burn(delta)
 	if health <= 0:
 		return
+	_held = maxf(_held - delta, 0.0)
+	if _held > 0.0:
+		return
+	# A companion that is gone leaves the player to fight with.
+	if not is_soldier() and not _has_target():
+		target = player
 
 	if is_soldier():
 		_look_for_foes(delta)
 	if _going_home:
 		_walk_home()
-	elif is_instance_valid(target) and target.can_be_attacked():
+	elif _has_target():
 		_think(delta)
 	elif _last_seen != Vector2.INF:
 		_give_up()
 	elif is_soldier() and global_position.distance_to(_home) > 24.0:
 		velocity += global_position.direction_to(_home) * _pace()
 	move_and_slide()
+
+
+func _has_target() -> bool:
+	return is_instance_valid(target) and target.can_be_attacked()
 
 
 func _look_for_foes(delta: float) -> void:
@@ -185,7 +197,13 @@ func _look_for_foes(delta: float) -> void:
 			best = node
 	if not is_ally and player.faction != &"" and player.can_be_attacked() \
 			and player.global_position.distance_to(global_position) < closest:
+		closest = player.global_position.distance_to(global_position)
 		best = player
+	if not is_ally and player.faction != &"":
+		for friend: CompanionBody in get_tree().get_nodes_in_group("companions"):
+			if friend.can_be_attacked() and friend.global_position.distance_to(global_position) < closest:
+				closest = friend.global_position.distance_to(global_position)
+				best = friend
 	if best != null:
 		target = best
 		_going_home = false
@@ -248,7 +266,7 @@ func _attack(offset: Vector2) -> void:
 
 
 func _damage_to_target() -> int:
-	return damage if target == player else maxi(roundi(damage * Scaling.BALANCE.soldier_damage), 1)
+	return damage if not target is Enemy else maxi(roundi(damage * Scaling.BALANCE.soldier_damage), 1)
 
 
 func shoot(direction: Vector2, strength: float) -> void:
@@ -285,6 +303,11 @@ func is_hunting() -> bool:
 	return _last_seen != Vector2.INF and target == player
 
 
+## True while it and the player, or those who walk with the player, are at war.
+func is_fighting(who: Player) -> bool:
+	return _last_seen != Vector2.INF and is_instance_valid(target) and (target == who or target is CompanionBody)
+
+
 func _can_see_target() -> bool:
 	var query := PhysicsRayQueryParameters2D.create(
 			global_position, target.global_position, Player.WORLD_MASK)
@@ -305,6 +328,34 @@ func take_hit(amount: int, direction: Vector2, _weapon: ItemData) -> void:
 		target = player
 		_last_seen = player.global_position
 	_lose(amount, Color.WHITE)
+
+
+## A bite of a companion counts as the player's, but may draw it away from them.
+func take_companion_hit(amount: int, from: CompanionBody) -> void:
+	if health <= 0:
+		return
+	_hurt_by_player = true
+	_going_home = false
+	_provoked = true
+	if not data.is_boss and randf() < Scaling.BALANCE.companion_taunt:
+		target = from
+	_last_seen = target.global_position if is_instance_valid(target) else from.global_position
+	_lose(amount, Color(0.6, 1.0, 0.75))
+
+
+## Keeps it in place while a snare closes.
+func hold(seconds: float) -> void:
+	_held = seconds
+	_windup = 0.0
+
+
+## It leaves the wild without loot, but it was a fight to learn from.
+func leave_caught() -> void:
+	health = 0
+	_learn()
+	player.killed.emit(data)
+	died.emit()
+	queue_free()
 
 
 ## A blow from a soldier of the other side.
@@ -364,13 +415,17 @@ func _lose(amount: int, color: Color) -> void:
 
 
 func _reward() -> void:
+	_learn()
+	Loot.drop(self)
+	player.killed.emit(data)
+
+
+func _learn() -> void:
 	# Mobs far below the player teach little.
 	var behind := player.experience.level - level - 4
 	var share := clampf(1.0 - behind * 0.15, 0.1, 1.0)
 	var bonus := Scaling.BALANCE.elite_strength if is_elite else 1.0
 	player.gain_experience(maxi(roundi(Scaling.mob_experience(level) * data.experience * bonus * share * player.home_bonus), 1))
-	Loot.drop(self)
-	player.killed.emit(data)
 
 
 func _draw() -> void:

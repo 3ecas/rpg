@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SnareType" format=3]
+
+[ext_resource type="Script" path="res://items/types/snare_type.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+power = 0.95
+id = &"soul_orb"
+name_ending = "Orb"
+material = &"essence"
+shape = &"orb"
+description = "A strong snare. Few creatures break free of it."
+price = 3.0
+order = 741
+sold_at = Array[StringName]([])
+made_at = &"jeweler"
+ingredients = Dictionary[StringName, int]({
+&"essence": 2,
+&"gem": 1
+})

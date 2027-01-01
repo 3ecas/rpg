@@ -14,6 +14,8 @@ var burn := 0
 ## Set for shots of enemies. They hit only the one they were meant for.
 var shooter_level := 0
 var victim: Node2D
+## The companion that shot it, if one did.
+var companion: CompanionBody
 
 var _hit: Array[Node2D] = []
 
@@ -29,8 +31,11 @@ func _physics_process(delta: float) -> void:
 		return
 	global_position = next
 	if shooter_level > 0:
-		if is_instance_valid(victim) and victim.global_position.distance_to(global_position) < radius + (victim.radius if victim is Enemy else 6.0):
-			victim.take_damage(damage, shooter_level)
+		if is_instance_valid(victim) and victim.global_position.distance_to(global_position) < radius + (victim.radius if "radius" in victim else 6.0):
+			if is_instance_valid(companion) and victim is Enemy:
+				victim.take_companion_hit(damage, companion)
+			else:
+				victim.take_damage(damage, shooter_level)
 			queue_free()
 		return
 	for target: Node2D in get_tree().get_nodes_in_group("hittable"):

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ConsumableType" format=3]
+
+[ext_resource type="Script" path="res://items/types/consumable_type.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+companion_heal = 0.6
+id = &"treat"
+name_ending = "Treats"
+material = &"meat"
+shape = &"treat"
+description = "Heals the creatures that walk with you, and wakes up the defeated."
+price = 0.4
+order = 742
+sold_at = Array[StringName]([&"general"])
+made_at = &"cook"
+ingredients = Dictionary[StringName, int]({
+&"meat": 1,
+&"fruit": 1
+})

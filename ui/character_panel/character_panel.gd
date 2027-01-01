@@ -1,6 +1,7 @@
 class_name CharacterPanel
 extends PanelContainer
 ## Tab 1: gear on the left, inventory on the right. Tab 2: abilities.
+## Tab 3: companions, see ui/companions/.
 ## The world adds a developer tab after these, see developer_tab.gd.
 
 const BAG_COLUMNS := 6
@@ -45,6 +46,9 @@ func setup(player: Player) -> void:
 	add_child(tabs)
 	tabs.add_child(_character_tab())
 	tabs.add_child(_abilities_tab())
+	var companions_tab := CompanionsTab.new()
+	tabs.add_child(companions_tab)
+	companions_tab.setup(player)
 	player.state.changed.connect(_refresh)
 	player.health_changed.connect(_refresh)
 	_refresh()

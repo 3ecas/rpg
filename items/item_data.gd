@@ -47,6 +47,13 @@ const TOOL_NAMES := {Tool.NONE: "hands", Tool.AXE: "axe", Tool.PICKAXE: "pickaxe
 ## Blows taken are weakened by this many percent.
 @export var buff_guard := 0.0
 @export var buff_seconds := 0.0
+## The part of their health that companions get back.
+@export_range(0.0, 1.0, 0.01) var companion_heal := 0.0
+
+@export_group("Snare")
+## Chance to catch a creature that is almost beaten. Zero for other items.
+@export_range(0.0, 1.0, 0.01) var catch_power := 0.0
+@export var catch_level := 0
 
 
 func sell_price() -> int:
@@ -84,6 +91,11 @@ func facts() -> String:
 		parts.append("Might +%d%% for %d s" % [roundi(buff_might), int(buff_seconds)])
 	if buff_guard > 0.0:
 		parts.append("Guard +%d%% for %d s" % [roundi(buff_guard), int(buff_seconds)])
+	if companion_heal > 0.0:
+		parts.append("Companions +%d%% health" % roundi(companion_heal * 100.0))
+	if catch_power > 0.0:
+		parts.append("Catches up to Lv %d" % catch_level)
+		parts.append("Strength %d%%" % roundi(catch_power * 100.0))
 	return "   ".join(parts)
 
 

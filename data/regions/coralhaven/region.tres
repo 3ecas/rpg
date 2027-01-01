@@ -81,6 +81,7 @@ wall = Color(0.84705883, 0.7882353, 0.6901961, 1)
 trees = 0.45
 rocks = 0.09
 cliffs = 0.08
+rivers = 0.0
 tree_shape = 5
 material_names = Dictionary[StringName, String]({
 &"cloth": "Islander Weave",

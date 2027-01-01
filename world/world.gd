@@ -65,6 +65,12 @@ func _ready() -> void:
 	axe.item = AXE
 	axe.position = ChunkPlan.center_of(WorldMap.CAVE_MOUTH + Vector2i(2, -3))
 	add_child(axe)
+	# The first snares, to find out what they do.
+	var snares := Pickup.new()
+	snares.item = Items.tiered(&"snare", 0)
+	snares.count = 3
+	snares.position = ChunkPlan.center_of(WorldMap.CAVE_MOUTH + Vector2i(4, 2))
+	add_child(snares)
 
 
 func _exit_tree() -> void:

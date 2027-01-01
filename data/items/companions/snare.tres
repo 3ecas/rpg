@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SnareType" format=3]
+
+[ext_resource type="Script" path="res://items/types/snare_type.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+power = 0.6
+id = &"snare"
+name_ending = "Snare"
+material = &"hide"
+shape = &"snare"
+description = "Weaken a creature, point at it and use this. It may come with you."
+price = 0.6
+order = 740
+sold_at = Array[StringName]([&"general"])
+made_at = &"workbench"
+ingredients = Dictionary[StringName, int]({
+&"hide": 2,
+&"wood": 1
+})

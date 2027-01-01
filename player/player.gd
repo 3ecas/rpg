@@ -25,6 +25,9 @@ const DASH_TIME := 0.16
 const SWING_TIME := 0.18
 const WAKE_TIME := 2.2
 const WORLD_MASK := 1
+## How far a snare can be thrown, and how close to a creature the mouse has to be.
+const SNARE_REACH := 95.0
+const SNARE_AIM := 26.0
 
 var max_health := 100
 var state := CharacterState.new()
@@ -48,6 +51,7 @@ var casting := Casting.new(self)
 ## Damage the ward can still take.
 var shield := 0
 var quests := QuestLog.new(self)
+var companions := Companions.new(self)
 
 var _aim := Vector2.RIGHT
 var _mouse := Vector2.ZERO
@@ -74,6 +78,7 @@ var _click_used := false
 func _ready() -> void:
 	add_child(gathering)
 	add_child(casting)
+	add_child(companions)
 	_update_health()
 	health = max_health
 	experience.leveled_up.connect(_on_leveled_up)
@@ -87,6 +92,8 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 	if health <= 0 or _waking > 0.0:
 		return
+	if Input.is_action_just_pressed("toggle_companions"):
+		companions.toggle()
 	if gathering.is_active():
 		if Input.is_action_just_pressed("ui_cancel"):
 			gathering.cancel()
@@ -240,7 +247,38 @@ func heal(amount: int) -> void:
 	health_changed.emit()
 
 
+func _throw_snare(item: ItemData) -> bool:
+	var enemy: Enemy = null
+	var closest := INF
+	for node in get_tree().get_nodes_in_group("hittable"):
+		if not node is Enemy or node.health <= 0 or node.global_position.distance_to(global_position) > SNARE_REACH:
+			continue
+		var away: float = node.global_position.distance_to(_mouse) - node.radius
+		if away < minf(closest, SNARE_AIM) and not _wall_between(node):
+			closest = away
+			enemy = node
+	var problem := CatchAttempt.problem(enemy, item, self)
+	if problem != "":
+		said.emit(problem)
+		return false
+	if not state.consume(item):
+		said.emit("No %s left." % item.display_name)
+		return false
+	get_parent().add_child(CatchAttempt.new(enemy, self, item))
+	return true
+
+
 func _use_consumable(item: ItemData) -> bool:
+	if item.catch_power > 0.0:
+		return _throw_snare(item)
+	if item.companion_heal > 0.0:
+		if state.bag_count(item) == 0:
+			said.emit("No %s left." % item.display_name)
+			return false
+		if not companions.heal_all(item.companion_heal):
+			said.emit("No companion at your side needs it.")
+			return false
+		return state.consume(item)
 	var only_heals := item.haste_seconds <= 0.0 and item.buff_seconds <= 0.0
 	if item.heal > 0 and only_heals and health >= max_health:
 		said.emit("You are already at full health.")
@@ -291,6 +329,7 @@ func gain_experience(amount: int) -> void:
 	if experience.level < Scaling.max_level():
 		FloatingText.spawn(self, "+%d XP" % amount, Color(0.75, 0.6, 1.0))
 	experience.add(amount)
+	companions.gain_experience(amount)
 
 
 func _on_leveled_up(level: int) -> void:
@@ -349,6 +388,7 @@ func teleport(at: Vector2) -> void:
 	velocity = Vector2.ZERO
 	global_position = at
 	$Camera2D.reset_smoothing()
+	companions.follow_jump()
 
 
 func take_damage(amount: int, attacker_level := 1) -> void:

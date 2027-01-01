@@ -40,6 +40,24 @@ extends Resource
 @export_range(0.0, 1.0, 0.01) var death_coins := 0.1
 @export_range(0.0, 1.0, 0.01) var death_experience := 0.15
 
+@export_group("Companions")
+## Every level in this list gives a place for one more companion at your side.
+@export var companion_levels: Array[int] = [1, 20, 40]
+## How many caught creatures you can keep.
+@export var companion_room := 12
+## Health and damage compared to a wild creature of the same kind.
+@export var companion_health := 1.8
+@export var companion_damage := 0.5
+@export var companion_elite := 1.25
+## Seconds a defeated companion needs before it returns.
+@export var companion_rest := 60.0
+## How many levels above the player a creature can be and still be caught.
+@export var catch_above := 2
+## What is left of the chance when the creature is not hurt at all.
+@export_range(0.0, 1.0, 0.01) var catch_unhurt := 0.1
+## Chance that a bite of a companion draws the enemy away from the player.
+@export_range(0.0, 1.0, 0.01) var companion_taunt := 0.35
+
 @export_group("Elites and bosses")
 @export_range(0.0, 1.0, 0.01) var elite_chance := 0.06
 ## Times the health and experience of a normal mob.
