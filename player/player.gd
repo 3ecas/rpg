@@ -216,11 +216,17 @@ func _on_leveled_up(level: int) -> void:
 
 
 func respawn(at: Vector2) -> void:
-	global_position = at
-	velocity = Vector2.ZERO
+	teleport(at)
 	health = max_health
 	cooldowns.clear()
 	health_changed.emit()
+
+
+func teleport(at: Vector2) -> void:
+	gathering.cancel()
+	_dash = 0.0
+	velocity = Vector2.ZERO
+	global_position = at
 	$Camera2D.reset_smoothing()
 
 

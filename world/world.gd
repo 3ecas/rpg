@@ -25,6 +25,22 @@ func _ready() -> void:
 	dungeon.gate_opened.connect(hud.say.bind("The guardian falls. A gate opens in the east wall."))
 	player.died.connect(hud.show_death)
 	hud.respawn_requested.connect(func() -> void: player.respawn(current.entrance))
+	if OS.is_debug_build():
+		_add_developer_tab()
+
+
+## Add a line here to get another teleport button.
+func _add_developer_tab() -> void:
+	var tab := DeveloperTab.create({
+		"Starting cave": dungeon.entrance,
+		"Forest entrance": forest.entrance,
+		"Middle of the forest": forest.middle(),
+		"Village": village.entrance,
+	})
+	hud.panel.tabs.add_child(tab)
+	tab.teleport_pressed.connect(func(at: Vector2) -> void:
+		hud.set_panel_open(false)
+		player.teleport(at))
 
 
 func _physics_process(_delta: float) -> void:

@@ -51,9 +51,19 @@ func _touches(cell: Vector2i, neighbours: Array[WorldArea]) -> bool:
 ## Tiles between a cell and the middle of the winding path. The path starts and
 ## ends on the entrance row, so it meets both gates.
 func _off_path(cell: Vector2i) -> float:
-	var along := cell.x - area.position.x
+	return absf(cell.y - _path_row(cell.x))
+
+
+func _path_row(x: int) -> float:
+	var along := x - area.position.x
 	var bend := minf(minf(along, area.size.x - 1 - along) * 0.3, 14.0)
-	return absf(cell.y - ForestSettings.ENTRANCE.y - sin(along * 0.09) * bend)
+	return ForestSettings.ENTRANCE.y + sin(along * 0.09) * bend
+
+
+## Halfway along the path.
+func middle() -> Vector2:
+	var x := area.get_center().x
+	return map_to_local(Vector2i(x, roundi(_path_row(x))))
 
 
 func _danger(cell: Vector2i) -> float:

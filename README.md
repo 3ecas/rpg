@@ -25,6 +25,7 @@ Common changes:
 - Chest contents: `world/dungeon/chest_loot.gd`
 - Forest size, trees and enemies: `world/forest/forest_settings.gd`
 - Village layout: `world/village/village_map.gd`
+- Developer teleports: `_add_developer_tab` in `world/world.gd`
 - Prices: `price` in each item file
 - Level costs and rewards: `player/experience.gd`
 - Action bar slots: `ui/action_bar/action_bar_layout.gd`

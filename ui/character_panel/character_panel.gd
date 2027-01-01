@@ -1,6 +1,7 @@
 class_name CharacterPanel
 extends PanelContainer
 ## Tab 1: gear on the left, inventory on the right. Tab 2: abilities.
+## The world adds a developer tab after these, see developer_tab.gd.
 
 const BAG_COLUMNS := 6
 ## Rows of the gear grid. NONE is a gap.
