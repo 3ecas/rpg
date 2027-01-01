@@ -48,6 +48,7 @@ func _place_spots() -> void:
 		if not _blocks_road(Vector2(_site.cell) + Vector2.from_angle(angle) * (_site.plaza() + 1.2)):
 			free.append(angle)
 	for i in count:
+		@warning_ignore("integer_division")
 		var angle := free[i * free.size() / count]
 		spots.append(Vector2(_site.cell) + Vector2.from_angle(angle) * (_site.plaza() + 0.6 + (i % 2) * 1.2))
 

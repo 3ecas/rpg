@@ -5,7 +5,10 @@ signal health_changed
 signal died
 signal said(text: String)
 signal station_changed
+# Listened to by the quest log.
+@warning_ignore("unused_signal")
 signal killed(data: EnemyData)
+@warning_ignore("unused_signal")
 signal gathered(item: ItemData, count: int)
 
 const BASE_SPEED := 85.0

@@ -248,7 +248,9 @@ func _move_in_bag(a: int, b: int) -> void:
 func _swap_gear(bag_index: int, slot: int) -> void:
 	var worn: ItemData = gear.get(slot)
 	var stack = bag[bag_index]
-	bag[bag_index] = {"item": worn, "count": 1} if worn != null else null
+	bag[bag_index] = null
+	if worn != null:
+		bag[bag_index] = {"item": worn, "count": 1}
 	if stack != null:
 		gear[slot] = stack.item
 	else:

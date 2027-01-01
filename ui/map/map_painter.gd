@@ -33,6 +33,7 @@ func finish() -> void:
 
 
 func _paint() -> void:
+	@warning_ignore("integer_division")
 	var size := WorldMap.BOUNDS.size / STEP
 	_image = Image.create(size.x, size.y, false, Image.FORMAT_RGB8)
 	for y in size.y:

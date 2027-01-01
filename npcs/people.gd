@@ -60,11 +60,11 @@ static func in_site(site: Site) -> Array[Person]:
 
 
 ## What a person has for the player: 2 something to hand in, 1 a new quest, 0 nothing.
-static func has_for(person: Person, log: QuestLog) -> int:
-	for quest in log.quests():
-		if quest.receiver == person.id and log.is_ready(quest):
+static func has_for(person: Person, quest_log: QuestLog) -> int:
+	for quest in quest_log.quests():
+		if quest.receiver == person.id and quest_log.is_ready(quest):
 			return 2
 	for quest in person.quests:
-		if log.can_take(quest):
+		if quest_log.can_take(quest):
 			return 1
 	return 0

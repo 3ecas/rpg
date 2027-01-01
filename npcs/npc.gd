@@ -8,9 +8,9 @@ var _log: QuestLog
 var _sign: WorldLabel
 
 
-func set_person(from: Person, log: QuestLog) -> void:
+func set_person(from: Person, quest_log: QuestLog) -> void:
 	person = from
-	_log = log
+	_log = quest_log
 	size = 40.0
 	title = person.display_name
 	region = person.site.region

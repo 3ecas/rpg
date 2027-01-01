@@ -15,19 +15,19 @@ func _build() -> void:
 func _fill() -> void:
 	_clear(_list)
 	var person: Person = (_station as Npc).person
-	var log := _player.quests
+	var quest_log := _player.quests
 	_list.add_child(_text("%s of %s" % [person.role, person.site.title], 13, Color(0.7, 0.7, 0.77)))
 	var shown := 1
-	for quest in log.quests():
-		if quest.receiver == person.id and log.is_ready(quest):
-			_add_quest(quest, "Hand in", log.finish.bind(quest))
+	for quest in quest_log.quests():
+		if quest.receiver == person.id and quest_log.is_ready(quest):
+			_add_quest(quest, "Hand in", quest_log.finish.bind(quest))
 			shown += 1
 	for quest in person.quests:
-		if log.can_take(quest):
-			_add_quest(quest, "Accept", log.take.bind(quest))
+		if quest_log.can_take(quest):
+			_add_quest(quest, "Accept", quest_log.take.bind(quest))
 			shown += 1
 	for quest in person.quests:
-		if log.active.has(quest.id) and not (quest.receiver == person.id and log.is_ready(quest)):
+		if quest_log.active.has(quest.id) and not (quest.receiver == person.id and quest_log.is_ready(quest)):
 			_add_quest(quest, "", Callable())
 			shown += 1
 	if shown == 1:

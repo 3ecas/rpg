@@ -28,9 +28,9 @@ func setup(from: StringName, in_region: RegionData) -> void:
 func _ready() -> void:
 	super()
 	add_child(WorldLabel.create(title, HALF + 3.0, 13))
-	body_exited.connect(func(body: Node2D) -> void:
-		if body is Player and body.station == self:
-			body.station = null)
+	body_exited.connect(func(who: Node2D) -> void:
+		if who is Player and who.station == self:
+			who.station = null)
 
 	var body := StaticBody2D.new()
 	body.collision_layer = Player.WORLD_MASK
@@ -47,7 +47,9 @@ func touched(player: Player) -> void:
 
 
 func open_window() -> StationWindow:
-	return ShopWindow.new() if is_shop else CraftingWindow.new()
+	if is_shop:
+		return ShopWindow.new()
+	return CraftingWindow.new()
 
 
 func _draw() -> void:

@@ -50,6 +50,7 @@ const TOOL_NAMES := {Tool.NONE: "hands", Tool.AXE: "axe", Tool.PICKAXE: "pickaxe
 
 
 func sell_price() -> int:
+	@warning_ignore("integer_division")
 	return maxi(price / 4, 1)
 
 

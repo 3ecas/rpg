@@ -198,6 +198,7 @@ func _give_up() -> void:
 
 func _walk_home() -> void:
 	# Healing on the way back means a fight cannot be won by running in circles.
+	@warning_ignore("integer_division")
 	health = mini(health + maxi(max_health / 60, 1), max_health)
 	velocity += global_position.direction_to(_home) * data.speed * 1.5
 	if global_position.distance_to(_home) < 6.0 or is_on_wall():
@@ -230,6 +231,7 @@ func take_hit(amount: int, direction: Vector2, _weapon: ItemData) -> void:
 func afflict(slow_seconds: float, burn: int) -> void:
 	_slow = maxf(_slow, slow_seconds * (0.5 if data.is_boss else 1.0))
 	if burn > 0:
+		@warning_ignore("integer_division")
 		_burn = maxi(burn / BURN_TICKS, 1)
 		_burn_ticks = BURN_TICKS
 		_burn_wait = 1.0

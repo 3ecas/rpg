@@ -219,6 +219,7 @@ func _build_roads() -> void:
 ## Roads prefer open land, but may cross rivers and cut through rock.
 func _road_grid() -> AStarGrid2D:
 	var grid := AStarGrid2D.new()
+	@warning_ignore("integer_division")
 	grid.region = Rect2i(Vector2i.ZERO, BOUNDS.size / ROAD_STEP)
 	grid.default_compute_heuristic = AStarGrid2D.HEURISTIC_OCTILE
 	grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_OCTILE
@@ -238,6 +239,7 @@ func _road_grid() -> AStarGrid2D:
 
 
 func _join(grid: AStarGrid2D, from: Site, to: Site, width: float) -> void:
+	@warning_ignore("integer_division")
 	var path := grid.get_point_path((from.cell - BOUNDS.position) / ROAD_STEP, (to.cell - BOUNDS.position) / ROAD_STEP)
 	var line := PackedVector2Array([from.cell])
 	for i in range(1, path.size() - 1):
