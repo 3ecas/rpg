@@ -4,11 +4,12 @@ extends PanelContainer
 ## The world adds a developer tab after these, see developer_tab.gd.
 
 const BAG_COLUMNS := 6
+const LIST_HEIGHT := 332.0
 ## Rows of the gear grid. NONE is a gap.
 const GEAR_GRID := [
-	[ItemData.GearSlot.NONE, ItemData.GearSlot.HEAD, ItemData.GearSlot.NONE],
+	[ItemData.GearSlot.TALISMAN, ItemData.GearSlot.HEAD, ItemData.GearSlot.RING],
 	[ItemData.GearSlot.WEAPON, ItemData.GearSlot.CHEST, ItemData.GearSlot.OFFHAND],
-	[ItemData.GearSlot.NONE, ItemData.GearSlot.LEGS, ItemData.GearSlot.NONE],
+	[ItemData.GearSlot.HANDS, ItemData.GearSlot.LEGS, ItemData.GearSlot.NONE],
 	[ItemData.GearSlot.NONE, ItemData.GearSlot.FEET, ItemData.GearSlot.NONE],
 ]
 const GEAR_NAMES := {
@@ -18,6 +19,9 @@ const GEAR_NAMES := {
 	ItemData.GearSlot.CHEST: "Chest",
 	ItemData.GearSlot.LEGS: "Legs",
 	ItemData.GearSlot.FEET: "Feet",
+	ItemData.GearSlot.HANDS: "Hands",
+	ItemData.GearSlot.RING: "Ring",
+	ItemData.GearSlot.TALISMAN: "Talisman",
 }
 
 var tabs: TabContainer
@@ -28,7 +32,7 @@ var _ability_list: VBoxContainer
 
 func setup(player: Player) -> void:
 	_player = player
-	custom_minimum_size = Vector2(680, 430)
+	custom_minimum_size = Vector2(680, 500)
 	set_anchors_preset(Control.PRESET_CENTER_TOP)
 	grow_horizontal = Control.GROW_DIRECTION_BOTH
 	offset_left = 0
@@ -69,11 +73,11 @@ func _character_tab() -> Control:
 	left.add_child(_stats)
 
 	var right := _column(tab, "Inventory")
-	var bag := _grid(right, BAG_COLUMNS)
+	var bag := _grid(_scroll(right), BAG_COLUMNS)
 	for i in CharacterState.BAG_SIZE:
 		bag.add_child(SlotUI.create(_player, CharacterState.Place.BAG, i))
 	var help := Label.new()
-	help.text = "Drag gear to the left to wear it.\nDrag weapons, food and potions to the bar below to use them."
+	help.text = "Drag gear to the left or double click it to wear it.\nDrag weapons, food and potions to the bar below to use them."
 	help.add_theme_font_size_override("font_size", 13)
 	help.add_theme_color_override("font_color", Color(0.68, 0.68, 0.75))
 	right.add_child(help)
@@ -87,7 +91,7 @@ func _abilities_tab() -> Control:
 	var column := _column(tab, "Drag an ability to LMB, RMB, Q or E")
 	_ability_list = VBoxContainer.new()
 	_ability_list.add_theme_constant_override("separation", 10)
-	column.add_child(_ability_list)
+	_scroll(column).add_child(_ability_list)
 	return tab
 
 
@@ -102,6 +106,14 @@ func _column(parent: Control, title: String) -> VBoxContainer:
 	return column
 
 
+func _scroll(parent: Control) -> ScrollContainer:
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(380, LIST_HEIGHT)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	parent.add_child(scroll)
+	return scroll
+
+
 func _grid(parent: Control, columns: int) -> GridContainer:
 	var grid := GridContainer.new()
 	grid.columns = columns
@@ -113,9 +125,11 @@ func _grid(parent: Control, columns: int) -> GridContainer:
 
 func _refresh() -> void:
 	var weapon := _player.state.weapon()
-	_stats.text = "Level %d    Health %d / %d\nDamage %d    Armor %d\nCoins %d" % [
+	_stats.text = "Level %d    Health %d / %d\nDamage %d    Spells %d\nArmor %d    Might +%d%%\nCritical %d%%    Speed %d\nCoins %d" % [
 		_player.experience.level, _player.health, _player.max_health,
-		weapon.damage + _player.experience.bonus_damage() if weapon != null else 0, _player.state.total_armor(), _player.state.coins]
+		_player.weapon_damage(weapon) if weapon != null else 0, roundi(_player.spell_damage()),
+		_player.state.total_armor(), roundi((_player.might() - 1.0) * 100.0),
+		5 + roundi(_player.state.total_critical()), roundi(_player.speed()), _player.state.coins]
 
 	# Abilities are only ever added, so add rows for the new ones.
 	for i in range(_ability_list.get_child_count(), _player.state.abilities.size()):
@@ -124,7 +138,7 @@ func _refresh() -> void:
 		row.add_theme_constant_override("separation", 14)
 		row.add_child(SlotUI.create(_player, CharacterState.Place.ABILITY, i))
 		var text := Label.new()
-		text.text = "%s\n%s" % [ability.display_name, ability.description]
+		text.text = "%s   (level %d, %.1f s)\n%s" % [ability.display_name, ability.unlock_level, ability.cooldown, ability.description]
 		text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(text)
 		_ability_list.add_child(row)

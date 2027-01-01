@@ -1,50 +1,98 @@
 class_name ItemData
 extends Usable
-## One kind of item. Add a new item by creating a .tres of this in a folder of items/.
+## One kind of item. Starting gear are .tres files in the folders of items/.
+## Everything that comes in tiers is built by item_catalog.gd.
 
 enum Kind { WEAPON, ARMOR, CONSUMABLE, MATERIAL }
 enum Tool { NONE, AXE, PICKAXE }
-enum GearSlot { NONE, WEAPON, OFFHAND, HEAD, CHEST, LEGS, FEET }
+enum GearSlot { NONE, WEAPON, OFFHAND, HEAD, CHEST, LEGS, FEET, HANDS, RING, TALISMAN }
+
+const TOOL_NAMES := {Tool.NONE: "hands", Tool.AXE: "axe", Tool.PICKAXE: "pickaxe"}
 
 @export var kind := Kind.CONSUMABLE
 @export var gear_slot := GearSlot.NONE
 @export var max_stack := 1
-## What a shop asks for it. Shops pay half.
+## What a shop asks for it. Shops pay a quarter.
 @export var price := 0
+## Level the player needs before wearing or using it.
+@export var level := 1
+@export_range(0, 4) var rarity := 0
 
 @export_group("Weapon")
 @export var damage := 0
+## Strength for spells. Unlike damage it is the same for fast and slow weapons.
+@export var spell_power := 0
 @export var reach := 24.0
 @export var arc_degrees := 100.0
+## Shoots instead of swinging.
+@export var shoots := false
 @export var tool := Tool.NONE
 ## Gathers this many times faster, and breaks rubble in fewer hits.
-@export var tool_power := 1
+@export var tool_power := 1.0
 
-@export_group("Armor")
+@export_group("Worn")
 @export var armor := 0
 @export var move_speed := 0.0
+@export var health := 0
+## Extra damage for weapons and spells, in percent.
+@export var might := 0.0
+## Chance to hit twice as hard, in percent.
+@export var critical := 0.0
 
 @export_group("Consumable")
 @export var heal := 0
 @export var haste_seconds := 0.0
+## Extra damage in percent and how long it lasts.
+@export var buff_might := 0.0
+## Blows taken are weakened by this many percent.
+@export var buff_guard := 0.0
+@export var buff_seconds := 0.0
 
 
 func sell_price() -> int:
-	return maxi(price / 2, 1)
+	return maxi(price / 4, 1)
+
+
+func is_gear() -> bool:
+	return gear_slot != GearSlot.NONE
+
+
+## Short facts for shop and crafting rows.
+func facts() -> String:
+	var parts: Array[String] = []
+	if level > 1:
+		parts.append("Lv %d" % level)
+	if damage > 0:
+		parts.append("Damage %d" % damage)
+	if tool != Tool.NONE:
+		parts.append("%s speed x%.2f" % [TOOL_NAMES[tool].capitalize(), tool_power])
+	if armor > 0:
+		parts.append("Armor %d" % armor)
+	if health > 0:
+		parts.append("Health +%d" % health)
+	if might > 0.0:
+		parts.append("Might +%d%%" % roundi(might))
+	if critical > 0.0:
+		parts.append("Critical +%d%%" % roundi(critical))
+	if move_speed > 0.0:
+		parts.append("Speed +%d" % int(move_speed))
+	if heal > 0:
+		parts.append("Heals %d" % heal)
+	if haste_seconds > 0.0:
+		parts.append("Faster for %d s" % int(haste_seconds))
+	if buff_might > 0.0:
+		parts.append("Might +%d%% for %d s" % [roundi(buff_might), int(buff_seconds)])
+	if buff_guard > 0.0:
+		parts.append("Guard +%d%% for %d s" % [roundi(buff_guard), int(buff_seconds)])
+	return "   ".join(parts)
 
 
 func tooltip() -> String:
-	var lines: Array[String] = [super()]
-	if damage > 0:
-		lines.append("Damage %d" % damage)
-	if tool != Tool.NONE:
-		lines.append("%s, power %d" % ["Axe" if tool == Tool.AXE else "Pickaxe", tool_power])
-	if armor > 0:
-		lines.append("Armor +%d" % armor)
-	if move_speed > 0.0:
-		lines.append("Speed +%d" % int(move_speed))
-	if heal > 0:
-		lines.append("Heals %d" % heal)
-	if haste_seconds > 0.0:
-		lines.append("Lasts %d seconds" % int(haste_seconds))
+	var lines: Array[String] = [display_name]
+	if is_gear():
+		lines.append(Rarity.NAMES[rarity])
+	if description != "":
+		lines.append(description)
+	if facts() != "":
+		lines.append_array(Array(facts().split("   ")))
 	return "\n".join(lines)

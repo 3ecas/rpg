@@ -5,6 +5,8 @@ signal health_changed
 signal died
 signal said(text: String)
 signal station_changed
+signal killed(data: EnemyData)
+signal gathered(item: ItemData, count: int)
 
 const BASE_SPEED := 85.0
 const HASTE_MULTIPLIER := 1.5
@@ -13,16 +15,17 @@ const DASH_TIME := 0.16
 const SWING_TIME := 0.18
 const WAKE_TIME := 2.2
 const WORLD_MASK := 1
+## Health comes back this fast after a few quiet seconds, per second.
+const REST_HEALING := 0.04
+const REST_DELAY := 6.0
 
-@export var max_health := 100
-@export var starting_abilities: Array[AbilityData] = []
-
+var max_health := 100
 var state := CharacterState.new()
 var experience := Experience.new()
 var health := 0
 ## Usable.id -> seconds left
 var cooldowns: Dictionary = {}
-## The shop, fire or anvil within reach, or null.
+## The shop, fire, anvil or person within reach, or null.
 var station: Station:
 	set(value):
 		station = value
@@ -30,8 +33,13 @@ var station: Station:
 ## Enemies leave the player alone here.
 var in_safe_area := false
 var gathering := Gathering.new(self)
+var casting := Casting.new(self)
+## Damage the ward can still take.
+var shield := 0
+var quests := QuestLog.new(self)
 
 var _aim := Vector2.RIGHT
+var _mouse := Vector2.ZERO
 var _waking := WAKE_TIME
 var _swing := 0.0
 var _swing_arc := 0.0
@@ -40,6 +48,13 @@ var _busy := 0.0
 var _dash := 0.0
 var _dash_direction := Vector2.ZERO
 var _haste := 0.0
+var _might := 0.0
+var _might_left := 0.0
+var _guard := 0.0
+var _guard_left := 0.0
+var _shield_left := 0.0
+var _since_hurt := 0.0
+var _rest := 0.0
 var _flash := 0.0
 ## The held click started on a resource, so it does not attack.
 var _click_used := false
@@ -47,10 +62,13 @@ var _click_used := false
 
 func _ready() -> void:
 	add_child(gathering)
+	add_child(casting)
+	_update_health()
 	health = max_health
 	experience.leveled_up.connect(_on_leveled_up)
-	for ability in starting_abilities:
-		state.learn(ability)
+	quests.said.connect(said.emit)
+	state.changed.connect(_update_health)
+	_learn_abilities()
 
 
 func _physics_process(delta: float) -> void:
@@ -58,7 +76,6 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 	if health <= 0 or _waking > 0.0:
 		return
-
 	if gathering.is_active():
 		if Input.is_action_just_pressed("ui_cancel"):
 			gathering.cancel()
@@ -67,12 +84,13 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var to_mouse := get_global_mouse_position() - global_position
+	_mouse = global_position + to_mouse
 	if to_mouse.length() > 1.0 and _swing <= 0.0:
 		_aim = to_mouse.normalized()
 
-	gathering.hover(global_position + to_mouse)
+	gathering.hover(_mouse)
 	if Input.is_action_just_pressed("slot_left_click"):
-		_click_used = gathering.click(global_position + to_mouse)
+		_click_used = gathering.click(_mouse)
 		if gathering.is_active():
 			_aim = global_position.direction_to(gathering.target.global_position)
 			velocity = Vector2.ZERO
@@ -90,7 +108,7 @@ func _physics_process(delta: float) -> void:
 		var pressed: bool = Input.is_action_just_pressed(slot.action)
 		if slot.accepts == ActionBarLayout.Accepts.COMBAT:
 			pressed = Input.is_action_pressed(slot.action)
-		if slot.action == "slot_left_click" and _click_used:
+		if slot.action == &"slot_left_click" and _click_used:
 			pressed = false
 		if pressed:
 			use_slot(i, move)
@@ -102,7 +120,19 @@ func _tick(delta: float) -> void:
 	_busy = maxf(_busy - delta, 0.0)
 	_dash = maxf(_dash - delta, 0.0)
 	_haste = maxf(_haste - delta, 0.0)
+	_might_left = maxf(_might_left - delta, 0.0)
+	_guard_left = maxf(_guard_left - delta, 0.0)
 	_flash = maxf(_flash - delta, 0.0)
+	_shield_left = maxf(_shield_left - delta, 0.0)
+	if _shield_left == 0.0:
+		shield = 0
+	_since_hurt += delta
+	if health > 0 and health < max_health and _since_hurt > REST_DELAY:
+		_rest += max_health * REST_HEALING * delta
+		if _rest >= 1.0:
+			health = mini(health + int(_rest), max_health)
+			_rest -= int(_rest)
+			health_changed.emit()
 	for id in cooldowns.keys():
 		cooldowns[id] -= delta
 		if cooldowns[id] <= 0.0:
@@ -114,13 +144,39 @@ func speed() -> float:
 	return total * HASTE_MULTIPLIER if _haste > 0.0 else total
 
 
+## 1 is normal. Gear, food and spells raise it.
+func might() -> float:
+	return 1.0 + (state.total_might() + (_might if _might_left > 0.0 else 0.0)) / 100.0
+
+
+func weapon_damage(weapon: ItemData) -> int:
+	return roundi((weapon.damage + Scaling.player_damage(experience.level)) * might())
+
+
+## What a spell with power 1 does.
+func spell_damage() -> float:
+	var weapon := state.weapon()
+	var base := Scaling.weapon_damage(1) * 0.6 if weapon == null else maxf(weapon.spell_power, weapon.damage)
+	return (base + Scaling.player_damage(experience.level)) * might()
+
+
+func roll_critical(damage: int) -> int:
+	return damage * 2 if randf() * 100.0 < 5.0 + state.total_critical() else damage
+
+
 func use_slot(index: int, move := Vector2.ZERO) -> void:
 	var thing := state.bar[index]
 	if thing == null or cooldowns.has(thing.id):
 		return
 	var used := false
 	if thing is AbilityData:
-		used = _use_ability(thing, move)
+		used = casting.cast(thing, move, _aim, _mouse)
+		if not used:
+			# A short cooldown stops a message repeating every frame.
+			cooldowns[thing.id] = 0.6
+	elif experience.level < thing.level:
+		said.emit("%s needs level %d." % [thing.display_name, thing.level])
+		cooldowns[thing.id] = 0.6
 	elif thing.kind == ItemData.Kind.WEAPON:
 		used = _use_weapon(thing)
 	else:
@@ -133,55 +189,67 @@ func _use_weapon(item: ItemData) -> bool:
 	if _busy > 0.0 or not state.wield(item):
 		return false
 	_busy = item.cooldown
-	_melee(item, item.reach, item.arc_degrees)
+	if item.shoots:
+		casting.shoot(_aim, weapon_damage(item), item.reach, item.color.lightened(0.2))
+	else:
+		_melee(item, item.reach, item.arc_degrees, weapon_damage(item))
 	return true
 
 
-func _use_ability(ability: AbilityData, move: Vector2) -> bool:
-	match ability.effect:
-		AbilityData.Effect.DASH:
-			_dash = DASH_TIME
-			_dash_direction = move.normalized() if move != Vector2.ZERO else _aim
-			return true
-		AbilityData.Effect.WHIRLWIND:
-			var weapon := state.weapon()
-			if weapon == null:
-				said.emit("Whirlwind needs an equipped weapon.")
-				# A short cooldown stops the message repeating every frame.
-				cooldowns[ability.id] = 1.0
-				return false
-			if _busy > 0.0:
-				return false
-			_busy = 0.3
-			_melee(weapon, weapon.reach + 6.0, 360.0)
-			return true
-		AbilityData.Effect.FIREBOLT:
-			var bolt := Firebolt.new()
-			bolt.direction = _aim
-			bolt.damage = ability.damage + experience.bonus_damage()
-			bolt.position = position + _aim * 8.0
-			get_parent().add_child(bolt)
-			return true
-	return false
+func whirlwind(ability: AbilityData) -> bool:
+	var weapon := state.weapon()
+	if weapon == null:
+		said.emit("%s needs an equipped weapon." % ability.display_name)
+		return false
+	if _busy > 0.0:
+		return false
+	_busy = 0.3
+	_melee(weapon, ability.radius, 360.0, roundi(ability.power * spell_damage()))
+	return true
+
+
+func dash(direction: Vector2) -> void:
+	_dash = DASH_TIME
+	_dash_direction = direction
+
+
+func ward(amount: int, seconds: float) -> void:
+	shield = amount
+	_shield_left = seconds
+
+
+func empower(percent: float, seconds: float) -> void:
+	_might = percent
+	_might_left = seconds
+
+
+func heal(amount: int) -> void:
+	health = mini(health + amount, max_health)
+	FloatingText.spawn(self, "+%d" % amount, Color(0.4, 0.95, 0.45))
+	health_changed.emit()
 
 
 func _use_consumable(item: ItemData) -> bool:
-	if item.heal > 0 and item.haste_seconds <= 0.0 and health >= max_health:
+	var only_heals := item.haste_seconds <= 0.0 and item.buff_seconds <= 0.0
+	if item.heal > 0 and only_heals and health >= max_health:
 		said.emit("You are already at full health.")
 		return false
 	if not state.consume(item):
 		said.emit("No %s left." % item.display_name)
 		return false
 	if item.heal > 0:
-		health = mini(health + item.heal, max_health)
-		FloatingText.spawn(self, "+%d" % item.heal, Color(0.4, 0.95, 0.45))
-		health_changed.emit()
+		heal(item.heal)
 	if item.haste_seconds > 0.0:
 		_haste = item.haste_seconds
+	if item.buff_might > 0.0:
+		empower(item.buff_might, item.buff_seconds)
+	if item.buff_guard > 0.0:
+		_guard = item.buff_guard
+		_guard_left = item.buff_seconds
 	return true
 
 
-func _melee(weapon: ItemData, reach: float, arc: float) -> void:
+func _melee(weapon: ItemData, reach: float, arc: float, damage: int) -> void:
 	_swing = SWING_TIME
 	_swing_arc = deg_to_rad(arc)
 	_swing_reach = reach
@@ -193,7 +261,7 @@ func _melee(weapon: ItemData, reach: float, arc: float) -> void:
 			continue
 		if _wall_between(target):
 			continue
-		target.take_hit(weapon.damage + experience.bonus_damage(), offset.normalized(), weapon)
+		target.take_hit(roll_critical(damage), offset.normalized(), weapon)
 
 
 func _wall_between(target: Node2D) -> bool:
@@ -203,16 +271,40 @@ func _wall_between(target: Node2D) -> bool:
 	return not hit.is_empty() and hit.collider != target
 
 
+func can_reach(point: Vector2) -> bool:
+	return get_world_2d().direct_space_state.intersect_ray(
+			PhysicsRayQueryParameters2D.create(global_position, point, WORLD_MASK)).is_empty()
+
+
 func gain_experience(amount: int) -> void:
-	FloatingText.spawn(self, "+%d XP" % amount, Color(0.75, 0.6, 1.0))
+	if experience.level < Scaling.MAX_LEVEL:
+		FloatingText.spawn(self, "+%d XP" % amount, Color(0.75, 0.6, 1.0))
 	experience.add(amount)
 
 
 func _on_leveled_up(level: int) -> void:
-	max_health += Experience.HEALTH_PER_LEVEL
+	_update_health()
 	health = max_health
 	health_changed.emit()
 	said.emit("Level %d! More health and damage." % level)
+	_learn_abilities()
+
+
+func _learn_abilities() -> void:
+	state.level = experience.level
+	for ability in Spells.all():
+		if ability.unlock_level <= experience.level and not state.abilities.has(ability):
+			state.learn(ability)
+			if ability.unlock_level > 1:
+				said.emit("Level %d! You learned %s." % [experience.level, ability.display_name])
+
+
+func _update_health() -> void:
+	var before := max_health
+	max_health = Scaling.player_health(experience.level) + state.total_health()
+	if max_health != before:
+		health = mini(health, max_health)
+		health_changed.emit()
 
 
 func respawn(at: Vector2) -> void:
@@ -230,15 +322,24 @@ func teleport(at: Vector2) -> void:
 	$Camera2D.reset_smoothing()
 
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int, attacker_level := 1) -> void:
 	if health <= 0 or _dash > 0.0:
 		return
-	var taken := maxi(amount - state.total_armor(), 1)
-	health = maxi(health - taken, 0)
+	var taken := Scaling.damage_taken(amount, state.total_armor(), attacker_level)
+	if _guard_left > 0.0:
+		taken = maxi(roundi(taken * (1.0 - _guard / 100.0)), 1)
+	_since_hurt = 0.0
 	_flash = 0.15
 	if gathering.is_active():
 		gathering.cancel()
 		said.emit("Gathering interrupted.")
+	var blocked := mini(shield, taken)
+	shield -= blocked
+	taken -= blocked
+	if taken == 0:
+		FloatingText.spawn(self, "Blocked", Color(0.8, 0.85, 1.0))
+		return
+	health = maxi(health - taken, 0)
 	FloatingText.spawn(self, "-%d" % taken, Color(1.0, 0.4, 0.4))
 	health_changed.emit()
 	if health == 0:
@@ -252,6 +353,10 @@ func _draw() -> void:
 	elif health <= 0 or _waking > 0.5:
 		color = color.darkened(0.5)
 	draw_circle(Vector2.ZERO, 6.0, color)
+	if shield > 0:
+		draw_arc(Vector2.ZERO, 10.0, 0.0, TAU, 32, Color(0.8, 0.88, 1.0, 0.8), 1.5)
+	if _might_left > 0.0:
+		draw_arc(Vector2.ZERO, 8.0, 0.0, TAU, 32, Color(1.0, 0.6, 0.2, 0.7), 1.0)
 
 	var angle := _aim.angle()
 	if _swing > 0.0:

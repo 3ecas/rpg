@@ -1,78 +1,207 @@
 class_name Enemy
 extends CharacterBody2D
+## Any creature: mobs, animals and bosses. How it acts follows from its data.
 
 signal died
 
 ## Further away than this, an enemy with nothing to do rests.
-const REST_DISTANCE := 450.0
+const REST_DISTANCE := 420.0
+## It gives up the chase this far from home and walks back.
+const LEASH := 320.0
 const WINDUP := 0.4
 const ATTACK_COOLDOWN := 0.9
+const SHOT_COOLDOWN := 1.7
 const START_REACH := 11.0
 ## The blow lands a little further than it starts, so a small knockback does not cancel it.
 const STRIKE_REACH := 20.0
+const SLOWED := 0.35
+const BURN_TICKS := 4
+const ELITE_STRENGTH := 2.2
 
-@export var data: EnemyData
+static var _scene: PackedScene
+
+var data: EnemyData
 
 var player: Player
+var level := 1
+## Elites are bigger, stronger and give more.
+var is_elite := false
 var radius := 5.0
 var health := 1
 var max_health := 1
+var damage := 1
 
+var _home := Vector2.ZERO
+var _going_home := false
 var _last_seen := Vector2.INF
 var _windup := 0.0
 var _cooldown := 0.0
 var _knockback := Vector2.ZERO
 var _flash := 0.0
+var _slow := 0.0
+var _burn := 0
+var _burn_ticks := 0
+var _burn_wait := 0.0
+var _provoked := false
+var _label: WorldLabel
+var _boss: BossAttacks
+
+
+static func create(from: EnemyData, at_level: int, at: Vector2, target: Player) -> Enemy:
+	# Loaded here instead of preloaded, because the scene needs this script first.
+	if _scene == null:
+		_scene = load("res://enemies/enemy.tscn")
+	var enemy: Enemy = _scene.instantiate()
+	enemy.data = from
+	enemy.level = at_level
+	enemy.position = at
+	enemy.player = target
+	return enemy
 
 
 func _ready() -> void:
 	add_to_group("hittable")
-	radius = data.radius
-	max_health = data.health
+	_home = position
+	var strength := ELITE_STRENGTH if is_elite else 1.0
+	radius = data.radius * (1.35 if is_elite else 1.0)
+	max_health = maxi(roundi(Scaling.mob_health(level) * data.health * strength), 1)
 	health = max_health
+	damage = roundi(Scaling.mob_damage(level) * data.damage * (1.35 if is_elite else 1.0))
 	var circle := CircleShape2D.new()
 	circle.radius = radius
 	$CollisionShape2D.shape = circle
-	add_child(WorldLabel.create("%s  Lv %d" % [data.display_name, data.level], radius + 9.0))
+	var title := "%s%s  Lv %d" % ["Elite " if is_elite else "", data.display_name, level]
+	_label = WorldLabel.create(title, radius + 9.0, 15 if data.is_boss else 11)
+	add_child(_label)
+	if data.is_boss:
+		_boss = BossAttacks.new(self)
+		add_child(_boss)
+	if player != null:
+		player.experience.leveled_up.connect(_color_label.unbind(1))
+		_color_label()
+
+
+## Gray is easy, white is fair, orange and red are dangerous.
+func _color_label() -> void:
+	var ahead := level - player.experience.level
+	var color := Color.WHITE
+	if data.temper != EnemyData.Temper.HOSTILE:
+		color = Color(0.75, 0.95, 0.7)
+	elif ahead >= 5:
+		color = Color(1.0, 0.35, 0.3)
+	elif ahead >= 3:
+		color = Color(1.0, 0.7, 0.35)
+	elif ahead <= -6:
+		color = Color(0.65, 0.65, 0.68)
+	_label.add_theme_color_override("font_color", color)
 
 
 func _physics_process(delta: float) -> void:
-	if _last_seen == Vector2.INF and _knockback == Vector2.ZERO and player != null \
+	if player == null:
+		return
+	if _last_seen == Vector2.INF and not _going_home and _knockback == Vector2.ZERO and _burn_ticks == 0 \
 			and global_position.distance_to(player.global_position) > REST_DISTANCE:
 		return
 	_flash = maxf(_flash - delta, 0.0)
+	_slow = maxf(_slow - delta, 0.0)
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	_knockback = _knockback.move_toward(Vector2.ZERO, 500.0 * delta)
 	velocity = _knockback
 	queue_redraw()
+	_tick_burn(delta)
+	if health <= 0:
+		return
 
-	if player != null and player.health > 0 and not player.in_safe_area:
+	if _going_home:
+		_walk_home()
+	elif player.health > 0 and not player.in_safe_area:
 		_think(delta)
+	elif _last_seen != Vector2.INF:
+		_give_up()
 	move_and_slide()
+
+
+func _pace() -> float:
+	return data.speed * (SLOWED if _slow > 0.0 else 1.0)
 
 
 func _think(delta: float) -> void:
 	var offset := player.global_position - global_position
-	var in_reach := offset.length() < radius + START_REACH
+	if data.temper == EnemyData.Temper.SHY:
+		if offset.length() < data.sight or _provoked:
+			velocity -= offset.normalized() * _pace()
+			if offset.length() > data.sight * 2.0:
+				_provoked = false
+		return
+	if data.temper == EnemyData.Temper.CALM and not _provoked:
+		return
+	if global_position.distance_to(_home) > LEASH:
+		_give_up()
+		return
+	if _boss != null and _boss.is_busy(delta):
+		return
 	if _windup > 0.0:
 		_windup -= delta
 		if _windup <= 0.0:
-			_cooldown = ATTACK_COOLDOWN
-			if offset.length() < radius + STRIKE_REACH and _can_see_player():
-				player.take_damage(data.damage)
+			_attack(offset)
 		return
 
 	if offset.length() < data.sight and _can_see_player():
 		_last_seen = player.global_position
-		if in_reach:
+		if data.shoots and offset.length() < data.sight * 0.75:
+			if _cooldown <= 0.0:
+				_windup = WINDUP
+			elif offset.length() < data.sight * 0.4:
+				velocity -= offset.normalized() * _pace() * 0.7
+			return
+		if offset.length() < radius + START_REACH:
 			if _cooldown <= 0.0:
 				_windup = WINDUP
 			return
 	if _last_seen != Vector2.INF:
 		if global_position.distance_to(_last_seen) < 4.0:
 			_last_seen = Vector2.INF
+			_going_home = true
 		else:
-			velocity += global_position.direction_to(_last_seen) * data.speed
+			velocity += global_position.direction_to(_last_seen) * _pace()
+
+
+func _attack(offset: Vector2) -> void:
+	if data.shoots:
+		_cooldown = SHOT_COOLDOWN
+		shoot(offset.normalized(), 1.0)
+		return
+	_cooldown = ATTACK_COOLDOWN
+	if offset.length() < radius + STRIKE_REACH and _can_see_player():
+		player.take_damage(damage, level)
+
+
+func shoot(direction: Vector2, strength: float) -> void:
+	var shot := Projectile.new()
+	shot.direction = direction
+	shot.speed = 115.0
+	shot.distance = 190.0
+	shot.damage = roundi(damage * strength)
+	shot.color = data.color.lightened(0.3)
+	shot.shooter_level = level
+	shot.player = player
+	shot.position = position + direction * radius
+	get_parent().add_child(shot)
+
+
+func _give_up() -> void:
+	_last_seen = Vector2.INF
+	_provoked = false
+	_windup = 0.0
+	_going_home = true
+
+
+func _walk_home() -> void:
+	# Healing on the way back means a fight cannot be won by running in circles.
+	health = mini(health + maxi(max_health / 60, 1), max_health)
+	velocity += global_position.direction_to(_home) * data.speed * 1.5
+	if global_position.distance_to(_home) < 6.0 or is_on_wall():
+		_going_home = false
 
 
 ## True while it is after the player.
@@ -86,50 +215,73 @@ func _can_see_player() -> bool:
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 
-func take_hit(damage: int, direction: Vector2, _weapon: ItemData) -> void:
+func take_hit(amount: int, direction: Vector2, _weapon: ItemData) -> void:
 	if health <= 0:
 		return
-	health -= damage
-	_flash = 0.12
 	_knockback = direction * data.knockback
+	_going_home = false
+	_provoked = true
 	# Getting hit always wakes it up, even from out of sight.
 	if player != null:
 		_last_seen = player.global_position
-	FloatingText.spawn(self, str(damage), Color.WHITE)
+	_lose(amount, Color.WHITE)
+
+
+func afflict(slow_seconds: float, burn: int) -> void:
+	_slow = maxf(_slow, slow_seconds * (0.5 if data.is_boss else 1.0))
+	if burn > 0:
+		_burn = maxi(burn / BURN_TICKS, 1)
+		_burn_ticks = BURN_TICKS
+		_burn_wait = 1.0
+
+
+func _tick_burn(delta: float) -> void:
+	if _burn_ticks > 0:
+		_burn_wait -= delta
+		if _burn_wait <= 0.0:
+			_burn_wait = 1.0
+			_burn_ticks -= 1
+			_lose(_burn, Color(1.0, 0.65, 0.25))
+
+
+func _lose(amount: int, color: Color) -> void:
+	if health <= 0:
+		return
+	health -= amount
+	_flash = 0.12
+	FloatingText.spawn(self, str(amount), color)
 	if health <= 0:
 		if player != null:
-			player.gain_experience(data.experience)
-			_drop_loot()
+			_reward()
 		died.emit()
 		queue_free()
 
 
-func _drop_loot() -> void:
-	player.state.add_coins(data.coins)
-	FloatingText.spawn(self, "+%d coins" % data.coins, Color(1.0, 0.85, 0.35))
-	if data.drop != null and randf() < data.drop_chance:
-		Pickup.drop(get_parent(), data.drop, 1, position)
+func _reward() -> void:
+	# Mobs far below the player teach little.
+	var behind := player.experience.level - level - 4
+	var share := clampf(1.0 - behind * 0.15, 0.1, 1.0)
+	var bonus := ELITE_STRENGTH if is_elite else 1.0
+	player.gain_experience(maxi(roundi(Scaling.mob_experience(level) * data.experience * bonus * share), 1))
+	Loot.drop(self)
+	player.killed.emit(data)
 
 
 func _draw() -> void:
-	var r := radius
 	var color: Color = data.color
 	if _flash > 0.0:
 		color = Color.WHITE
 	elif _windup > 0.0:
 		color = color.lerp(Color(1, 0.3, 0.1), 0.6)
-	match data.shape:
-		EnemyData.Shape.CIRCLE:
-			draw_circle(Vector2.ZERO, r, color)
-		EnemyData.Shape.TRIANGLE:
-			draw_colored_polygon(PackedVector2Array([
-					Vector2(0, -r - 1), Vector2(r + 1, r), Vector2(-r - 1, r)]), color)
-		EnemyData.Shape.SQUARE:
-			draw_rect(Rect2(-r, -r, r * 2, r * 2), color)
-		EnemyData.Shape.DIAMOND:
-			draw_colored_polygon(PackedVector2Array([Vector2(0, -r - 2), Vector2(r + 2, 0),
-					Vector2(0, r + 2), Vector2(-r - 2, 0)]), color)
+	elif _slow > 0.0:
+		color = color.lerp(Color(0.5, 0.85, 1.0), 0.5)
+	var outline := Color.TRANSPARENT
+	if is_elite:
+		outline = Color(1.0, 0.85, 0.3)
+	elif data.is_boss:
+		outline = Color(0.1, 0.05, 0.1)
+	Shapes.draw(self, data.shape, radius, color, outline)
 	if health < max_health:
-		var width := r * 2.0 + 4.0
-		draw_rect(Rect2(-width / 2.0, -r - 7, width, 2), Color(0, 0, 0, 0.7))
-		draw_rect(Rect2(-width / 2.0, -r - 7, width * health / max_health, 2), Color(0.9, 0.25, 0.25))
+		var width := radius * 2.0 + 4.0
+		draw_rect(Rect2(-width / 2.0, -radius - 7, width, 2), Color(0, 0, 0, 0.7))
+		draw_rect(Rect2(-width / 2.0, -radius - 7, width * health / max_health, 2), Color(0.9, 0.25, 0.25))

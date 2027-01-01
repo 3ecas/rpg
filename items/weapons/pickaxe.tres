@@ -16,5 +16,5 @@ reach = 24
 arc_degrees = 100
 cooldown = 0.5
 tool = 2
-tool_power = 1
+tool_power = 1.0
 price = 10

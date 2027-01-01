@@ -1,11 +1,28 @@
 class_name AbilityData
 extends Usable
-## One ability. What each effect does lives in player.gd.
+## One ability. All of them are listed in spells.gd. What each effect does
+## lives in player/casting.gd.
 
-enum Effect { DASH, WHIRLWIND, FIREBOLT }
+enum Effect { DASH, BLINK, WHIRLWIND, BOLT, NOVA, BLAST, RAIN, CHAIN, HEAL, WARD, EMPOWER }
 
 @export var effect := Effect.DASH
-@export var damage := 0
+## Learned at this level.
+@export var unlock_level := 1
+## Damage compared to one blow of a sword of the same level. For healing and
+## wards, the part of full health.
+@export var power := 0.0
+## How many bolts, blasts or jumps.
+@export var count := 1
+## Degrees between bolts.
+@export var spread := 12.0
+@export var radius := 0.0
+@export var distance := 150.0
+## Seconds between casting and landing, or how long an effect on yourself lasts.
+@export var seconds := 0.0
+@export var pierces := false
+@export var slow_seconds := 0.0
+## Burns for this much extra damage over 4 seconds, compared like power.
+@export var burn := 0.0
 
 
 func tooltip() -> String:

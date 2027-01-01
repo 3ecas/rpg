@@ -7,7 +7,7 @@ signal broken
 const SIZE := 16.0
 
 var is_gate := false
-var hits_left := 3
+var hits_left := 3.0
 var radius := 8.0
 
 

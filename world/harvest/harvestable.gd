@@ -1,13 +1,19 @@
 class_name Harvestable
 extends StaticBody2D
-## A tree or rock. The player clicks it to gather, see player/gathering.gd.
+## Something to gather from. The player clicks it, see player/gathering.gd.
 ## It disappears when gathered and comes back later, while nobody is looking.
 
+signal was_gathered
+
 const RETRY_SECONDS := 3.0
+## Small plants can be clicked but do not block the way.
+const PLANT_MASK := 16
 
 var data: HarvestData
 var radius := 10.0
 var is_gathered := false
+## Set when it was gathered before this part of the world was loaded.
+var gone_for := 0.0
 
 var _shape: CollisionShape2D
 var _highlighted := false
@@ -15,22 +21,22 @@ var _shake := 0.0
 
 
 func _ready() -> void:
-	collision_layer = Player.WORLD_MASK
+	collision_layer = PLANT_MASK if data.tool == ItemData.Tool.NONE else Player.WORLD_MASK
 	collision_mask = 0
 	_shape = CollisionShape2D.new()
-	if data.shape == HarvestData.Shape.CIRCLE:
-		_shape.shape = CircleShape2D.new()
-		_shape.shape.radius = radius
-	else:
-		_shape.shape = RectangleShape2D.new()
-		_shape.shape.size = Vector2(radius, radius) * 2.0
+	_shape.shape = CircleShape2D.new()
+	_shape.shape.radius = maxf(radius, 6.0) if data.tool == ItemData.Tool.NONE else radius
 	add_child(_shape)
+	if gone_for > 0.0:
+		_set_gathered(true)
+		_return_after(gone_for)
 
 
 ## Removes it from the world and returns how much material it gave.
 func gather() -> int:
 	_set_gathered(true)
 	_return_after(data.return_seconds)
+	was_gathered.emit()
 	return randi_range(data.drop_min, data.drop_max)
 
 
@@ -63,12 +69,7 @@ func _set_gathered(gathered: bool) -> void:
 
 func _draw() -> void:
 	draw_set_transform(Vector2(_shake, 0.0))
-	if data.shape == HarvestData.Shape.CIRCLE:
-		draw_circle(Vector2.ZERO, radius, data.color)
-		if _highlighted:
-			draw_arc(Vector2.ZERO, radius, 0.0, TAU, 32, Color.WHITE, 1.0)
-	else:
-		var box := Rect2(-radius, -radius, radius * 2.0, radius * 2.0)
-		draw_rect(box, data.color)
-		if _highlighted:
-			draw_rect(box, Color.WHITE, false, 1.0)
+	Shapes.draw(self, data.shape, radius, data.color, Color.WHITE if _highlighted else Color.TRANSPARENT)
+	if data.trunk.a > 0.0:
+		Shapes.draw(self, data.shape, radius * 0.55, data.color.lightened(0.09))
+		draw_circle(Vector2.ZERO, 2.0, data.trunk)

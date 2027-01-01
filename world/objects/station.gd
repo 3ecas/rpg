@@ -1,25 +1,28 @@
 class_name Station
 extends Trigger
-## Something to use in the village: a shop, a cooking fire or the blacksmith.
+## Something to use in a settlement: a shop, a cooking fire or an anvil.
 ## Standing next to it lets the player open its window.
 
 const HALF := 7.0
 
 var title := ""
 var action := ""
-var shop: ShopData
-var recipes: Array = []
+var kind: StringName
+var region: RegionData
+var is_shop := false
 
 var _color := Color.WHITE
 
 
-func setup(settings: Dictionary) -> void:
+func setup(from: StringName, in_region: RegionData) -> void:
+	var type: Dictionary = StationTypes.ALL[from]
 	size = 46.0
-	title = settings.title
-	_color = settings.color
-	action = settings.get("action", "")
-	shop = settings.get("shop")
-	recipes = settings.get("recipes", [])
+	kind = from
+	region = in_region
+	title = type.title
+	_color = type.color
+	action = type.get("action", "")
+	is_shop = type.get("shop", false)
 
 
 func _ready() -> void:
@@ -41,6 +44,10 @@ func _ready() -> void:
 
 func touched(player: Player) -> void:
 	player.station = self
+
+
+func open_window() -> StationWindow:
+	return ShopWindow.new() if is_shop else CraftingWindow.new()
 
 
 func _draw() -> void:

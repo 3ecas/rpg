@@ -4,7 +4,7 @@ class_name DungeonMap
 ##   #  wall          .  floor         P  player start
 ##   K  pickaxe       R  rubble        b  bread          h  health potion
 ##   s  slime         k  skeleton      B  guardian
-##   1 2 3  chests    G  gate, in the east wall. The forest starts right behind it.
+##   1 2 3  chests    G  gate, in the east wall. The world starts right behind it.
 
 const MAP := """
 ####################################################

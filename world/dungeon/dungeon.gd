@@ -1,11 +1,10 @@
 class_name Dungeon
-extends WorldArea
+extends TileMapLayer
 ## Builds the level from dungeon_map.gd and fills it with objects and enemies.
 
 signal rubble_broken
 signal gate_opened
 
-const ENEMY_SCENE := preload("res://enemies/enemy.tscn")
 const SLIME := preload("res://enemies/types/slime.tres")
 const SKELETON := preload("res://enemies/types/skeleton.tres")
 const GUARDIAN := preload("res://enemies/types/guardian.tres")
@@ -17,14 +16,16 @@ const WALL := Vector2i(1, 0)
 const FLOOR_COLOR := Color(0.22, 0.22, 0.27)
 const WALL_COLOR := Color(0.42, 0.4, 0.48)
 
+## Where the player wakes up, and comes back after dying in here.
+var entrance := Vector2.ZERO
+
 var _rows: PackedStringArray
 var _gate: Block
 
 
 func build(player: Player) -> void:
 	_rows = DungeonMap.MAP.strip_edges().split("\n")
-	area = Rect2i(0, 0, _rows[0].length(), _rows.size())
-	greeting = "Dungeon"
+	_round_corners()
 	tile_set = FlatTiles.create([FLOOR_COLOR, WALL_COLOR], [1])
 	for y in _rows.size():
 		for x in _rows[y].length():
@@ -35,6 +36,40 @@ func build(player: Player) -> void:
 			else:
 				set_cell(cell, 0, FLOOR)
 				_spawn(_rows[y][x], map_to_local(cell), player)
+
+
+## Fills the corners of rooms with a few random steps, so they look dug out.
+## A corner is only filled when the three tiles next to it stay open, so this
+## can never close a way.
+func _round_corners() -> void:
+	var random := RandomNumberGenerator.new()
+	random.seed = 5
+	for i in 4:
+		for y in range(1, _rows.size() - 1):
+			for x in range(1, _rows[y].length() - 1):
+				if _rows[y][x] != "." or random.randf() < 0.3:
+					continue
+				for side: Vector2i in [Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]:
+					var cell := Vector2i(x, y)
+					if _is_wall(cell - Vector2i(side.x, 0)) and _is_wall(cell - Vector2i(0, side.y)) \
+							and _is_free(cell + Vector2i(side.x, 0)) and _is_free(cell + Vector2i(0, side.y)) \
+							and _is_free(cell + side):
+						var row := _rows[y]
+						_rows[y] = row.left(x) + "#" + row.substr(x + 1)
+						break
+
+
+func _is_free(cell: Vector2i) -> bool:
+	return not _is_wall(cell)
+
+
+## 1 for every tile that is open, row by row.
+func floor_mask() -> PackedByteArray:
+	var mask := PackedByteArray()
+	for y in _rows.size():
+		for x in _rows[y].length():
+			mask.append(0 if _is_wall(Vector2i(x, y)) else 1)
+	return mask
 
 
 func _spawn(symbol: String, at: Vector2, player: Player) -> void:
@@ -49,11 +84,11 @@ func _spawn(symbol: String, at: Vector2, player: Player) -> void:
 		"h":
 			_add_pickup(HEALTH_POTION, at)
 		"s":
-			_add_enemy(SLIME, at, player)
+			_add_enemy(SLIME, 1, at, player)
 		"k":
-			_add_enemy(SKELETON, at, player)
+			_add_enemy(SKELETON, 2, at, player)
 		"B":
-			var guardian := _add_enemy(GUARDIAN, at, player)
+			var guardian := _add_enemy(GUARDIAN, 3, at, player)
 			guardian.died.connect(func() -> void:
 				_gate.open()
 				gate_opened.emit())
@@ -67,16 +102,24 @@ func _spawn(symbol: String, at: Vector2, player: Player) -> void:
 			_add(_gate, at)
 		"1", "2", "3":
 			var chest := Chest.new()
-			chest.items = ChestLoot.CHESTS[symbol].items.duplicate()
-			chest.ability = ChestLoot.CHESTS[symbol].get("ability")
+			chest.items = ChestLoot.CHESTS[symbol].duplicate()
 			_add(chest, at)
 
 
-func _add_enemy(data: EnemyData, at: Vector2, player: Player) -> Enemy:
-	var enemy: Enemy = ENEMY_SCENE.instantiate()
-	enemy.data = data
-	enemy.player = player
-	_add(enemy, at)
+func _add(node: Node2D, at: Vector2) -> void:
+	node.position = at
+	add_child(node)
+
+
+func _add_pickup(item: ItemData, at: Vector2) -> void:
+	var pickup := Pickup.new()
+	pickup.item = item
+	_add(pickup, at)
+
+
+func _add_enemy(data: EnemyData, level: int, at: Vector2, player: Player) -> Enemy:
+	var enemy := Enemy.create(data, level, at, player)
+	add_child(enemy)
 	return enemy
 
 

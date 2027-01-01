@@ -7,15 +7,15 @@ var _sell_list: VBoxContainer
 
 
 func _build() -> void:
-	_buy_list = _add_list("Buy", 360)
-	_sell_list = _add_list("Sell", 360)
+	_buy_list = _add_list("Buy", 430)
+	_sell_list = _add_list("Sell", 330)
 
 
 func _fill() -> void:
 	var state := _player.state
 	_clear(_buy_list)
-	for item in _station.shop.stock:
-		_buy_list.add_child(ItemRow.create(item, item.display_name, item.description,
+	for item in ShopStock.of(_station.kind, _station.region):
+		_buy_list.add_child(ItemRow.create(item, item.display_name, item.facts(),
 				"Buy %d" % item.price, state.coins >= item.price and state.has_room(item),
 				state.buy.bind(item)))
 

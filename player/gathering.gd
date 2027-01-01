@@ -12,7 +12,7 @@ const HINT_PAUSE_MS := 1000
 const BAR := Rect2(-14, -17, 28, 4)
 
 var target: Harvestable
-## The axe or pickaxe in use.
+## The axe or pickaxe in use. Plants need none.
 var tool: ItemData
 
 var _player: Player
@@ -53,15 +53,15 @@ func click(point: Vector2) -> bool:
 		_hint("Move closer")
 		return false
 	var best := _player.state.best_tool(found.data.tool)
-	if best == null:
-		_hint(found.data.hint)
+	if best == null and found.data.tool != ItemData.Tool.NONE:
+		_hint(found.data.hint())
 	elif not _player.state.has_room(found.data.drop, found.data.drop_max):
 		_player.said.emit("Your inventory is full.")
 	else:
 		target = found
 		tool = best
 		_elapsed = 0.0
-		_needed = found.data.seconds / best.tool_power
+		_needed = found.data.seconds / (best.tool_power if best != null else 1.0)
 	return true
 
 
@@ -74,6 +74,7 @@ func work(delta: float) -> void:
 		cancel()
 		var count := done.gather()
 		_player.state.add_item(done.data.drop, count)
+		_player.gathered.emit(done.data.drop, count)
 		FloatingText.spawn(_player, "+%d %s" % [count, done.data.drop.display_name],
 				done.data.drop.color.lightened(0.3))
 
@@ -93,7 +94,7 @@ func chop_angle() -> float:
 func _resource_at(point: Vector2) -> Harvestable:
 	var query := PhysicsPointQueryParameters2D.new()
 	query.position = point
-	query.collision_mask = Player.WORLD_MASK
+	query.collision_mask = Player.WORLD_MASK | Harvestable.PLANT_MASK
 	for hit in get_world_2d().direct_space_state.intersect_point(query):
 		if hit.collider is Harvestable:
 			return hit.collider

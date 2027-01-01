@@ -52,6 +52,13 @@ func thing() -> Usable:
 	return player.state.thing_at(place, index)
 
 
+## A double click wears gear from the bag.
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.double_click and event.button_index == MOUSE_BUTTON_LEFT \
+			and place == CharacterState.Place.BAG and thing() != null:
+		player.state.drop({"place": place, "index": index}, CharacterState.Place.GEAR, (thing() as ItemData).gear_slot)
+
+
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	if thing() == null:
 		return null
@@ -86,6 +93,8 @@ func _draw() -> void:
 	var box := Rect2(Vector2.ZERO, size)
 	draw_rect(box, Color(0.11, 0.11, 0.15, 0.95))
 	var border := Color(0.36, 0.36, 0.44)
+	if thing() is ItemData and thing().rarity > 0:
+		border = Rarity.COLORS[thing().rarity].darkened(0.15)
 	if _can_receive:
 		border = Color(0.45, 0.9, 0.5)
 	elif _hovered:

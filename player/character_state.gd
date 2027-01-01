@@ -5,7 +5,7 @@ extends RefCounted
 
 signal changed
 
-const BAG_SIZE := 30
+const BAG_SIZE := 72
 
 ## Where a slot lives. Used by the UI and in drag data.
 enum Place { BAG, GEAR, BAR, ABILITY }
@@ -18,6 +18,8 @@ var gear: Dictionary = {}
 var bar: Array[Usable] = []
 var abilities: Array[AbilityData] = []
 var coins := 0
+## Kept up to date by the player. Gear above it cannot be worn.
+var level := 1
 
 
 func _init() -> void:
@@ -125,13 +127,15 @@ func wield(item: ItemData) -> bool:
 
 ## The strongest carried or worn tool of a type, or null.
 func best_tool(type: ItemData.Tool) -> ItemData:
+	if type == ItemData.Tool.NONE:
+		return null
 	var best: ItemData = null
 	var carried: Array = gear.values()
 	for stack in bag:
 		if stack != null:
 			carried.append(stack.item)
 	for item: ItemData in carried:
-		if item.tool == type and (best == null or item.tool_power > best.tool_power):
+		if item.tool == type and item.level <= level and (best == null or item.tool_power > best.tool_power):
 			best = item
 	return best
 
@@ -144,6 +148,27 @@ func total_armor() -> int:
 	var total := 0
 	for item: ItemData in gear.values():
 		total += item.armor
+	return total
+
+
+func total_health() -> int:
+	var total := 0
+	for item: ItemData in gear.values():
+		total += item.health
+	return total
+
+
+func total_might() -> float:
+	var total := 0.0
+	for item: ItemData in gear.values():
+		total += item.might
+	return total
+
+
+func total_critical() -> float:
+	var total := 0.0
+	for item: ItemData in gear.values():
+		total += item.critical
 	return total
 
 
@@ -180,7 +205,7 @@ func can_drop(from: Dictionary, place: Place, index: int) -> bool:
 				return there == null or there.gear_slot == from.index
 			return from.place == Place.BAG
 		Place.GEAR:
-			return from.place == Place.BAG and (thing as ItemData).gear_slot == index
+			return from.place == Place.BAG and (thing as ItemData).gear_slot == index and (thing as ItemData).level <= level
 		Place.BAR:
 			return ActionBarLayout.accepts(index, thing)
 	return false
