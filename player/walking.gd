@@ -130,7 +130,7 @@ func _follow(delta: float) -> Vector2:
 		stop()
 		return Vector2.ZERO
 	# Something that was not there before, or a corner that is too tight.
-	_stuck = _stuck + delta if here.distance_to(_before) < _player.speed() * delta * 0.25 and not _player.is_dashing() else 0.0
+	_stuck = _stuck + delta if here.distance_to(_before) < _player.speed() * delta * 0.25 and not _player.is_dashing() and not _player.is_striking() else 0.0
 	_before = here
 	if _stuck > STUCK_SECONDS and not _held:
 		_stuck = 0.0

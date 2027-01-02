@@ -33,5 +33,10 @@ enum Effect { DASH, BLINK, WHIRLWIND, BOLT, NOVA, BLAST, RAIN, CHAIN, HEAL, WARD
 @export var burn := 0.0
 
 
+## The hero stands still for these. The others help, or are movements themselves.
+func is_attack() -> bool:
+	return not helps and effect not in [Effect.DASH, Effect.BLINK, Effect.LEAP, Effect.RUSH, Effect.HEAL, Effect.WARD, Effect.EMPOWER]
+
+
 func tooltip() -> String:
 	return "%s\nCooldown %.1f s" % [super(), cooldown]

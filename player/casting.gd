@@ -18,6 +18,8 @@ func _init(player: Player) -> void:
 func cast(ability: AbilityData, aim: Vector2, mouse: Vector2) -> bool:
 	if not _carry_out(ability, aim, mouse):
 		return false
+	if ability.is_attack():
+		_player.stand_to_strike()
 	# A whirlwind is a blow with the weapon, and shows itself.
 	if ability.effect != AbilityData.Effect.WHIRLWIND:
 		_player.view.cast(ability, aim)

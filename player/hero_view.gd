@@ -81,6 +81,8 @@ func _process(delta: float) -> void:
 			figure.face(_look)
 		elif _player.velocity.length_squared() > 60.0:
 			figure.face(_player.velocity)
+		if _player.velocity.length_squared() > 60.0 and not _player.is_dashing():
+			figure.release()
 	_rise(delta)
 	figure.flash(Color(1.0, 0.25, 0.2, 0.55) if _player.is_hurt() else Color.TRANSPARENT)
 	_show_rage(_player.is_empowered())
@@ -136,29 +138,29 @@ func strike(weapon: ItemData, aim: Vector2, arc: float, reach: float) -> void:
 		return
 	match weapon.move:
 		&"stab":
-			figure.act(&"stab", PACE)
+			figure.act(&"stab", PACE, true)
 			Effects.slash(at, aim, minf(arc, 0.5), reach, color, _backhand, 0.18)
 			Effects.burst(&"spark", at + aim * reach * 0.9, 0.75, color, 0.4)
 		&"smash":
-			figure.act(&"smash", PACE)
+			figure.act(&"smash", PACE, true)
 			Effects.slash(at, aim, arc, reach, color, _backhand, 0.26)
 			Effects.burst(&"dust", at + aim * reach * 0.8, 0.1, Color(0.75, 0.68, 0.56))
 			Effects.shake(at, 0.14)
 		_:
-			figure.act(&"back" if _backhand else &"slash", PACE)
+			figure.act(&"back" if _backhand else &"slash", PACE, true)
 			Effects.slash(at, aim, arc, reach, color, _backhand)
 	_backhand = not _backhand
 
 
 func shoot(weapon: ItemData, aim: Vector2) -> void:
 	_look_at(aim)
-	figure.act(&"shoot" if weapon.move == &"shoot" else &"cast", PACE)
+	figure.act(&"shoot" if weapon.move == &"shoot" else &"cast", PACE, true)
 
 
 ## The movement and the light in the hands for a spell.
 func cast(ability: AbilityData, aim: Vector2) -> void:
 	_look_at(aim)
-	var is_whole := ability.move in [&"roll", &"leap", &"slam", &"spin"]
+	var is_whole := ability.move in [&"roll", &"leap", &"slam", &"spin"] or ability.is_attack()
 	var pace := 1.5 if ability.move == &"roll" else LEAP_LANDS / Casting.LEAP_SECONDS if ability.move == &"leap" else PACE
 	figure.act(ability.move, pace, is_whole)
 	var at := _player.global_position

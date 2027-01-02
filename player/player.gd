@@ -28,6 +28,9 @@ const BASE_SPEED := 85.0
 const HASTE_MULTIPLIER := 1.5
 const DASH_SPEED := 330.0
 const DASH_TIME := 0.16
+## Nobody walks and attacks at once: the hero stands this long for a blow, a shot
+## or an attacking ability. A quick weapon takes only as long as its own pause.
+const STRIKE_SECONDS := 0.4
 const WAKE_TIME := 2.2
 ## How quickly it gets up to speed and changes direction.
 const AGILITY := 45.0
@@ -77,6 +80,7 @@ var _mouse := Vector2.ZERO
 var _waking := WAKE_TIME
 var _busy := 0.0
 var _dash := 0.0
+var _striking := 0.0
 var _dash_direction := Vector2.ZERO
 var _dash_speed := DASH_SPEED
 var _haste := 0.0
@@ -135,6 +139,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if _dash > 0.0:
 		velocity = _dash_direction * _dash_speed
+	elif is_striking():
+		velocity = Vector2.ZERO
 	else:
 		velocity = velocity.limit_length(speed()).lerp(wanted, 1.0 - exp(-AGILITY * delta))
 	move_and_slide()
@@ -157,6 +163,7 @@ func _tick(delta: float) -> void:
 	_waking = maxf(_waking - delta, 0.0)
 	_busy = maxf(_busy - delta, 0.0)
 	_dash = maxf(_dash - delta, 0.0)
+	_striking = maxf(_striking - delta, 0.0)
 	_haste = maxf(_haste - delta, 0.0)
 	_might_left = maxf(_might_left - delta, 0.0)
 	_guard_left = maxf(_guard_left - delta, 0.0)
@@ -230,6 +237,7 @@ func _use_weapon(item: ItemData) -> bool:
 	if _busy > 0.0 or not state.wield(item):
 		return false
 	_busy = item.cooldown
+	stand_to_strike(item.cooldown)
 	# A blow is made standing, unless the button to walk is held.
 	if not walking.is_held():
 		walking.pause()
@@ -253,8 +261,19 @@ func whirlwind(ability: AbilityData) -> bool:
 	return true
 
 
+## Stops the hero for an attack. A dash breaks out of it.
+func stand_to_strike(longest := STRIKE_SECONDS) -> void:
+	_striking = minf(longest, STRIKE_SECONDS)
+	velocity = Vector2.ZERO
+
+
+func is_striking() -> bool:
+	return _striking > 0.0
+
+
 func dash(direction: Vector2, seconds := DASH_TIME, pace := DASH_SPEED) -> void:
 	walking.pause()
+	_striking = 0.0
 	_dash = seconds
 	_dash_direction = direction
 	_dash_speed = pace
@@ -448,6 +467,7 @@ func teleport(at: Vector2) -> void:
 	gathering.cancel()
 	walking.stop()
 	_dash = 0.0
+	_striking = 0.0
 	velocity = Vector2.ZERO
 	global_position = at
 	companions.follow_jump()

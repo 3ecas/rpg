@@ -12,6 +12,8 @@ var _tree := AnimationTree.new()
 var _root := AnimationNodeBlendTree.new()
 var _base: StringName = &"move"
 var _before := Vector2.ZERO
+## A movement of the whole body is running.
+var _holds_legs := false
 var _speed := 0.0
 var _walked := 0.0
 
@@ -76,9 +78,18 @@ func _clip(clip: StringName) -> AnimationNodeAnimation:
 	return node
 
 
+## Gives the legs back to walking, when the hero leaves before a movement is over.
+func release() -> void:
+	if _holds_legs:
+		_holds_legs = false
+		_tree.set("parameters/body/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+
+
 ## A blow or a gesture. `whole` moves the legs too, even while running.
 func act(clip: StringName, pace := 1.0, whole := false) -> void:
 	var part := &"body" if whole or _speed < 1.0 else &"arms"
+	if part == &"body":
+		_holds_legs = true
 	_root.get_node(StringName("%s_clip" % part)).animation = clip
 	_tree.set("parameters/%s_pace/scale" % part, pace)
 	_tree.set("parameters/%s/request" % part, AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
