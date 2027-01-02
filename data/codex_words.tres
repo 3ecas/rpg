@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CodexWords" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_words.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+attacks = Dictionary[StringName, String]({
+&"charge": "Charge: draws a line to you and runs along it. Step to the side.",
+&"nova": "Nova: sends bolts in every direction. Stand in a gap, or far away.",
+&"slam": "Slam: a circle appears on the ground and then breaks. Leave the circle.",
+&"summon": "Summon: calls others to help. Deal with them first.",
+&"volley": "Volley: a fan of bolts in your direction. Move across, not back."
+})
+lands = Array[String](["Open land", "Thick woods", "Wide meadows", "Lakes and wet ground", "Hills and cliffs", "Bare ground"])

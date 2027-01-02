@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"keys"
+title = "Keys"
+order = 20
+text = "W A S D: walk\nLeft and right mouse button, Q and E: weapon and abilities\n1 to 4: food, potions and snares\nF: talk, shop, craft and use\nTab or I: bag, gear and abilities\nP: journal\nM: map\nO: this encyclopedia. Hold the mouse over an item in your bag and press O to read about it.\nG: call your companions, or send them home\nEsc: menu, save and quit"

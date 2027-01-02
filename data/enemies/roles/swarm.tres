@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_e2jbo")
+description = "Weak alone, and never alone. A wide swing or a blast is worth more than a strong blow."
 health = 0.4
 damage = 0.5
 experience = 0.5

@@ -20,6 +20,7 @@ static func find_problems() -> Array[String]:
 	_check_quests()
 	_check_ids(Spells.FOLDER)
 	_check_ids("res://data/stations")
+	_check_codex()
 	return _problems
 
 
@@ -120,6 +121,13 @@ static func _check_chapter(region: RegionData, chapter: StoryChapter) -> void:
 						chapter, "%s goes to \"%s\", which is not in the region" % [name, step.target])
 		_need(step.reward == &"" or Items.find_type(step.reward) != null or Legendaries.find(step.reward) != null, chapter,
 				"%s gives \"%s\", which does not exist" % [name, step.reward])
+
+
+static func _check_codex() -> void:
+	_check_ids(CodexArticle.FOLDER)
+	for article: CodexArticle in Content.load_all(CodexArticle.FOLDER):
+		_need(article.text != "", article, "the text is empty")
+		_need(article.known_after == &"" or QuestBook.find(article.known_after) != null, article, "there is no quest \"%s\"" % article.known_after)
 
 
 static func _check_ids(folder: String) -> void:

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"whisper"
+title = "The voice at night"
+section = 1
+order = 170
+text = "People all over the world dream of the same voice. It is kind. It knows your name. It tells every one of them that they are strong, and that they were wronged.\n\nHealers say that it is the fever. Healers also hear it."

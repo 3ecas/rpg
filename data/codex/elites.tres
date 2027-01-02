@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"elites"
+title = "Elites and bosses"
+order = 80
+text = "An elite has a golden edge and is more than twice as strong as others of its kind. It always drops gear.\n\nEach region has one boss in its lair. Bosses show where they will strike before they do it. Watch the ground more than the boss."

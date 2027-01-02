@@ -57,6 +57,8 @@ func _fill_item(item: ItemData, place: int) -> void:
 	var hint := _hint_for(item, place)
 	if hint != "":
 		_add(hint, 12, PanelStyle.GOAL_COLOR)
+	if place >= 0:
+		_add("Press O to look it up", 12, PanelStyle.GOAL_COLOR)
 
 
 func _fill_ability(ability: AbilityData) -> void:

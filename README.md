@@ -2,7 +2,7 @@
 
 Top-down RPG in Godot 4.7, using placeholder shapes for now. One big world, no loading screens.
 
-Keys: WASD move, LMB RMB Q E fight, 1 to 4 food, potions and snares, G call your companions, F use or talk, Tab character, M map, P quests.
+Keys: WASD move, LMB RMB Q E fight, 1 to 4 food, potions and snares, G call your companions, F use or talk, Tab character, M map, P journal, O encyclopedia, Esc menu and saving.
 
 **To add or tweak something, go to [`data/`](data/README.md).** That folder holds all content, one file per thing. The other folders hold the code that brings it to life.
 
@@ -16,15 +16,19 @@ Keys: WASD move, LMB RMB Q E fight, 1 to 4 food, potions and snares, G call your
 | `companions/` | Caught creatures: who you have, their levels, and how they walk and fight with you |
 | `items/` | What an item is. `types/` has one script per sort of item |
 | `crafting/`, `shops/` | Turn the items' "Where to get it" into recipes and stock |
-| `quests/` | Writes the quests of every region, and the log of the player |
+| `quests/` | The main story, the other quests of every region, the log of the player, and where a quest goes on |
+| `codex/` | Collects everything for the encyclopedia |
+| `saving/` | Save files, and what goes into them |
 | `npcs/` | The people of the settlements |
 | `world/` | `world.tscn`, the main scene and the only level scene |
 | `world/generation/` | The functions that shape coasts, rivers, woods, roads and what stands where |
 | `world/war/` | The two sides, who holds which outpost, attacks and garrisons |
 | `world/streaming/` | Loads the world around the player, and remembers what is gathered or defeated |
 | `world/regions/`, `world/settlements/`, `world/harvest/`, `world/objects/`, `world/dungeon/` | The parts of the world |
-| `ui/` | `hud/`, `map/`, `war/`, `companions/`, `quests/`, `action_bar/`, `character_panel/`, `slot/`, `windows/` and `screens/` |
+| `ui/` | `hud/`, `map/`, `war/`, `companions/`, `quests/` (the journal), `codex/`, `item_card/`, `action_bar/`, `character_panel/`, `slot/`, `windows/` and `screens/` |
 | `shared/` | Small pieces used by several folders, such as the loader and the checker for `data/` |
+
+The story: 12 chapters, one for each region on the mainland, from waking up at level 1 to the crater at level 60. Steps ask for armor, weapons, tools and food before the hard fights. An arrow shows where to go. Islands have bosses and tasks of their own.
 
 The war: on leaving the cave you join Light or Darkness. Outposts change hands by fighting, with you or without you. Settlements are safe for both sides, and ferries reach the islands.
 

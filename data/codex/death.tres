@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"death"
+title = "When you fall"
+order = 110
+text = "You wake up at the closest town you have visited, and lose some of your coins and some of the experience on the way to your next level. You never lose a level or an item."

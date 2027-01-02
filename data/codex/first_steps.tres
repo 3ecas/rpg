@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"first_steps"
+title = "The first hour"
+order = 10
+text = "You start weak, and nearly everything can kill you. That is meant to be so. Put on every piece of armor you find, fight one enemy at a time, and run when three of them look at you.\n\nFollow the arrow. It points to the next step of the story. When the story asks for a higher level, help people with a \"!\" above their head, hunt and explore.\n\nStop to rest after a fight. Your health returns when nothing has hurt you for a while."

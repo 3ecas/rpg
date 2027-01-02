@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_hwecw")
+description = "Slow, heavy and hard to push. You can always walk away from it. Do that."
 health = 1.9
 damage = 1.2
 experience = 1.7

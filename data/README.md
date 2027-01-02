@@ -26,7 +26,12 @@ Everything you add or tweak lives in this folder, one file per thing. Click a fi
 | One weapon, potion, food or ring, in every region | its file in `items/` |
 | Gathering time, tools, yields and how long things take to return | `harvest/` |
 | A region's level, colors, trees, rocks or towns | `regions/<name>/region.tres` |
-| Names and jobs of people | `people.tres` |
+| Names, jobs and small stories of people | `people.tres` |
+| The first and last pages of the story | `story/story.tres` |
+| The story of one region: who tells it, every step, goals and rewards | `story/chapters/` |
+| What the boss quest of a region says | `Story` in its `region.tres` |
+| The pages "How to play" and "Lore" of the encyclopedia | `codex/` |
+| Chance of legendaries from elites | `balance.tres`, the group "Loot chances" |
 
 ## Adding
 
@@ -36,6 +41,9 @@ Everything you add or tweak lives in this folder, one file per thing. Click a fi
 | Snare | `items/companions/` | Duplicate one. `Power` is the chance to catch a creature that is almost beaten |
 | One single item | `items/` | Use an `ItemData`, as in `items/starting/`. Put it in a shop with "Starter Stock" of a station, or in a chest in `world/dungeon/chest_loot.gd` |
 | Material | `items/materials/` | Point `Material` at one that regions have, or add a new name and color to every region |
+| Legendary item | `items/legendary/` | Pick an item type, a region, a power from `powers/`, and who has it |
+| Step of the main story | the list `Steps` in `story/chapters/<region>.tres` | It follows the step above it. Pick a goal, such as Wear, Wield, Kill or Explore. The journal, arrow and map follow on their own |
+| Page of the encyclopedia | `codex/` | Everything else in the game gets its page on its own. `Known After` hides it until a quest is finished |
 | Mob or animal | `regions/<name>/mobs/` or `animals/` | Pick a role. It gets its own hunting quest |
 | Area inside a region | the list `Areas` in `region.tres` | A name, a place from -1 to 1 within the region, a kind of land, and the creature it is known for |
 | Soldier | `factions/<side>/soldiers/` | Pick a role. Patrols and garrisons use all of them in turn |

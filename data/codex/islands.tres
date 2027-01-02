@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"islands"
+title = "The islands"
+section = 1
+order = 180
+text = "Coralhaven, Stormbreak and the Umbral Isle lie outside the old maps. People say that they are pieces that broke off when the star fell, and that they were never asked which side they are on. Both armies have since come to ask them."

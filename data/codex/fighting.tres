@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fighting"
+title = "Fighting"
+order = 30
+text = "Drag a weapon to a mouse button, and abilities to the other slots. You strike toward the mouse.\n\nEvery weapon has its own reach and speed. A spear keeps enemies away, a dagger is quick, a hammer is slow and makes up for it. A bow and a staff work from a distance.\n\nAn enemy that is hit calls the others of its kind nearby. Pull one of them away from its group before you start."

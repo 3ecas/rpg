@@ -33,6 +33,17 @@ static func unique(tier: int) -> ItemData:
 	return find(StringName("unique_%s" % Regions.all()[tier].id))
 
 
+## Every single item, legendary, and common version of a type. Rarer versions
+## are left out.
+static func basics() -> Array[ItemData]:
+	_build()
+	var found: Array[ItemData] = []
+	for item: ItemData in _all.values():
+		if item.rarity == Rarity.COMMON or item.type == &"" or Legendaries.find(item.id) != null:
+			found.append(item)
+	return found
+
+
 static func count() -> int:
 	_build()
 	return _all.size()

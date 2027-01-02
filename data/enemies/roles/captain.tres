@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_xiuxp")
+description = "Leads others and hits harder than any of them. Take its soldiers away first."
 health = 4.0
 damage = 1.5
 experience = 4.0

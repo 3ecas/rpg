@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_iuii5")
+description = "Slow and very tough. It hits hard, so strike and step away again."
 health = 3.6
 damage = 1.3
 experience = 5.0

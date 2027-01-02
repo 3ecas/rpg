@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"travel"
+title = "Getting around"
+order = 120
+text = "Roads connect all towns on the mainland, and are safer than the woods. Towns with a harbor have a ferry to the islands. The islands have stories and bosses of their own, and they are not part of the main story."

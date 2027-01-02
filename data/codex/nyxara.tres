@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"nyxara"
+title = "Nyxara"
+section = 1
+order = 210
+text = "She was not a gift and not a promise. She was somebody who fell, and who was feared before she could say a word. The Warden closed her in, and both of them have lied about it since.\n\nShe was alone for a thousand years. So were you."
+known_after = &"story_shattered_crown"

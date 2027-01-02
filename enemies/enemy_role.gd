@@ -7,6 +7,8 @@ extends Resource
 ## Hostile attacks on sight, calm only fights back, shy runs away.
 enum Temper { HOSTILE, CALM, SHY }
 
+## How it fights, for the encyclopedia.
+@export_multiline var description := ""
 @export var temper := Temper.HOSTILE
 @export var is_boss := false
 @export var health := 1.0

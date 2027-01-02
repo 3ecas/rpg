@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"legendaries"
+title = "Legendary items"
+order = 50
+text = "There is only one kind of each legendary, and each has a power that nothing else has. Every boss carries one. Others are carried by one kind of creature, and elites of that kind have them far more often. A few lie in old ruins, and three are part of the story.\n\nThe section \"Legendary items\" tells you who has which."

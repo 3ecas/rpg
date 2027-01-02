@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"companions"
+title = "Companions"
+order = 90
+text = "Weaken a creature, then throw a snare over it. The less health it has left, the better your chances. A caught creature walks with you, fights for you and grows in level like you do.\n\nAt first one can walk with you, later two, and then three. G calls them or sends them home. A companion that falls needs a minute of rest."

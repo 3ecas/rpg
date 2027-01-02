@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"crafting"
+title = "Crafting and cooking"
+order = 70
+text = "Cities and towns have workplaces. The smith forges weapons and heavy armor, the workbench makes lighter things, the jeweler sets rings and talismans, the alchemist brews, and every cooking fire turns meat and fruit into meals.\n\nMaterials always come from the same region as the thing you make of them. A good meal before a boss is worth as much as a better sword."

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cage"
+title = "The cage"
+section = 1
+order = 200
+text = "The shards are not pieces of a gift. They are twelve locks. Twelve keepers got one each, and the Warden who chose them was sealed in the dark, so that nobody would ever know how to open it again.\n\nSomething has been very patient about getting you to bring them together."
+known_after = &"step_lake_frostreach"

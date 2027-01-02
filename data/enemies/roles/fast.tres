@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_hwb4f")
+description = "Faster than you can walk, but it does not take much. Let it come, and strike when it is close."
 health = 0.7
 damage = 0.85
 speed = 67.0

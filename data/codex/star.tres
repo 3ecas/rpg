@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"star"
+title = "The star that fell"
+section = 1
+order = 140
+text = "A thousand years ago a star fell on the world and broke into twelve shards. Where each of them landed, the land bent around it. Forests walked, seas rose, and mountains got up to have a look.\n\nAll the old books agree on that. They agree on nothing else."

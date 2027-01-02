@@ -12,6 +12,8 @@ signal load_requested(slot: int)
 var panel: CharacterPanel
 var journal: Journal
 var map_screen: MapScreen
+var codex: CodexScreen
+var buttons: MenuButtons
 ## The open shop, crafting or quest giver window, or null.
 var window: StationWindow
 var menu: PauseMenu
@@ -50,14 +52,16 @@ func setup(player: Player, world: World) -> void:
 	journal = Journal.new()
 	var arrow := QuestArrow.new()
 	map_screen = MapScreen.new()
+	codex = CodexScreen.new()
+	buttons = MenuButtons.new()
 	menu = PauseMenu.new()
 	_action_bar = ActionBar.new()
 	_fade = ScreenFade.new()
-	_screens = {&"toggle_panel": panel, &"toggle_quests": journal, &"toggle_map": map_screen, &"ui_cancel": menu}
+	_screens = {&"toggle_panel": panel, &"toggle_quests": journal, &"toggle_map": map_screen, &"toggle_codex": codex, &"ui_cancel": menu}
 	for screen: Control in _screens.values():
 		screen.visible = false
 	for part: Control in [glow, arrow, companion_bars, war_bar, health_bar, coin_label, prompt, experience_bar, tracker, _hint, _announcement, _message,
-			_action_bar, panel, journal, map_screen, menu, _fade]:
+			_action_bar, buttons, panel, journal, map_screen, codex, menu, _fade]:
 		add_child(part)
 
 	glow.setup(player)
@@ -73,6 +77,12 @@ func setup(player: Player, world: World) -> void:
 	journal.setup(player)
 	journal.close_pressed.connect(close_screens)
 	map_screen.setup(player, world.map, world.painter, world.discovered, world.war)
+	codex.setup(player, world)
+	codex.close_pressed.connect(close_screens)
+	buttons.setup()
+	buttons.pressed.connect(func(action: StringName) -> void:
+		if not _dead and not _choosing and cover == null and window == null:
+			_show_screen(_screens[action]))
 	menu.setup(player)
 	menu.resume_pressed.connect(close_screens)
 	menu.save_pressed.connect(func() -> void:
@@ -157,6 +167,13 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		close_screens()
 		return
+	# Letters typed into the search are not hotkeys.
+	if event is InputEventKey and get_viewport().gui_get_focus_owner() is LineEdit:
+		return
+	if event.is_action_pressed("toggle_codex") and open != codex:
+		var pointed := get_viewport().gui_get_hovered_control() as SlotUI
+		if pointed != null and pointed.thing() != null:
+			codex.open(Codex.key_of(pointed.thing()))
 	for action in _screens:
 		# Esc first of all stops gathering.
 		if action == &"ui_cancel" and _player.gathering.is_active():

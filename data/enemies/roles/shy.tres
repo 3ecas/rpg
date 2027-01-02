@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_c4sxi")
+description = "Runs away from everything, and most of all from you."
 temper = 2
 health = 0.35
 damage = 0.0

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"two_sides"
+title = "Why there is a war"
+section = 1
+order = 160
+text = "The west says that the star was a gift of the Light. The east says that it was a promise of the Dark. The first battle was about where to bury the dead from an argument about it.\n\nSince then both sides have built cities, songs and armies around their answer. Anybody who asks for a third answer is told to pick a flag first."

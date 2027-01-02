@@ -9,6 +9,7 @@ static var _all: Dictionary[StringName, Person] = {}
 
 static func build(map: WorldMap) -> void:
 	_all.clear()
+	Codex.clear()
 	var random := RandomNumberGenerator.new()
 	random.seed = WorldMap.SHAPE.world_seed
 	var used := {}

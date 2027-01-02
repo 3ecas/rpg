@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_psw5q")
+description = "Strong, patient and alone. Watch the ground, because every special attack shows where it will land. Come with good armor, potions and time."
 is_boss = true
 health = 14.0
 damage = 1.7

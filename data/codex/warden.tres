@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"warden"
+title = "The Warden"
+section = 1
+order = 190
+text = "Old shrines speak of a Warden, somebody who stood in front while others ran. A shield in Mirefen carries the print of a hand, and the hand is yours.\n\nNo song says what the Warden stood in front of, or which way the Warden was facing."
+known_after = &"step_oath_mirefen"

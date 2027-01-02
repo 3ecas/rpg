@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"gathering"
+title = "Gathering"
+order = 60
+text = "Stand next to a tree, a rock or a plant and click it. Gathering takes about five seconds, and you can not move meanwhile. Getting hurt or pressing Esc stops it, and you can not start while an enemy is close.\n\nTrees need an axe and rocks need a pickaxe. Having one in your bag is enough. Better tools are faster. What you take grows back after ten minutes, while you are not looking."

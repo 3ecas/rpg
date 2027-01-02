@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shards"
+title = "The twelve shards"
+section = 1
+order = 150
+text = "Each shard lies with somebody, or something, that was changed by it. A bear in the Vale. A captain in the bay. A tree, a king, a dragon. They do not guard the shards out of greed. Ask any of them why they do it, and they will say that somebody told them to."

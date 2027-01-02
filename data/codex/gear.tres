@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CodexArticle" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_article.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"gear"
+title = "Gear and rarity"
+order = 40
+text = "Gear comes in five steps: common, uncommon, rare, epic and legendary. Every step makes the same piece stronger, and the color of its name tells you which one it is.\n\nShops sell common gear. What you forge yourself is uncommon. Rare and epic pieces come from strong enemies, chests and bosses.\n\nGear from the next region is a big step up, so visit the smith every time you arrive somewhere new. You have to reach its level before you can wear it."

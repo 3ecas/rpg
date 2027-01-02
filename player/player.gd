@@ -115,7 +115,8 @@ func _physics_process(delta: float) -> void:
 
 	gathering.hover(_mouse)
 	if Input.is_action_just_pressed("slot_left_click"):
-		_click_used = gathering.click(_mouse)
+		# A click on a button of the screen is not a blow.
+		_click_used = get_viewport().gui_get_hovered_control() is BaseButton or gathering.click(_mouse)
 		if gathering.is_active():
 			_aim = global_position.direction_to(gathering.target.global_position)
 			velocity = Vector2.ZERO
