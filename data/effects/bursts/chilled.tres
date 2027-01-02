@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://effects/burst_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"chilled"
+shape = 4
+count = 8
+seconds = 0.8
+goes_on = true
+own_color = Color(0.72, 0.92, 1, 1)
+brightness = 1.4
+size = 0.1
+speed_min = 0.1
+speed_max = 0.4
+spread = 180.0
+fall = 0.8
+width = Vector3(0.35, 0.4, 0.35)
+spins = true

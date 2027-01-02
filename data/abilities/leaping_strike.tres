@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+effect = 11
+theme = &"earth"
+move = &"leap"
+glyph = &"leap"
+unlock_level = 4
+power = 1.5
+radius = 40.0
+distance = 120.0
+slow_seconds = 1.0
+id = &"leaping_strike"
+display_name = "Leaping Strike"
+description = "Jump to the mouse and crush everything where you land."
+shape = &"leaping_strike"
+color = Color(0.85, 0.7, 0.45, 1)
+cooldown = 7.0

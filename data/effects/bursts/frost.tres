@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://effects/burst_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"frost"
+shape = 4
+count = 18
+seconds = 0.6
+brightness = 1.5
+size = 0.2
+speed_min = 2.0
+speed_max = 5.0
+spread = 80.0
+fall = 9.0
+spins = true

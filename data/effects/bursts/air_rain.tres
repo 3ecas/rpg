@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://effects/burst_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"air_rain"
+shape = 6
+count = 260
+seconds = 0.8
+goes_on = true
+own_color = Color(0.6, 0.7, 0.85, 1)
+size = 0.22
+end_size = 0.22
+direction = Vector3(0.06, -1, 0)
+spread = 1.0
+speed_min = 11.0
+speed_max = 14.0
+fall = 2.0
+width = Vector3(15, 2, 11)

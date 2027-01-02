@@ -135,3 +135,10 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The Hollow Star"
 story_text = "It was never a star. It was a cage. Nyxara fell inside it, and every shard you carry was a bar of her prison. That is why she let you gather them. She is waiting at the crater, and this time nothing will hold her but you."
+mood = &"void"
+small_things = Dictionary[StringName, int]({
+&"tuft": 90,
+&"spike": 26,
+&"pebbles": 34,
+&"bones": 7
+})

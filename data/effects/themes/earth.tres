@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EffectTheme" format=3]
+
+[ext_resource type="Script" path="res://effects/theme.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"earth"
+bolt = 1
+landing = 6
+trail = &""
+hit = &"chips_stone"
+land = &"rocks"
+brightness = 1.0

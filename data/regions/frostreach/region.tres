@@ -139,3 +139,11 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The Longest Night"
 story_text = "The sun rose late today. Tomorrow it may not rise. Hrimgar was born from the tenth shard, in a winter that never ended, and he wants that winter for everyone. Our fires will hold for a while. Hurry."
+mood = &"frost"
+small_things = Dictionary[StringName, int]({
+&"tuft": 80,
+&"pebbles": 26,
+&"spike": 14,
+&"log": 2,
+&"stump": 2
+})

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+effect = 16
+theme = &"light"
+move = &"raise"
+glyph = &"spring"
+unlock_level = 24
+power = 0.05
+radius = 40.0
+seconds = 7.0
+helps = true
+id = &"healing_spring"
+display_name = "Healing Spring"
+description = "Stand in the light and get 5% of your health back twice a second."
+shape = &"healing_spring"
+color = Color(0.45, 1, 0.7, 1)
+cooldown = 28.0

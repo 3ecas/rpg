@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://effects/burst_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"confetti"
+shape = 5
+count = 40
+seconds = 1.5
+brightness = 1.8
+size = 0.12
+speed_min = 3.0
+speed_max = 6.5
+spread = 40.0
+fall = 5.0
+slows = 1.0
+spins = true

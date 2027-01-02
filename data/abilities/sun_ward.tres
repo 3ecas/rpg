@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_j723p")
+theme = &"light"
+move = &"raise"
 glyph = &"sun"
 effect = 9
 unlock_level = 43

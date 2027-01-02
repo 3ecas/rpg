@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://effects/burst_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"chips_wood"
+shape = 3
+count = 9
+seconds = 0.6
+size = 0.1
+speed_min = 1.5
+speed_max = 3.6
+spread = 55.0
+fall = 10.0
+spins = true

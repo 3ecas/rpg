@@ -1,7 +1,7 @@
 class_name Dungeon
 extends TileMapLayer
 ## Builds the level from dungeon_map.gd and fills it with objects and enemies.
-## Its tiles only block the way, ground_picture.gd draws the floor and the walls.
+## Its tiles only block the way, world/ground/ shows the floor and the walls.
 
 signal rubble_broken
 signal gate_opened
@@ -14,6 +14,10 @@ const BREAD := preload("res://data/items/starting/bread.tres")
 const HEALTH_POTION := preload("res://data/items/starting/health_potion.tres")
 const FLOOR_COLOR := Color(0.22, 0.22, 0.27)
 const WALL_COLOR := Color(0.42, 0.4, 0.48)
+
+## A torch hangs on the wall about every this many tiles.
+const TORCH_STEP := 6
+const TORCH_COLOR := Color(1.0, 0.62, 0.28)
 
 ## Where the player wakes up, and comes back after dying in here.
 var entrance := Vector2.ZERO
@@ -38,6 +42,31 @@ func build(player: Player) -> void:
 					set_cell(cell, 0, FlatTiles.SOLID)
 			else:
 				_spawn(_rows[y][x], map_to_local(cell), player)
+	_hang_torches()
+
+
+## On walls to the north, where one sees them.
+func _hang_torches() -> void:
+	for y in range(1, _rows.size()):
+		var since := TORCH_STEP - 2
+		for x in _rows[y].length():
+			var cell := Vector2i(x, y)
+			since += 1
+			if since < TORCH_STEP or not _is_free(cell) or not _is_wall(cell + Vector2i.UP) or not _is_wall(cell + Vector2i(1, -1)) or not _is_wall(cell + Vector2i(-1, -1)):
+				continue
+			since = 0
+			var torch := Models.stand("places/props", "torch")
+			torch.position = Stage.place(map_to_local(cell) + Vector2(0, -8), 1.0)
+			add_child(torch)
+			var fire := Burst.create(BurstData.find(&"fire"), Color.WHITE, 0.6)
+			fire.position = torch.position + Vector3(0.0, 0.34, 0.14)
+			add_child(fire)
+			var light := OmniLight3D.new()
+			light.light_color = TORCH_COLOR
+			light.light_energy = 1.6
+			light.omni_range = 5.5
+			light.position = torch.position + Vector3(0.0, 0.5, 0.5)
+			add_child(light)
 
 
 ## Fills the corners of rooms with a few random steps, so they look dug out.
@@ -81,7 +110,7 @@ func restore(cells: Array) -> void:
 		var thing: Node2D = _things.get(cell)
 		if thing is Chest:
 			thing.items = []
-			thing.queue_redraw()
+			thing.show_state(true)
 		elif thing is Block and not thing.is_gate:
 			rubble_broken.emit()
 			thing.queue_free()

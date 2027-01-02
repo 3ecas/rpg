@@ -139,3 +139,10 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The King Who Would Not Burn"
 story_text = "Our grandmothers buried Pharos under a mile of sand, because fire would not take him. The wind has dug him out again. The seventh shard burns in his crown, and every day is hotter than the last."
+mood = &"desert"
+small_things = Dictionary[StringName, int]({
+&"tuft": 34,
+&"cactus": 14,
+&"pebbles": 26,
+&"bones": 7
+})

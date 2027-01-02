@@ -12,3 +12,5 @@ color = Color(0.9, 0.9, 0.95, 1)
 action = "Forge"
 order = 30
 in_village = 1
+burst = &"forge"
+burst_at = Vector3(-0.5, 1.0, -0.1)

@@ -139,3 +139,11 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "Wings of Ash"
 story_text = "Ashforge was built on a sleeping mountain. It was never a mountain. Vulkhar has opened one eye, and the eleventh shard glows in it. If both eyes open, there will be no Cinderfell, and no world around it."
+mood = &"ember"
+small_things = Dictionary[StringName, int]({
+&"tuft": 60,
+&"spike": 22,
+&"bones": 8,
+&"pebbles": 40,
+&"stump": 5
+})

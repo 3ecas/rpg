@@ -20,10 +20,6 @@ var _finished: Dictionary[Vector2i, ChunkPlan] = {}
 var _lock := Mutex.new()
 
 
-func _ready() -> void:
-	y_sort_enabled = true
-
-
 func setup(map: WorldMap, cave: PackedByteArray, player: Player, war: War) -> void:
 	_war = war
 	_map = map

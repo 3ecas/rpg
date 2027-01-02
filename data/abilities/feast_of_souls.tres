@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+effect = 17
+theme = &"shadow"
+move = &"raise"
+glyph = &"feast"
+unlock_level = 48
+power = 2.4
+count = 6
+spread = 25.0
+distance = 170.0
+id = &"feast_of_souls"
+display_name = "Feast of Souls"
+description = "Take life from six enemies at once. A quarter of it becomes yours."
+shape = &"feast_of_souls"
+color = Color(0.9, 0.2, 0.5, 1)
+cooldown = 13.0

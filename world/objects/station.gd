@@ -3,7 +3,7 @@ extends Trigger
 ## Something to use in a settlement: a shop, a cooking fire or an anvil.
 ## Standing next to it lets the player open its window.
 
-const HALF := 7.0
+const SCALE := 0.86
 
 var title := ""
 var action := ""
@@ -12,6 +12,8 @@ var region: RegionData
 var is_shop := false
 
 var _color := Color.WHITE
+var _burst: StringName
+var _burst_at := Vector3.ZERO
 
 
 func setup(type: StationType, in_region: RegionData) -> void:
@@ -20,13 +22,16 @@ func setup(type: StationType, in_region: RegionData) -> void:
 	region = in_region
 	title = type.title
 	_color = type.color
+	_burst = type.burst
+	_burst_at = type.burst_at
 	action = type.action
 	is_shop = type.is_shop
 
 
 func _ready() -> void:
 	super()
-	add_child(WorldLabel.create(title, top(), 13))
+	_show_model()
+	add_child(WorldLabel.create(title, top() + 0.15, 13))
 	body_exited.connect(func(who: Node2D) -> void:
 		if who is Player and who.station == self:
 			who.station = null)
@@ -36,7 +41,7 @@ func _ready() -> void:
 	body.collision_mask = 0
 	var shape := CollisionShape2D.new()
 	shape.shape = RectangleShape2D.new()
-	shape.shape.size = Vector2(HALF, HALF) * 2.0
+	shape.shape.size = _solid()
 	body.add_child(shape)
 	add_child(body)
 
@@ -51,11 +56,20 @@ func open_window() -> StationWindow:
 	return CraftingWindow.new()
 
 
-## How far the picture reaches up.
+## How far it reaches up, in meters.
 func top() -> float:
-	return 21.0
+	return Models.height("places/%s" % kind) * SCALE
 
 
-func _draw() -> void:
-	VectorArt.draw_shadow(self, Vector2(0, 8), 32.0)
-	draw_texture_rect(VectorArt.picture("places/%s" % kind, _color), Rect2(-15, -20, 30, 30), false)
+func _solid() -> Vector2:
+	return Vector2(26, 13)
+
+
+func _show_model() -> void:
+	var model := Models.stand("places/%s" % kind, "", _color, region.material_color(&"gem"))
+	model.scale = Vector3.ONE * SCALE
+	Stage.stand_at(self, model)
+	if _burst != &"":
+		var burst := Burst.create(BurstData.find(_burst), _color.lightened(0.3))
+		burst.position = model.position + _burst_at * SCALE
+		add_child(burst)

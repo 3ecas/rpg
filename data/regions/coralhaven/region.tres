@@ -135,3 +135,12 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The Hungry Lagoon"
 story_text = "Our divers used to sing under the water. Now something sings back. Old Maw lies at the bottom of the lagoon, and it has learned to come ashore. Bring us one quiet night."
+mood = &"tropic"
+small_things = Dictionary[StringName, int]({
+&"tuft": 180,
+&"flower": 40,
+&"fern": 34,
+&"pebbles": 14,
+&"reeds": 16,
+&"log": 2
+})

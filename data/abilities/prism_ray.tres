@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+effect = 15
+theme = &"star"
+move = &"cast"
+glyph = &"prism"
+unlock_level = 45
+power = 6.0
+radius = 17.0
+distance = 260.0
+id = &"prism_ray"
+display_name = "Prism Ray"
+description = "All colors at once, and nothing stands in front of it."
+shape = &"prism_ray"
+color = Color(1, 0.75, 0.95, 1)
+cooldown = 9.0

@@ -139,3 +139,11 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The Drowned Captain"
 story_text = "Every ship that left Saltmere this month came back empty. The crew of Captain Undertow sank ten years ago, and now they anchor off our beach at night. He wears the third shard on a chain. End his voyage."
+mood = &"tropic"
+small_things = Dictionary[StringName, int]({
+&"tuft": 170,
+&"flower": 26,
+&"pebbles": 22,
+&"reeds": 16,
+&"fern": 10
+})

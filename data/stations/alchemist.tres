@@ -11,3 +11,5 @@ description = "Brews potions and elixirs from herbs and essences."
 color = Color(0.45, 0.9, 0.5, 1)
 action = "Brew"
 order = 50
+burst = &"bubbles"
+burst_at = Vector3(0, 1.1, 0)

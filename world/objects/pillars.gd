@@ -26,14 +26,16 @@ func setup(site: Site) -> void:
 func _ready() -> void:
 	collision_layer = Player.WORLD_MASK
 	collision_mask = 0
-	y_sort_enabled = true
 	for stone in _stones:
 		var shape := CollisionShape2D.new()
 		shape.shape = CircleShape2D.new()
 		shape.shape.radius = stone.z
 		shape.position = Vector2(stone.x, stone.y)
 		add_child(shape)
-		var pillar := VectorArt.stand("places/pillar", color, stone.z * 2.7, stone.z * 0.9)
-		pillar.position = shape.position
-		pillar.flip_h = stone.x > 0.0
+		# The smaller half of them is broken.
+		var pillar := Models.stand("places/pillar" if stone.z > 7.0 else "places/pillar_broken", "", color, color.lightened(0.2))
+		pillar.rotation.y = stone.x
+		pillar.scale = Vector3.ONE * stone.z / 6.5
+		pillar.position = Stage.place(position + shape.position)
+		pillar.set_instance_shader_parameter(&"hides", 1.0)
 		add_child(pillar)

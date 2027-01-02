@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Mood" format=3]
+
+[ext_resource type="Script" path="res://stage/mood.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/bursts/air_void.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"void"
+sun_color = Color(0.9, 0.8, 1, 1)
+sun_energy = 0.75
+sun_height = 48.0
+shade_color = Color(0.5, 0.45, 0.68, 1)
+shade_energy = 0.62
+haze_color = Color(0.26, 0.16, 0.42, 1)
+haze = 0.012
+glow = 1.1
+lantern = 0.8
+contrast = 1.08
+colors = 0.92
+floats = ExtResource("2")

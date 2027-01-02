@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://effects/burst_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"snowburst"
+shape = 1
+count = 24
+seconds = 0.9
+own_color = Color(0.8, 0.94, 1, 1)
+brightness = 1.4
+size = 0.28
+speed_min = 0.8
+speed_max = 3.0
+spread = 90.0
+fall = 1.0
+slows = 2.0

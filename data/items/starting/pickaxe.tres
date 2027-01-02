@@ -11,6 +11,7 @@ shape = &"pickaxe"
 color = Color(0.68, 0.72, 0.78, 1)
 kind = 0
 gear_slot = 1
+move = &"smash"
 damage = 12
 reach = 24
 arc_degrees = 100

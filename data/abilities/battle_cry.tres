@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_7coou")
+theme = &"fire"
+move = &"raise"
 glyph = &"cry"
 effect = 10
 unlock_level = 20

@@ -11,6 +11,8 @@ extends ItemType
 @export var arc_degrees := 100.0
 ## Seconds between blows.
 @export var cooldown := 0.5
+## How the hero moves it: swing, stab, smash, shoot or cast.
+@export var move := &"slash"
 ## Shoots instead of swinging. Reach is how far.
 @export var shoots := false
 
@@ -31,6 +33,7 @@ func _fill(item: ItemData, region: RegionData) -> void:
 	item.reach = reach
 	item.arc_degrees = arc_degrees
 	item.cooldown = cooldown
+	item.move = move
 	item.shoots = shoots
 	item.tool = tool
 	if tool != ItemData.Tool.NONE:

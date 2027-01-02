@@ -136,3 +136,12 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "A Ball at Midnight"
 story_text = "Invitations came to every house in Duskmoor, sealed in silver. Nobody who went has come back, but we see them dancing in the windows. The Pale Countess wears the ninth shard at her throat. Go as the guest she did not invite."
+mood = &"night"
+small_things = Dictionary[StringName, int]({
+&"tuft": 170,
+&"mushroom": 36,
+&"fern": 36,
+&"bones": 4,
+&"log": 4,
+&"stump": 4
+})

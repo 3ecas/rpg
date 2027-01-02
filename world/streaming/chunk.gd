@@ -24,12 +24,10 @@ var _war: War
 ## Far away chunks are spread over a few frames, so walking stays smooth.
 func build(from: ChunkPlan, tiles: TileSet, player: Player, ledger: Ledger, war: War, at_once: bool) -> void:
 	plan = from
-	y_sort_enabled = true
 	_war = war
 	_player = player
 	_ledger = ledger
 	_build_ground(tiles)
-	_build_details()
 	for i in plan.resources.size():
 		if not at_once and i % BATCH == 0:
 			await get_tree().process_frame
@@ -49,7 +47,8 @@ func _key(number: int) -> Vector3i:
 
 
 func _build_ground(tiles: TileSet) -> void:
-	add_child(GroundPicture.new(plan))
+	add_child(Land.new(plan))
+	add_child(SmallThings.new(plan))
 	var layer := TileMapLayer.new()
 	layer.tile_set = tiles
 	layer.position = Vector2(plan.origin() * FlatTiles.SIZE)
@@ -59,20 +58,6 @@ func _build_ground(tiles: TileSet) -> void:
 			if plan.ground[at] >= Ground.ROCK_EDGE:
 				layer.set_cell(Vector2i(x, y), 0, FlatTiles.SOLID)
 	add_child(layer)
-
-
-## Tufts of grass and small flowers.
-func _build_details() -> void:
-	var details := Node2D.new()
-	details.z_index = -9
-	details.draw.connect(func() -> void:
-		var tuft := VectorArt.picture("nature/tuft")
-		var flower := VectorArt.picture("nature/flower")
-		for row: Array in plan.details:
-			var is_flower: bool = row[1] == 2.0
-			var wide: float = 5.0 if is_flower else row[1] * 2.1
-			details.draw_texture_rect(flower if is_flower else tuft, Rect2(row[0], Vector2(wide, wide)), false, row[2]))
-	add_child(details)
 
 
 func _build_resource(i: int) -> void:
@@ -94,7 +79,7 @@ func _spawn_mob_later(i: int, seconds: float) -> void:
 
 
 func _try_to_spawn_mob(i: int) -> void:
-	if View.shows(self, plan.mobs[i][2]):
+	if View.shows(plan.mobs[i][2]):
 		_spawn_mob_later(i, RETRY_SECONDS)
 	else:
 		_spawn_mob(i)

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+effect = 12
+theme = &"lightning"
+move = &"stab"
+glyph = &"thunder"
+unlock_level = 33
+power = 3.0
+radius = 20.0
+distance = 190.0
+id = &"thunder_rush"
+display_name = "Thunder Rush"
+description = "Become lightning, and strike all you pass."
+shape = &"thunder_rush"
+color = Color(0.7, 0.8, 1, 1)
+cooldown = 8.0

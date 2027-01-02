@@ -134,3 +134,10 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "Eye of the Storm"
 story_text = "The storm has not moved in nine years. Both armies land here, and both blame the other for the thunder. They are wrong. The Tempest Queen sits in the eye and laughs. End her, and let us see the sun."
+mood = &"storm"
+small_things = Dictionary[StringName, int]({
+&"tuft": 210,
+&"pebbles": 34,
+&"reeds": 16,
+&"fern": 12
+})

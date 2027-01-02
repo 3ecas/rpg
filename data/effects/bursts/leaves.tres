@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://effects/burst_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"leaves"
+shape = 5
+count = 14
+seconds = 1.1
+size = 0.15
+speed_min = 0.8
+speed_max = 2.6
+spread = 80.0
+fall = 3.0
+slows = 1.4
+spins = true
+width = Vector3(0.5, 0.5, 0.5)

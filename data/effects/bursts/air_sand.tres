@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://effects/burst_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"air_sand"
+shape = 1
+count = 90
+seconds = 3.0
+goes_on = true
+own_color = Color(0.93, 0.76, 0.5, 1)
+brightness = 0.8
+size = 0.09
+end_size = 0.07
+direction = Vector3(1, -0.1, 0.1)
+spread = 8.0
+speed_min = 2.5
+speed_max = 5.0
+fall = 0.1
+width = Vector3(14, 3, 10)

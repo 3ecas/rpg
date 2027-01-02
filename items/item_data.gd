@@ -29,6 +29,8 @@ const TOOL_NAMES := {Tool.NONE: "hands", Tool.AXE: "axe", Tool.PICKAXE: "pickaxe
 @export var spell_power := 0
 @export var reach := 24.0
 @export var arc_degrees := 100.0
+## How the hero moves it: swing, stab, smash, shoot or cast.
+@export var move := &"slash"
 ## Shoots instead of swinging.
 @export var shoots := false
 @export var tool := Tool.NONE

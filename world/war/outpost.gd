@@ -12,6 +12,9 @@ const WAVE_SIZE := 3
 const WAVE_SECONDS := 24.0
 const WAVE_DISTANCE := 290.0
 
+## How far down the flag is before somebody raises it, in meters.
+const LOWERED := -2.3
+
 var site: Site
 
 var _war: War
@@ -23,6 +26,8 @@ var _reinforce := REINFORCE_SECONDS
 var _wave := 0
 var _next_wave := 0.0
 var _label: WorldLabel
+var _cloth: MeshInstance3D
+var _ring: GroundMark
 
 
 func _init(from: Site, war: War, player: Player) -> void:
@@ -30,14 +35,14 @@ func _init(from: Site, war: War, player: Player) -> void:
 	_war = war
 	_player = player
 	position = site.position()
-	z_index = -1
 
 
 func _ready() -> void:
 	_flag = _war.holders[site]
 	_war.near[site] = self
-	_label = WorldLabel.create("", 52.0, 20)
+	_label = WorldLabel.create("", 4.7, 20)
 	add_child(_label)
+	_build_flag()
 	_settle(_flag)
 
 
@@ -89,7 +94,7 @@ func _physics_process(delta: float) -> void:
 	if (light > 0) != (dark > 0):
 		_pull(&"light" if light > 0 else &"dark", delta / Scaling.BALANCE.capture_seconds)
 	_label.text = "%s  %s" % [site.title, "(%s)" % Factions.find(_war.holders[site]).display_name if _raised >= 1.0 else "%d%%" % roundi(_raised * 100.0)]
-	queue_redraw()
+	_show_flag()
 
 
 func _pull(side: StringName, amount: float) -> void:
@@ -102,7 +107,16 @@ func _pull(side: StringName, amount: float) -> void:
 		_raised = minf(_raised + amount, 1.0)
 		if _raised >= 1.0 and _war.holders[site] != side:
 			_war.take(site, side)
+			_celebrate(side)
 			_settle(side)
+
+
+func _celebrate(side: StringName) -> void:
+	var color := Factions.color_of(side)
+	Effects.pillar(global_position, 1.6, 9.0, color, 1.4)
+	Effects.wave(global_position, RADIUS * 1.2, color, 0.9)
+	Effects.burst(&"confetti", global_position, 4.0, color, 2.0)
+	Effects.shake(global_position, 0.3)
 
 
 func _run_attack(delta: float) -> void:
@@ -125,23 +139,24 @@ func _send_reinforcements(delta: float) -> void:
 		return
 	var side := _war.holders[site]
 	_reinforce = REINFORCE_SECONDS
-	if _raised >= 1.0 and defenders(side) < GARRISON and not View.shows(self, global_position):
+	if _raised >= 1.0 and defenders(side) < GARRISON and not View.shows(global_position):
 		_add_soldier(side, randi() % 4, _post(randi() % GARRISON), _post(randi() % GARRISON))
 
 
-func _draw() -> void:
+func _build_flag() -> void:
+	var pole := Models.stand("places/flag", "pole", Color(0.55, 0.4, 0.25), site.region.rock)
+	_cloth = Models.stand("places/flag", "cloth")
+	_ring = GroundMark.create(GroundMark.Kind.CAPTURE, RADIUS / Stage.UNIT, Color.WHITE)
+	for thing: Node3D in [pole, _cloth, _ring]:
+		thing.position = Stage.place(global_position, thing.position.y)
+		add_child(thing)
+	_show_flag()
+
+
+## The flag climbs its pole.
+func _show_flag() -> void:
 	var color := Factions.color_of(_flag)
-	draw_circle(Vector2.ZERO, RADIUS, Color(color, 0.07))
-	draw_arc(Vector2.ZERO, RADIUS, 0.0, TAU, 64, Color(0, 0, 0, 0.35), 3.0)
-	draw_arc(Vector2.ZERO, RADIUS, -PI / 2.0, -PI / 2.0 + TAU * _raised, 64, Color(color, 0.85), 3.0)
-	# The flag climbs its pole.
-	VectorArt.draw_shadow(self, Vector2(0, 3), 26.0)
-	draw_texture_rect(VectorArt.picture("nature/rock", site.region.rock), Rect2(-11, -13, 22, 22), false)
-	draw_line(Vector2(0, -2), Vector2(0, -47), Color(0.11, 0.09, 0.13), 4.0)
-	draw_line(Vector2(0, -2), Vector2(0, -46), Color(0.55, 0.4, 0.25), 2.0)
-	var top := -14.0 - 31.0 * _raised
-	var wave := sin(Time.get_ticks_msec() * 0.004) * 1.5
-	var flag := PackedVector2Array([Vector2(1, top), Vector2(12, top + 2 + wave), Vector2(25, top + 1 - wave), Vector2(18, top + 8), Vector2(25, top + 15 - wave), Vector2(12, top + 15 + wave), Vector2(1, top + 14)])
-	draw_colored_polygon(flag, color)
-	flag.append(flag[0])
-	draw_polyline(flag, Color(0.11, 0.09, 0.13), 1.2)
+	_cloth.position.y = lerpf(LOWERED, 0.0, _raised)
+	Models.tint(_cloth, &"tint_main", color)
+	_ring.set_color(color)
+	_ring.progress = _raised

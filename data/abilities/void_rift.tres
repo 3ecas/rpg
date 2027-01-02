@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+effect = 14
+theme = &"void"
+move = &"raise"
+glyph = &"rift"
+unlock_level = 42
+power = 1.1
+radius = 100.0
+distance = 190.0
+seconds = 3.5
+id = &"void_rift"
+display_name = "Void Rift"
+description = "A hole in the world. It pulls, it tears, and then it closes."
+shape = &"void_rift"
+color = Color(0.75, 0.35, 1, 1)
+cooldown = 16.0

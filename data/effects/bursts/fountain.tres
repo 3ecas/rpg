@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://effects/burst_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fountain"
+shape = 6
+count = 26
+seconds = 0.8
+goes_on = true
+size = 0.09
+speed_min = 1.6
+speed_max = 2.6
+spread = 34.0
+fall = 8.0

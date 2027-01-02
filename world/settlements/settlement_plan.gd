@@ -6,16 +6,25 @@ extends RefCounted
 const HOUSE_TRIES := {Site.Kind.VILLAGE: 500, Site.Kind.TOWN: 700, Site.Kind.CITY: 1700}
 const WALL_STEP := 3.0
 const GATE_WIDTH := 4.0
+const GARDEN_TRIES := {Site.Kind.VILLAGE: 130, Site.Kind.TOWN: 220, Site.Kind.CITY: 420}
+const GOODS := 6
 
-## {"at": Vector2 in tiles, "turn": radians, "shape": corners in tiles, "color": Color, "tall": bool}
+## {"at": Vector2 in tiles, "turn": radians, "shape": corners in tiles, "color": Color, "tall": bool,
+## "kind": "long", "round" or "hex", "half": half its size in tiles}
 var houses: Array[Dictionary] = []
 ## Pairs of corners, in tiles.
 var walls: Array[PackedVector2Array] = []
 ## Where shops and people stand, in tiles. The first ones are for shops.
 var spots: Array[Vector2] = []
 
+## Where trees and bushes grow between the houses, and where goods stand on the plaza, in tiles.
+var gardens: Array[Vector2] = []
+var goods: Array[Vector2] = []
+
 var _site: Site
 var _random := RandomNumberGenerator.new()
+## Of the outline that was made last.
+var _kind := &"long"
 var _street_points := PackedVector2Array()
 ## How many of those belong to the roads that come in from outside.
 var _road_points := 0
@@ -37,6 +46,8 @@ func _init(site: Site) -> void:
 	_place_houses()
 	if site.kind != Site.Kind.VILLAGE:
 		_place_walls()
+	_place_gardens()
+	_place_goods()
 
 
 func _place_spots() -> void:
@@ -79,7 +90,7 @@ func _place_houses() -> void:
 			continue
 		houses.append({
 			"at": at, "reach": reach, "turn": (street - at).angle() - PI / 2.0 + _random.randf_range(-0.12, 0.12),
-			"shape": _outline(half), "tall": is_tall,
+			"shape": _outline(half), "kind": _kind, "half": half, "tall": is_tall,
 			"color": _site.region.roof.lerp(Color(_random.randf(), _random.randf(), _random.randf()), 0.13)
 		})
 
@@ -88,6 +99,7 @@ func _place_houses() -> void:
 func _outline(half: Vector2) -> PackedVector2Array:
 	var roll := _random.randf()
 	var corners := PackedVector2Array()
+	_kind = &"long" if roll >= 0.22 else &"hex" if roll < 0.12 else &"round"
 	if roll < 0.22:
 		var sides := 6 if roll < 0.12 else 10
 		for i in sides:
@@ -128,3 +140,24 @@ func _place_walls() -> void:
 		var b := center + Vector2.from_angle(to) * _site.edge(to)
 		if _nearest_street((a + b) / 2.0).distance_to((a + b) / 2.0) > GATE_WIDTH:
 			walls.append(PackedVector2Array([a, b]))
+
+func _place_gardens() -> void:
+	var center := Vector2(_site.cell)
+	for i in GARDEN_TRIES[_site.kind]:
+		var angle := _random.randf() * TAU
+		var at := center + Vector2.from_angle(angle) * _site.edge(angle) * sqrt(_random.randf()) * 0.92
+		if at.distance_to(center) < _site.plaza() + 3.5 or _nearest_street(at).distance_to(at) < 2.4:
+			continue
+		if houses.any(func(house: Dictionary) -> bool: return house.at.distance_to(at) < house.reach + 1.1):
+			continue
+		if gardens.any(func(other: Vector2) -> bool: return other.distance_to(at) < 2.6) or spots.any(func(spot: Vector2) -> bool: return spot.distance_to(at) < 3.0):
+			continue
+		gardens.append(at)
+
+
+## Inside the ring of shops, where no road comes in.
+func _place_goods() -> void:
+	for i in GOODS:
+		var at := Vector2(_site.cell) + Vector2.from_angle(i * TAU / GOODS + 0.2) * (_site.plaza() - 1.9)
+		if not _blocks_road(at):
+			goods.append(at)

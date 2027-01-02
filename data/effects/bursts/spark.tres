@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://effects/burst_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"spark"
+shape = 0
+count = 14
+seconds = 0.35
+brightness = 2.6
+size = 0.16
+speed_min = 3.0
+speed_max = 7.0
+spread = 75.0
+fall = 9.0

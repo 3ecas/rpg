@@ -138,3 +138,13 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "Mother of the Mire"
 story_text = "The fen used to dry out every summer. Now it climbs our stilts. Something under the black water is calling it higher. The witches call her Mother Murk, and she sings to the fourth shard. Silence her."
+mood = &"swamp"
+small_things = Dictionary[StringName, int]({
+&"tuft": 190,
+&"reeds": 60,
+&"mushroom": 22,
+&"fern": 24,
+&"log": 4,
+&"stump": 3,
+&"lily": 22
+})

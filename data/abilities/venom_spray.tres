@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_tldhc")
+theme = &"venom"
+move = &"cast"
 glyph = &"venom"
 effect = 3
 unlock_level = 22

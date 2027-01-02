@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_ttrnb")
+theme = &"fire"
+move = &"cast"
 glyph = &"flame"
 effect = 3
 unlock_level = 2

@@ -139,3 +139,10 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The King Below"
 story_text = "The holds were built to keep something in, not out. King Undermount dug too deep and found the eighth shard, and he has ruled the dark ever since. Hear the hammers? He is digging up. Meet him."
+mood = &"grey"
+small_things = Dictionary[StringName, int]({
+&"tuft": 120,
+&"pebbles": 46,
+&"flower": 8,
+&"spike": 6
+})

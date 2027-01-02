@@ -30,6 +30,7 @@ var _save_wait := SAVE_SECONDS
 var _check := 0
 var _checks_in_area := 0
 
+@onready var stage: Stage = $Stage
 @onready var streamer: ChunkStreamer = $Streamer
 @onready var dungeon: Dungeon = $Dungeon
 @onready var player: Player = $Player
@@ -37,7 +38,6 @@ var _checks_in_area := 0
 
 
 func _ready() -> void:
-	RenderingServer.set_default_clear_color(Color(0.05, 0.05, 0.08))
 	map = WorldMap.new()
 	Harvests.build()
 	People.build(map)
@@ -48,6 +48,7 @@ func _ready() -> void:
 	war.setup(map, player)
 	add_child(war)
 	dungeon.build(player)
+	stage.follow(player)
 	streamer.setup(map, dungeon.floor_mask(), player, war)
 	streamer.load_around(player.position)
 	region = map.regions[0]
@@ -111,6 +112,8 @@ func continue_game(slot: int) -> void:
 	hud.start_play(false)
 	player.quests.start_own()
 	_update_place()
+	stage.jump()
+	_update_mood(true)
 
 
 func _on_quest_finished(quest: Quest) -> void:
@@ -153,6 +156,8 @@ func move_player(to: Vector2, heals := false) -> void:
 		player.teleport(to)
 	streamer.load_around(to)
 	_update_place()
+	stage.jump()
+	_update_mood(true)
 
 
 func entrance_of(site: Site) -> Vector2:
@@ -184,6 +189,7 @@ func _update_place() -> void:
 		if here != null:
 			_enter_settlement(here)
 	if is_in_cave:
+		_update_mood()
 		return
 	player.arrived.emit(Quest.OUTSIDE)
 	if here != null:
@@ -191,9 +197,15 @@ func _update_place() -> void:
 	if player.faction == &"":
 		hud.choose_side()
 	_update_area(map.area_at(cell))
+	_update_mood()
 	player.arrived.emit(StringName(area.title))
 	var holds := player.faction != &"" and war.holder_of(region) == player.faction
 	player.home_bonus = 1.0 + (Scaling.BALANCE.home_bonus if holds else 0.0)
+
+
+## The light of the region.
+func _update_mood(at_once := false) -> void:
+	stage.set_mood(Mood.find(&"cave" if is_in_cave else region.mood), at_once)
 
 
 func _update_area(now: AreaPlace) -> void:

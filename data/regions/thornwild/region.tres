@@ -136,3 +136,12 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The Forest Remembers"
 story_text = "The Thornwild walks at night. Paths close, and whole camps wake up inside a tree. Elderthorn has grown around the fifth shard, and it thinks we are the sickness. I wish there were another way. Cut it down."
+mood = &"deepwood"
+small_things = Dictionary[StringName, int]({
+&"tuft": 170,
+&"fern": 64,
+&"mushroom": 20,
+&"flower": 12,
+&"log": 5,
+&"stump": 4
+})

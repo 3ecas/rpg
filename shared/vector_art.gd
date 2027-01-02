@@ -10,9 +10,6 @@ const DARK := "787878"
 const WOOD := "80542e"
 ## Drawn this much larger than in the file, so they stay sharp when zoomed in.
 const SCALE := 2.0
-## Shown when a file is missing.
-const UNKNOWN := "items/unknown"
-
 static var _sources: Dictionary[String, String] = {}
 static var _pictures: Dictionary[String, Texture2D] = {}
 
@@ -24,7 +21,7 @@ static func has(path: String) -> bool:
 ## The text of a file.
 static func source(path: String) -> String:
 	if not _sources.has(path):
-		_sources[path] = FileAccess.get_file_as_string("%s/%s.svg" % [FOLDER, path if has(path) else UNKNOWN])
+		_sources[path] = FileAccess.get_file_as_string("%s/%s.svg" % [FOLDER, path])
 	return _sources[path]
 
 
@@ -78,7 +75,7 @@ static func draw(canvas: CanvasItem, thing: Usable, rect: Rect2, tint := Color.W
 static func picture_of(thing: Usable) -> Texture2D:
 	if thing is AbilityData:
 		return _ability_tile(thing)
-	return picture("items/%s" % thing.shape, thing.color)
+	return Photos.item(thing)
 
 
 ## A bright drawing on a dark, glowing tile.
@@ -92,20 +89,3 @@ static func _ability_tile(ability: AbilityData) -> Texture2D:
 				+ '<rect x="1.5" y="1.5" width="61" height="61" rx="11" fill="url(#glow)" stroke="#%s" stroke-width="2"/><g transform="translate(9.6 9.6) scale(0.7)">%s</g></svg>' % [color.darkened(0.3).to_html(false), drawing]
 		_pictures[key] = render(tile, SCALE)
 	return _pictures[key]
-
-
-## A thing that stands in the world, `wide` pixels wide and with its foot `below` its position.
-static func stand(path: String, color: Color, wide: float, below: float) -> Sprite2D:
-	var sprite := Sprite2D.new()
-	sprite.texture = picture(path, color)
-	var size := sprite.texture.get_size()
-	sprite.scale = Vector2.ONE * wide / size.x
-	sprite.offset = Vector2(0, below / sprite.scale.y - size.y / 2.0)
-	return sprite
-
-
-## The soft shadow under something, as an ellipse around `at`.
-static func draw_shadow(canvas: CanvasItem, at: Vector2, wide: float) -> void:
-	canvas.draw_set_transform(at, 0.0, Vector2(1.0, 0.42))
-	canvas.draw_circle(Vector2.ZERO, wide / 2.0, Color(0.02, 0.02, 0.08, 0.28))
-	canvas.draw_set_transform(Vector2.ZERO)

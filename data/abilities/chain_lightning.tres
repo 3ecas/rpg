@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_cfwxw")
+theme = &"lightning"
+move = &"cast"
 glyph = &"bolt"
 effect = 7
 unlock_level = 11

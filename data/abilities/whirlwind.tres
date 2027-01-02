@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_gvhb7")
+theme = &"magic"
+move = &"spin"
 glyph = &"whirl"
 effect = 2
 power = 1.3

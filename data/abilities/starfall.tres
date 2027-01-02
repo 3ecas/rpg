@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_bojvo")
+theme = &"star"
+move = &"raise"
 glyph = &"star"
 effect = 6
 unlock_level = 55

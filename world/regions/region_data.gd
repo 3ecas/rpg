@@ -41,10 +41,16 @@ extends Resource
 @export_range(0.0, 1.0, 0.01) var rocks := 0.12
 @export_range(0.0, 1.0, 0.01) var cliffs := 0.15
 @export_range(0.0, 1.0, 0.01) var rivers := 0.5
-## A picture in art/nature/.
+## A model in models/nature/.
 @export var tree := &"tree_round"
 ## How much fresh green is mixed into the crowns.
 @export_range(0.0, 1.0, 0.05) var leaf_green := 0.35
+
+## The light and the air, a file in data/moods/.
+@export var mood := &"day"
+## Small things on the ground, pieces of models/nature/small.glb, and how many
+## there are in a square of 32 tiles.
+@export var small_things: Dictionary[StringName, int] = {}
 
 @export_group("Materials")
 ## wood, stone, metal, gem, herb, fruit, meat, hide, cloth and essence.

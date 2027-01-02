@@ -26,6 +26,9 @@ Everything you add or tweak lives in this folder, one file per thing. Click a fi
 | One weapon, potion, food or ring, in every region | its file in `items/` |
 | Gathering time, tools, yields and how long things take to return | `harvest/` |
 | A region's level, colors, trees, rocks or towns | `regions/<name>/region.tres` |
+| The look of a spell: its bolts, hits and landing | `effects/themes/` |
+| Sparks, smoke, leaves, rain and other small flying things | `effects/bursts/` |
+| Light, fog and colors of the day, the cave or a region | `moods/` |
 | Names, jobs and small stories of people | `people.tres` |
 | The first and last pages of the story | `story/story.tres` |
 | The story of one region: who tells it, every step, goals and rewards | `story/chapters/` |
@@ -48,7 +51,7 @@ Everything you add or tweak lives in this folder, one file per thing. Click a fi
 | Area inside a region | the list `Areas` in `region.tres` | A name, a place from -1 to 1 within the region, a kind of land, and the creature it is known for |
 | Soldier | `factions/<side>/soldiers/` | Pick a role. Patrols and garrisons use all of them in turn |
 | Island | `regions/` | Like a region, with `Is Island` on and a settlement with `Has Harbor`, so ferries go there |
-| Spell | `abilities/` | Pick an effect and the level it is learned at |
+| Spell | `abilities/` | Pick an effect, the level it is learned at, a `Theme` for its look and a `Move` for the hero |
 | Quest | `quests/tasks/` | Leave `Regions` empty for everywhere. `{target}` becomes the name of what is asked for |
 | Shop or workplace | `stations/` | Then name its id in the items it sells or makes |
 | Something to gather | `harvest/` | It gives an item type, so add that first |
@@ -60,12 +63,13 @@ Everything you add or tweak lives in this folder, one file per thing. Click a fi
 - Stations: general, weapons, armor, smith, workbench, jeweler, alchemist, cook
 - Roles: fighter, fast, tank, caster, swarm, calm, shy, boss, captain
 - Boss attacks: slam, nova, volley, charge, summon
-- Pictures of items: the files in `art/items/`, set as `Shape`. Set `Icon` to use any other picture instead
+- Models of items: the files in `models/items/`, set as `Shape`. Their pictures are taken by the game. Set `Icon` to use any other picture instead
 - Look of the UI: copy a file in `ui_skins/`, give it a new `id` and name, and change its colors. It appears in the Esc menu on its own
 - Pictures on abilities: the files in `art/abilities/`, set as `Glyph` in the ability file
-- Pictures of creatures: the files in `art/creatures/`, set as `Look` in the mob file. `Color` paints it
-- Trees and resources: the files in `art/nature/`, set as `Tree` in a region or `Look` in `data/harvest/`
-- How the drawings work, and how to add one: `art/README.md`
+- Models of creatures: the files in `models/creatures/`, set as `Look` in the mob file. `Color` paints it
+- Trees and resources: the files in `models/nature/`, set as `Tree` in a region or `Look` in `data/harvest/`
+- Movements of the hero, for `Move` of a weapon or ability: the actions in `models/people/human.glb`, such as slash, stab, chop, smash, shoot, throw, cast, raise, leap, slam and spin
+- How the models are made, and how to add one: `models/README.md`. Pictures on abilities and frames: `art/README.md`
 - Shapes of the frames, orbs and ornaments: `ui/style/ui_art.gd`
 
 ## Still in code

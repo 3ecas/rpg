@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_rxe2u")
+theme = &"frost"
+move = &"cast"
 glyph = &"shard"
 effect = 3
 unlock_level = 5

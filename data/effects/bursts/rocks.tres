@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://effects/burst_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rocks"
+shape = 3
+count = 16
+seconds = 0.8
+size = 0.24
+speed_min = 2.5
+speed_max = 5.5
+spread = 45.0
+fall = 13.0
+spins = true
+width = Vector3(0.8, 0.05, 0.8)

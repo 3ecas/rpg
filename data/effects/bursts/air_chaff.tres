@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://effects/burst_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"air_chaff"
+shape = 5
+count = 34
+seconds = 6.0
+goes_on = true
+own_color = Color(0.95, 0.78, 0.35, 1)
+size = 0.09
+end_size = 0.09
+direction = Vector3(1, -0.25, 0.1)
+spread = 18.0
+speed_min = 0.9
+speed_max = 1.9
+fall = 0.05
+spins = true
+width = Vector3(14, 3, 10)

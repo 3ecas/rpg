@@ -28,9 +28,7 @@ func _draw() -> void:
 	draw_circle(at, 24.0, UiStyle.skin.slot)
 	draw_circle(at, 22.0, (Factions.color_of(_player.faction) if _player.faction != &"" else UiStyle.skin.level_bright).darkened(0.55))
 	# The head of the hero.
-	var hero := PersonArt.hero(_player)
-	var unit := hero.get_width() / PersonArt.SIZE.x
-	draw_texture_rect_region(hero, Rect2(at - Vector2(18, 17), Vector2(36, 34)), Rect2(Vector2(11, 0) * unit, Vector2(42, 39.7) * unit))
+	draw_texture_rect(Photos.person(PersonLook.of_hero(_player)), Rect2(at - Vector2(21, 22), Vector2(42, 42)), false)
 	var ring := UiArt.texture(&"small_ring")
 	draw_texture(ring, at - ring.get_size() / 2.0)
 	var side := Factions.find(_player.faction)

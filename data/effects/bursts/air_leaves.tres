@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://effects/burst_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"air_leaves"
+shape = 5
+count = 26
+seconds = 7.0
+goes_on = true
+own_color = Color(0.45, 0.58, 0.22, 1)
+size = 0.13
+end_size = 0.13
+direction = Vector3(1, -0.5, 0.3)
+spread = 25.0
+speed_min = 0.5
+speed_max = 1.1
+fall = 0.08
+spins = true
+width = Vector3(14, 3, 10)

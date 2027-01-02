@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_inru7")
+theme = &"earth"
+move = &"slam"
 glyph = &"slam"
 effect = 4
 unlock_level = 7

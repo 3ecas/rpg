@@ -10,6 +10,10 @@ extends Resource
 @export var is_shop := false
 ## The word on the button of a place to make things, such as "Forge".
 @export var action := "Make"
+## What rises from it all the time, a file in data/effects/bursts/, and where
+## on its model, in meters.
+@export var burst: StringName
+@export var burst_at := Vector3.ZERO
 ## Place around the plaza. Lower comes first.
 @export var order := 0
 

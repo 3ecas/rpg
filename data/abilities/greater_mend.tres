@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_klkwg")
+theme = &"light"
+move = &"raise"
 glyph = &"heart"
 effect = 8
 unlock_level = 34

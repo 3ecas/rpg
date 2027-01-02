@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_owagr")
+theme = &"knife"
+move = &"throw"
 glyph = &"knives"
 effect = 3
 unlock_level = 13

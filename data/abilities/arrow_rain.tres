@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_4ie5i")
+theme = &"arrow"
+move = &"shoot"
 glyph = &"arrows"
 effect = 6
 unlock_level = 31

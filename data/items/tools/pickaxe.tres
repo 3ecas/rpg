@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_2tonl")
+move = &"smash"
 damage = 0.7
 spell_power = 0.0
 tool = 2

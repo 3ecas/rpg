@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://effects/burst_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"flames"
+shape = 1
+count = 26
+seconds = 0.75
+own_color = Color(1, 0.45, 0.1, 1)
+brightness = 2.2
+size = 0.75
+speed_min = 1.0
+speed_max = 3.4
+spread = 50.0
+fall = -2.0
+slows = 1.5
+width = Vector3(0.6, 0.1, 0.6)

@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_x0b8x")
+theme = &"earth"
+move = &"raise"
 glyph = &"ward"
 effect = 9
 unlock_level = 9

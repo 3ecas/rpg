@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Mood" format=3]
+
+[ext_resource type="Script" path="res://stage/mood.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/bursts/air_leaves.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"deepwood"
+sun_color = Color(0.9, 1, 0.72, 1)
+sun_energy = 1.0
+sun_height = 62.0
+shade_color = Color(0.45, 0.65, 0.62, 1)
+shade_energy = 0.56
+haze_color = Color(0.4, 0.58, 0.48, 1)
+haze = 0.008
+floats = ExtResource("2")

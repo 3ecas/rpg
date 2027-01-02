@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+effect = 13
+theme = &"fire"
+move = &"raise"
+glyph = &"feathers"
+unlock_level = 36
+power = 0.8
+count = 6
+radius = 38.0
+seconds = 10.0
+burn = 0.4
+id = &"phoenix_feathers"
+display_name = "Phoenix Feathers"
+description = "Six burning feathers fly around you for ten seconds."
+shape = &"phoenix_feathers"
+color = Color(1, 0.6, 0.2, 1)
+cooldown = 20.0

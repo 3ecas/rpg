@@ -35,7 +35,9 @@ func _draw() -> void:
 	if way.length() < NEAR:
 		return
 	var direction := way.normalized()
-	var at := _player.get_global_transform_with_canvas().origin + direction * RADIUS
+	var from := Stage.current.screen_point(_player.global_position, 0.8)
+	direction = (Stage.current.screen_point(_player.global_position + direction * 48.0, 0.8) - from).normalized()
+	var at := from + direction * RADIUS
 	var side := direction.orthogonal()
 	var shape := PackedVector2Array([at + direction * 13.0, at - direction * 8.0 + side * 9.0, at - direction * 3.0, at - direction * 8.0 - side * 9.0])
 	draw_colored_polygon(shape, COLOR)

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_8gos0")
+move = &"stab"
 damage = 0.62
 reach = 21.0
 arc_degrees = 80.0

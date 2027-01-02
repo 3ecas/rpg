@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://effects/burst_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"blood"
+shape = 1
+count = 10
+seconds = 0.35
+brightness = 1.5
+size = 0.3
+speed_min = 1.5
+speed_max = 4.0
+spread = 70.0
+fall = 8.0

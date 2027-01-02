@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_a0172")
+move = &"smash"
 damage = 2.1
 reach = 27.0
 arc_degrees = 90.0

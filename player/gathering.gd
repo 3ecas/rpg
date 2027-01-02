@@ -9,7 +9,10 @@ const REACH := 18.0
 const ENEMY_DISTANCE := 60.0
 const CHOP_SECONDS := 0.5
 const HINT_PAUSE_MS := 1000
-const BAR := Rect2(-14, -17, 28, 4)
+## Above the head, in meters.
+const BAR_HEIGHT := 1.85
+const BAR_WIDE := 84.0
+const CROWN_STEP := 0.6
 
 var target: Harvestable
 ## The axe or pickaxe in use. Plants need none.
@@ -20,11 +23,12 @@ var _elapsed := 0.0
 var _needed := 1.0
 var _hovered: Harvestable
 var _last_hint := -HINT_PAUSE_MS
+var _bar := WorldBar.create(BAR_HEIGHT, BAR_WIDE, Color(1.0, 0.8, 0.3))
 
 
 func _init(player: Player) -> void:
 	_player = player
-	z_index = 10
+	add_child(_bar)
 
 
 func is_active() -> bool:
@@ -50,7 +54,9 @@ func click(point: Vector2) -> bool:
 	if found == null or _enemy_is_close():
 		return false
 	if not _in_reach(found):
-		_hint("Move closer")
+		# High in the crown it may well have been meant for something behind it.
+		if found == _standing_at(point):
+			_hint("Move closer")
 		return false
 	var best := _player.state.best_tool(found.data.tool)
 	if best == null and found.data.tool != ItemData.Tool.NONE:
@@ -62,13 +68,17 @@ func click(point: Vector2) -> bool:
 		tool = best
 		_elapsed = 0.0
 		_needed = found.data.seconds / (best.tool_power if best != null else 1.0)
+		_player.view.take_tool(best)
 	return true
 
 
 func work(delta: float) -> void:
+	var beats := int(_elapsed / CHOP_SECONDS)
 	_elapsed += delta
-	target.shake(maxf(cos(_elapsed / CHOP_SECONDS * TAU), 0.0))
-	queue_redraw()
+	if int(_elapsed / CHOP_SECONDS) > beats:
+		target.chip(_player.global_position)
+	target.shake(maxf(cos(_elapsed / CHOP_SECONDS * TAU), 0.0), _player.global_position)
+	_bar.show_share(_elapsed / _needed)
 	if _elapsed >= _needed:
 		var done := target
 		cancel()
@@ -77,6 +87,7 @@ func work(delta: float) -> void:
 			count *= 2
 		_player.state.add_item(done.data.drop, count)
 		_player.gathered.emit(done.data.drop, count)
+		Effects.burst(&"motes", _player.global_position, 1.0, done.data.drop.color.lightened(0.3))
 		FloatingText.spawn(_player, "+%d %s" % [count, done.data.drop.display_name],
 				done.data.drop.color.lightened(0.3))
 
@@ -84,16 +95,25 @@ func work(delta: float) -> void:
 func cancel() -> void:
 	if target != null:
 		target.shake(0.0)
-	target = null
-	queue_redraw()
+	if target != null:
+		target = null
+		_player.view.take_tool(null)
+	_bar.show_share(0.0, false)
 
 
-## How far the tool is turned away from the target during a chop.
-func chop_angle() -> float:
-	return -0.5 + 0.7 * cos(_elapsed / CHOP_SECONDS * TAU)
-
-
+## The one that stands at this point, or a tree that is seen in front of it.
 func _resource_at(point: Vector2) -> Harvestable:
+	var found := _standing_at(point)
+	var high := CROWN_STEP
+	while found == null and high <= Harvestable.TREE_HEIGHT:
+		found = _standing_at(Stage.current.under(point, high))
+		if found != null and not found.is_tree():
+			found = null
+		high += CROWN_STEP
+	return found
+
+
+func _standing_at(point: Vector2) -> Harvestable:
 	var query := PhysicsPointQueryParameters2D.new()
 	query.position = point
 	query.collision_mask = Player.WORLD_MASK | Harvestable.PLANT_MASK
@@ -119,12 +139,3 @@ func _hint(text: String) -> void:
 	if Time.get_ticks_msec() - _last_hint >= HINT_PAUSE_MS:
 		_last_hint = Time.get_ticks_msec()
 		FloatingText.spawn(_player, text, Color(0.85, 0.85, 0.85))
-
-
-func _draw() -> void:
-	if target == null:
-		return
-	draw_rect(BAR.grow(1.0), Color(0, 0, 0, 0.8))
-	var filled := BAR
-	filled.size.x *= clampf(_elapsed / _needed, 0.0, 1.0)
-	draw_rect(filled, Color(1.0, 0.8, 0.3))

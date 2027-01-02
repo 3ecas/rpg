@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_26x84")
+theme = &"meteor"
+move = &"raise"
 glyph = &"meteor"
 effect = 5
 unlock_level = 18

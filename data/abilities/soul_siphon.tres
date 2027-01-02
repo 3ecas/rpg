@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+effect = 17
+theme = &"shadow"
+move = &"cast"
+glyph = &"siphon"
+unlock_level = 10
+power = 1.7
+spread = 40.0
+distance = 130.0
+id = &"soul_siphon"
+display_name = "Soul Siphon"
+description = "Tear the life out of one enemy. Two fifths of it become yours."
+shape = &"soul_siphon"
+color = Color(0.85, 0.25, 0.4, 1)
+cooldown = 7.0

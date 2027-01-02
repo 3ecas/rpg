@@ -1,6 +1,6 @@
 # RPG
 
-Top-down RPG in Godot 4.7, drawn in smooth vector shapes. One big world, no loading screens.
+Top-down RPG in Godot 4.7, in 3D, with models made in Blender. One big world, no loading screens.
 
 Keys: WASD move, LMB RMB Q E fight, 1 to 4 food, potions and snares, G call your companions, F use or talk, Tab character, M map, P journal, O encyclopedia, Esc menu and saving.
 
@@ -11,7 +11,12 @@ Keys: WASD move, LMB RMB Q E fight, 1 to 4 food, potions and snares, G call your
 | `data/` | Balance, the shape of the world, the two factions, regions, creatures, items, abilities, quests, shops and gathering |
 | `progression/` | How everything grows with level, and the rarities |
 | `player/` | Movement, fighting, casting, gathering, experience, and the bag, gear and bar |
-| `abilities/` | What an ability is, and the bolts and blasts they make |
+| `abilities/` | What an ability is, and the bolts, blasts, charges, vortexes and fields they make |
+| `models/` | Every 3D model, and the [Blender scripts](models/README.md) that make them |
+| `figures/` | People and creatures in the world: their colors, gear and movements |
+| `effects/` | Everything that glows, flies or explodes |
+| `stage/` | The 3D scene: camera, light, fog and colors. The rules of the game stay on a flat plane below it |
+| `art/` | The pictures on abilities and window frames |
 | `enemies/` | Behavior, boss attacks and loot |
 | `companions/` | Caught creatures: who you have, their levels, and how they walk and fight with you |
 | `items/` | What an item is. `types/` has one script per sort of item |

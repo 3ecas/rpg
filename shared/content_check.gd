@@ -4,6 +4,7 @@ class_name ContentCheck
 ## in the Debugger panel, each with the file to look at.
 
 static var _problems: Array[String] = []
+static var _moves: PackedStringArray
 
 
 static func report() -> void:
@@ -13,6 +14,7 @@ static func report() -> void:
 
 static func find_problems() -> Array[String]:
 	_problems = []
+	_read_moves()
 	_check_items()
 	_check_legendaries()
 	_check_regions()
@@ -21,6 +23,7 @@ static func find_problems() -> Array[String]:
 	_check_ids(Spells.FOLDER)
 	_check_ids(UiStyle.FOLDER)
 	for ability in Spells.all():
+		_check_look(ability)
 		_need(ability.icon != null or VectorArt.has("abilities/%s" % ability.glyph), ability, "there is no picture art/abilities/%s.svg and no icon" % ability.glyph)
 	_check_ids("res://data/stations")
 	_check_codex()
@@ -31,7 +34,9 @@ static func _check_items() -> void:
 	_check_ids(Items.FOLDER)
 	for type in Items.types():
 		_need(type.description != "", type, "the description is empty")
-		_need(type.icon != null or VectorArt.has("items/%s" % type.shape), type, "there is no picture art/items/%s.svg and no icon" % type.shape)
+		_need(Models.has("items/%s" % type.shape), type, "there is no model models/items/%s.glb" % type.shape)
+		if type is WeaponType:
+			_need(type.move in _moves, type, "the hero has no movement \"%s\"" % type.move)
 		for shop in type.sold_at:
 			var station := StationTypes.find(shop)
 			_need(station != null and station.is_shop, type, "there is no shop \"%s\"" % shop)
@@ -66,9 +71,10 @@ static func _check_regions() -> void:
 		for area in region.areas:
 			_need(area.mob == &"" or area.mob_data() != null, region, "there is no mob \"%s\" for the area %s" % [area.mob, area.title])
 		_need(region.levels.x <= region.levels.y, region, "the first level is above the last")
-		_need(VectorArt.has("nature/%s" % region.tree), region, "there is no picture art/nature/%s.svg" % region.tree)
+		_need(Models.has("nature/%s" % region.tree), region, "there is no model models/nature/%s.glb" % region.tree)
+		_need(Mood.has(region.mood), region, "there is no mood \"%s\" in data/moods" % region.mood)
 		for creature: EnemyData in region.mobs + region.animals + [region.boss]:
-			_need(VectorArt.has("creatures/%s" % creature.look), creature, "there is no picture art/creatures/%s.svg" % creature.look)
+			_check_creature(creature)
 		_need(not region.settlements.is_empty(), region, "there are no settlements")
 		_need(not region.mobs.is_empty(), region, "the folder mobs is empty")
 		_need(not region.animals.is_empty(), region, "the folder animals is empty")
@@ -93,6 +99,7 @@ static func _check_factions() -> void:
 	for faction in Factions.all():
 		_need(not faction.soldiers.is_empty(), faction, "the folder soldiers is empty")
 		for soldier: EnemyData in faction.soldiers + [faction.commander]:
+			_check_creature(soldier)
 			_need(soldier.role != null, soldier, "the role is empty")
 			for material in soldier.loot:
 				_need(Items.find_type(material) != null, soldier, "there is no item type \"%s\" to drop" % material)
@@ -134,6 +141,24 @@ static func _check_codex() -> void:
 	for article: CodexArticle in Content.load_all(CodexArticle.FOLDER):
 		_need(article.text != "", article, "the text is empty")
 		_need(article.known_after == &"" or QuestBook.find(article.known_after) != null, article, "there is no quest \"%s\"" % article.known_after)
+
+
+## The movements of the hero.
+static func _read_moves() -> void:
+	var hero := Models.make(PersonFigure.MODEL)
+	var player: AnimationPlayer = hero.find_children("*", "AnimationPlayer", true, false)[0]
+	_moves = player.get_animation_list()
+	hero.free()
+
+
+static func _check_look(ability: AbilityData) -> void:
+	_need(EffectTheme.has(ability.theme), ability, "there is no effect theme \"%s\"" % ability.theme)
+	_need(ability.move in _moves, ability, "the hero has no movement \"%s\"" % ability.move)
+
+
+static func _check_creature(creature: EnemyData) -> void:
+	_need(Models.has("creatures/%s" % creature.look), creature, "there is no model models/creatures/%s.glb" % creature.look)
+	_need(EffectTheme.has(creature.theme), creature, "there is no effect theme \"%s\"" % creature.theme)
 
 
 static func _check_ids(folder: String) -> void:

@@ -138,3 +138,11 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The Hollow Harvest"
 story_text = "Half the crown's grain has turned to dust in the fields. The farmers speak of a reeve who died years ago and still walks his rounds. He carries a shard where his heart was. Take it from him."
+mood = &"golden"
+small_things = Dictionary[StringName, int]({
+&"tuft": 330,
+&"flower": 22,
+&"pebbles": 10,
+&"stump": 1,
+&"reeds": 10
+})

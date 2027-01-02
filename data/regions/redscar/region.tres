@@ -139,3 +139,11 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The Broken Mine"
 story_text = "The deepest shaft in Rustgate broke into something hollow. Gorrak was our foreman. He came back up twice as tall, with the sixth shard in his fist. He knows our tunnels. You are the only one not afraid of them."
+mood = &"desert"
+small_things = Dictionary[StringName, int]({
+&"tuft": 60,
+&"cactus": 16,
+&"pebbles": 34,
+&"bones": 5,
+&"spike": 4
+})

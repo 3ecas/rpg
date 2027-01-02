@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://effects/burst_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"star"
+shape = 4
+count = 20
+seconds = 0.7
+brightness = 2.6
+size = 0.16
+speed_min = 2.5
+speed_max = 6.0
+spread = 80.0
+fall = 6.0
+spins = true

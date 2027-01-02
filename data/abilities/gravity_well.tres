@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://abilities/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+effect = 14
+theme = &"void"
+move = &"raise"
+glyph = &"well"
+unlock_level = 16
+power = 0.4
+radius = 75.0
+distance = 170.0
+seconds = 2.5
+id = &"gravity_well"
+display_name = "Gravity Well"
+description = "Drags everything around the mouse into one place."
+shape = &"gravity_well"
+color = Color(0.6, 0.4, 1, 1)
+cooldown = 13.0

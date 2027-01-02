@@ -13,9 +13,13 @@ extends Resource
 @export var order := 0
 
 @export_group("Looks")
-## A picture in art/creatures/.
+## A model in models/creatures/, and a picture in art/creatures/.
 @export var look := &"slime"
 @export var color := Color.WHITE
+## Gems, eyes and other small bright parts. Leave it clear for the usual amber.
+@export var accent := Color.TRANSPARENT
+## How its shots look, a file in data/effects/themes/.
+@export var theme := &"magic"
 
 @export_group("Loot")
 ## Materials of the region it can drop, such as "hide" or "essence".

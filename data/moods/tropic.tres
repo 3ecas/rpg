@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Mood" format=3]
+
+[ext_resource type="Script" path="res://stage/mood.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/bursts/air_pollen.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"tropic"
+sun_color = Color(1, 0.96, 0.86, 1)
+sun_energy = 1.5
+sun_height = 60.0
+shade_color = Color(0.55, 0.78, 0.95, 1)
+shade_energy = 0.7
+haze_color = Color(0.6, 0.88, 0.95, 1)
+haze = 0.003
+colors = 1.2
+floats = ExtResource("2")

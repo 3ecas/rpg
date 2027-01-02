@@ -10,7 +10,7 @@ const COARSE := 3
 
 ## One pixel for each spot. It needs the material to look like a map.
 var texture: ImageTexture
-var material := GroundPicture.paint_for_map()
+var material := ShaderMaterial.new()
 ## The land of each region in white, to color on the map.
 var lands: Array[ImageTexture] = []
 
@@ -22,6 +22,7 @@ var _task := -1
 
 func _init(map: WorldMap) -> void:
 	_map = map
+	material.shader = preload("res://ui/map/map_ground.gdshader")
 	_task = WorkerThreadPool.add_task(_paint)
 
 
@@ -37,6 +38,7 @@ func finish() -> void:
 		WorkerThreadPool.wait_for_task_completion(_task)
 		_task = -1
 		texture = ImageTexture.create_from_image(_image)
+		material.set_shader_parameter(&"tiles", texture)
 		for image in _land_images:
 			lands.append(ImageTexture.create_from_image(image))
 		_land_images.clear()
@@ -59,7 +61,7 @@ func _paint() -> void:
 			var color := Ground.color(area, kind)
 			if Ground.is_open(kind) and _map.forest(at.x, at.y) * area.trees > 0.42:
 				color = area.tint(area.region.grass_dark).darkened(0.2)
-			_image.set_pixel(x, y, GroundPicture.encode(color, kind))
+			_image.set_pixel(x, y, GroundTiles.encode(color, kind))
 			if x % COARSE == 0 and y % COARSE == 0 and found.y != Ground.WATER:
 				@warning_ignore("integer_division")
 				_land_images[area.region.tier].set_pixel(x / COARSE, y / COARSE, Color.WHITE)

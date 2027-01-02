@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Mood" format=3]
+
+[ext_resource type="Script" path="res://stage/mood.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/bursts/air_dust.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"grey"
+sun_color = Color(0.95, 0.95, 1, 1)
+sun_energy = 1.05
+sun_height = 46.0
+shade_color = Color(0.58, 0.64, 0.8, 1)
+shade_energy = 0.6
+haze_color = Color(0.66, 0.7, 0.78, 1)
+haze = 0.008
+colors = 0.98
+floats = ExtResource("2")

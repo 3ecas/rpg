@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_rpc71")
+theme = &"light"
+move = &"throw"
 glyph = &"lance"
 effect = 3
 unlock_level = 28

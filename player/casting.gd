@@ -1,29 +1,28 @@
 class_name Casting
-extends Node2D
+extends Node
 ## Carries out the abilities. The numbers are in data/abilities/.
 
-const LIGHTNING_TIME := 0.2
+const LEAP_SECONDS := 0.42
+const RUSH_SPEED := 420.0
 
 var _player: Player
-var _lightning := PackedVector2Array()
-var _lightning_color := Color.WHITE
-var _lightning_left := 0.0
 
 
 func _init(player: Player) -> void:
 	_player = player
-	top_level = true
-	z_index = 9
-
-
-func _process(delta: float) -> void:
-	if _lightning_left > 0.0:
-		_lightning_left -= delta
-		queue_redraw()
 
 
 ## Returns false if nothing happened, so there is no cooldown.
 func cast(ability: AbilityData, move: Vector2, aim: Vector2, mouse: Vector2) -> bool:
+	if not _carry_out(ability, move, aim, mouse):
+		return false
+	# A whirlwind is a blow with the weapon, and shows itself.
+	if ability.effect != AbilityData.Effect.WHIRLWIND:
+		_player.view.cast(ability, move.normalized() if ability.effect == AbilityData.Effect.DASH and move != Vector2.ZERO else aim)
+	return true
+
+
+func _carry_out(ability: AbilityData, move: Vector2, aim: Vector2, mouse: Vector2) -> bool:
 	var damage := roundi(ability.power * _player.spell_damage())
 	match ability.effect:
 		AbilityData.Effect.DASH:
@@ -35,7 +34,7 @@ func cast(ability: AbilityData, move: Vector2, aim: Vector2, mouse: Vector2) -> 
 		AbilityData.Effect.BOLT:
 			for i in ability.count:
 				var turn := deg_to_rad((i - (ability.count - 1) / 2.0) * ability.spread)
-				shoot(aim.rotated(turn), damage, ability.distance, ability.color, ability)
+				shoot(aim.rotated(turn), damage, ability.distance, ability.color, ability, ability.theme)
 		AbilityData.Effect.NOVA:
 			_blast(_player.global_position, ability, damage, 0.05)
 		AbilityData.Effect.BLAST:
@@ -54,19 +53,43 @@ func cast(ability: AbilityData, move: Vector2, aim: Vector2, mouse: Vector2) -> 
 				_player.said.emit("You are already at full health.")
 				return false
 			_player.heal(roundi(_player.max_health * ability.power))
+			Effects.wave(_player.global_position, 26.0, ability.color)
 		AbilityData.Effect.WARD:
 			_player.ward(roundi(_player.max_health * ability.power), ability.seconds)
+			Effects.wave(_player.global_position, 26.0, ability.color)
+			Effects.pillar(_player.global_position, 0.8, 2.6, ability.color, 0.6)
 		AbilityData.Effect.EMPOWER:
 			_player.empower(ability.power * 100.0, ability.seconds)
+			Effects.wave(_player.global_position, 60.0, ability.color, 0.6)
+			Effects.burst(&"flames", _player.global_position, 0.3, ability.color)
+			Effects.shake(_player.global_position, 0.25)
+		AbilityData.Effect.LEAP:
+			var way := mouse - _player.global_position
+			_player.dash(way.normalized(), LEAP_SECONDS, minf(way.length(), ability.distance) / LEAP_SECONDS)
+			_charge(ability, damage, true)
+		AbilityData.Effect.RUSH:
+			_player.dash(aim, ability.distance / RUSH_SPEED, RUSH_SPEED)
+			_charge(ability, damage, false)
+		AbilityData.Effect.ORBIT:
+			_last(Orbit.new(), _player.global_position, ability, damage)
+		AbilityData.Effect.VORTEX:
+			_last(Vortex.new(), _in_range(mouse, ability.distance), ability, damage)
+		AbilityData.Effect.FIELD:
+			_last(Field.new(), _player.global_position if ability.helps else _in_range(mouse, ability.distance), ability, damage)
+		AbilityData.Effect.BEAM:
+			_beam(ability, damage, aim)
+		AbilityData.Effect.DRAIN:
+			return _drain(ability, damage, mouse)
 	return true
 
 
-func shoot(direction: Vector2, damage: int, distance: float, color: Color, ability: AbilityData = null) -> void:
+func shoot(direction: Vector2, damage: int, distance: float, color: Color, ability: AbilityData = null, theme := &"magic") -> void:
 	var shot := Projectile.new()
 	shot.direction = direction
 	shot.damage = _player.roll_critical(damage)
 	shot.distance = distance
 	shot.color = color
+	shot.theme = theme
 	shot.position = _player.position + direction * 8.0
 	if ability != null:
 		shot.pierces = ability.pierces
@@ -85,6 +108,7 @@ func _blast(at: Vector2, ability: AbilityData, damage: int, delay: float) -> voi
 	blast.delay = delay
 	blast.damage = _player.roll_critical(damage)
 	blast.color = ability.color
+	blast.theme = ability.theme
 	blast.slow_seconds = ability.slow_seconds
 	blast.burn = roundi(ability.burn * _player.spell_damage())
 	_player.get_parent().add_child(blast)
@@ -102,7 +126,69 @@ func _blink(to: Vector2) -> bool:
 	if not _player.can_reach(to) or PhysicsServer2D.body_test_motion(_player.get_rid(), free):
 		_player.said.emit("Something is in the way.")
 		return false
+	Effects.burst(&"star", _player.global_position, 0.8, Color(0.8, 0.5, 1.0))
+	Effects.pillar(_player.global_position, 0.6, 3.0, Color(0.8, 0.5, 1.0), 0.4)
 	_player.global_position += way
+	Effects.burst(&"star", to, 0.8, Color(0.8, 0.5, 1.0))
+	Effects.wave(to, 24.0, Color(0.8, 0.5, 1.0))
+	Effects.pillar(to, 0.6, 3.0, Color(0.8, 0.5, 1.0), 0.4)
+	return true
+
+
+func _charge(ability: AbilityData, damage: int, lands: bool) -> void:
+	var charge := Charge.new()
+	charge.player = _player
+	charge.ability = ability
+	charge.damage = damage
+	charge.lands = lands
+	charge.position = _player.position
+	_player.get_parent().add_child(charge)
+
+
+func _last(thing: Lasting, at: Vector2, ability: AbilityData, damage: int) -> void:
+	thing.prepare(_player, ability, damage)
+	thing.position = at
+	_player.get_parent().add_child(thing)
+
+
+## A ray that goes through everything up to the next wall.
+func _beam(ability: AbilityData, damage: int, aim: Vector2) -> void:
+	var from := _player.global_position
+	var to := from + aim * ability.distance
+	var wall := _player.get_world_2d().direct_space_state.intersect_ray(PhysicsRayQueryParameters2D.create(from, to, Player.WORLD_MASK))
+	if not wall.is_empty():
+		to = wall.position
+	for target: Node2D in get_tree().get_nodes_in_group("hittable"):
+		var nearest := Geometry2D.get_closest_point_to_segment(target.global_position, from, to)
+		if nearest.distance_to(target.global_position) < ability.radius + target.radius:
+			target.take_hit(_player.roll_critical(damage), aim, null)
+			if target is Enemy:
+				target.afflict(ability.slow_seconds, roundi(ability.burn * _player.spell_damage()))
+			Effects.burst(EffectTheme.find(ability.theme).hit, target.global_position, 0.7, ability.color)
+	Effects.ray(from + aim * 8.0, to, ability.radius, ability.color, 0.45)
+	Effects.ray(from + aim * 8.0, to, ability.radius * 0.4, Color.WHITE, 0.3)
+	Effects.burst(EffectTheme.find(ability.theme).land, to, 0.7, ability.color, 1.4)
+	Effects.flash(from + aim * 20.0, ability.color, 5.0, 8.0, 0.4)
+	Effects.shake(from, 0.3)
+
+
+## Takes health from the ones closest to the mouse, and gives a part of it back.
+func _drain(ability: AbilityData, damage: int, mouse: Vector2) -> bool:
+	var from := _player.global_position
+	var near := get_tree().get_nodes_in_group("hittable").filter(func(node: Node) -> bool:
+		return node is Enemy and node.global_position.distance_to(from) < ability.distance and _player.can_reach(node.global_position))
+	if near.is_empty():
+		_player.said.emit("Nothing close enough.")
+		return false
+	near.sort_custom(func(a: Enemy, b: Enemy) -> bool: return a.global_position.distance_to(mouse) < b.global_position.distance_to(mouse))
+	var taken := 0
+	for enemy: Enemy in near.slice(0, ability.count):
+		var before := enemy.health
+		Effects.lightning(PackedVector2Array([enemy.global_position, from]), ability.color)
+		Effects.burst(&"gather_in", enemy.global_position, 0.8, ability.color, 1.3)
+		enemy.take_hit(_player.roll_critical(damage), Vector2.ZERO, null)
+		taken += before - maxi(enemy.health, 0)
+	_player.heal(maxi(roundi(taken * ability.spread / 100.0), 1))
 	return true
 
 
@@ -131,9 +217,7 @@ func _chain(ability: AbilityData, damage: int, mouse: Vector2) -> bool:
 		return false
 	for target in hit:
 		target.take_hit(_player.roll_critical(damage), Vector2.ZERO, null)
-	_lightning = points
-	_lightning_color = ability.color
-	_lightning_left = LIGHTNING_TIME
+	Effects.lightning(points, ability.color)
 	return true
 
 
@@ -148,17 +232,4 @@ func strike_around(from: Enemy, count: int, distance: float, damage: int) -> voi
 		points.append(other.global_position)
 		other.take_hit(damage, Vector2.ZERO, null)
 	if points.size() > 1:
-		_lightning = points
-		_lightning_color = Color(0.75, 0.85, 1.0)
-		_lightning_left = LIGHTNING_TIME
-
-
-func _draw() -> void:
-	if _lightning_left <= 0.0:
-		return
-	for i in _lightning.size() - 1:
-		var jagged := PackedVector2Array([_lightning[i]])
-		for step in range(1, 4):
-			jagged.append(_lightning[i].lerp(_lightning[i + 1], step / 4.0) + Vector2(randf_range(-6, 6), randf_range(-6, 6)))
-		jagged.append(_lightning[i + 1])
-		draw_polyline(jagged, _lightning_color, 2.0)
+		Effects.lightning(points, Color(0.75, 0.85, 1.0))

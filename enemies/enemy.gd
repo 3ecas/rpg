@@ -20,6 +20,10 @@ const START_REACH := 11.0
 const STRIKE_REACH := 20.0
 const SLOWED := 0.35
 const BURN_TICKS := 4
+const HURT_COLOR := Color(0.95, 0.28, 0.25)
+const ALLY_COLOR := Color(0.35, 0.7, 1.0)
+const ELITE_COLOR := Color(1.0, 0.85, 0.3)
+const BOSS_COLOR := Color(0.95, 0.25, 0.2)
 
 static var _scene: PackedScene
 
@@ -57,8 +61,12 @@ var _hurt_by_player := false
 ## Seconds it is held in a snare.
 var _held := 0.0
 var _label: WorldLabel
-var _looks_left := false
+var _bar: WorldBar
+var _burning: CPUParticles3D
+var _chilled: CPUParticles3D
 var _boss: BossAttacks
+## The body that is seen.
+var figure: CreatureFigure
 
 
 static func create(from: EnemyData, at_level: int, at: Vector2, by: Player, lives_in: RegionData = null) -> Enemy:
@@ -85,8 +93,18 @@ func _ready() -> void:
 	circle.radius = radius
 	$CollisionShape2D.shape = circle
 	var title := "%s%s  Lv %d" % ["Elite " if is_elite else "", data.display_name, level]
-	_label = WorldLabel.create(title, CreatureArt.top(radius) + 4.0, 15 if data.is_boss else 11)
+	figure = CreatureFigure.create(data, radius)
+	figure.follow(self)
+	_label = WorldLabel.create(title, figure.tall + 0.12, 15 if data.is_boss else 11, 7.0)
 	add_child(_label)
+	_bar = WorldBar.create(figure.tall + 0.12, clampf(radius * 7.0, 34.0, 130.0), HURT_COLOR)
+	add_child(_bar)
+	if is_elite:
+		figure.stand_in(ELITE_COLOR)
+	elif is_soldier():
+		figure.stand_in(Factions.color_of(data.faction))
+	elif data.is_boss:
+		figure.stand_in(BOSS_COLOR)
 	if data.is_boss:
 		_boss = BossAttacks.new(self)
 		add_child(_boss)
@@ -134,6 +152,7 @@ func _color_label() -> void:
 	var color := Color.WHITE
 	if is_ally:
 		color = Color(0.6, 0.85, 1.0)
+		_bar.set_color(ALLY_COLOR)
 	elif data.temper != EnemyRole.Temper.HOSTILE:
 		color = Color(0.75, 0.95, 0.7)
 	elif ahead >= 5:
@@ -156,7 +175,6 @@ func _physics_process(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	_knockback = _knockback.move_toward(Vector2.ZERO, 500.0 * delta)
 	velocity = _knockback
-	queue_redraw()
 	_tick_burn(delta)
 	if health <= 0:
 		return
@@ -178,6 +196,37 @@ func _physics_process(delta: float) -> void:
 	elif is_soldier() and global_position.distance_to(_home) > 24.0:
 		velocity += global_position.direction_to(_home) * _pace()
 	move_and_slide()
+
+
+## What is seen of all this.
+func _process(_delta: float) -> void:
+	_bar.show_share(float(health) / max_health, health < max_health and figure.visible)
+	if not figure.visible:
+		return
+	if _flash > 0.0:
+		figure.flash(Color(1.0, 1.0, 1.0, 0.85))
+	elif _windup > 0.0:
+		figure.flash(Color(1.0, 0.35, 0.15, 0.4))
+	elif _slow > 0.0:
+		figure.flash(Color(0.45, 0.8, 1.0, 0.35))
+	else:
+		figure.flash(Color.TRANSPARENT)
+	_burning = _keep_burst(_burning, &"burning", _burn_ticks > 0)
+	_chilled = _keep_burst(_chilled, &"chilled", _slow > 0.0)
+	if _last_seen != Vector2.INF and _has_target() and (_windup > 0.0 or data.shoots or velocity.length_squared() < 30.0):
+		figure.face(target.global_position - global_position)
+	elif velocity.length_squared() > 30.0 and _knockback == Vector2.ZERO:
+		figure.face(velocity)
+
+
+func _keep_burst(burst: CPUParticles3D, kind: StringName, on: bool) -> CPUParticles3D:
+	if on and burst == null:
+		burst = Burst.create(BurstData.find(kind), Color.WHITE, 1.3)
+		burst.position.y = figure.tall * 0.5 / figure.scale.y
+		figure.add_child(burst)
+	if burst != null:
+		burst.emitting = on
+	return burst
 
 
 func _has_target() -> bool:
@@ -240,13 +289,13 @@ func _think(delta: float) -> void:
 		_last_seen = target.global_position
 		if data.shoots and offset.length() < data.sight * 0.75:
 			if _cooldown <= 0.0:
-				_windup = WINDUP
+				_start_attack(&"cast")
 			elif offset.length() < data.sight * 0.4:
 				velocity -= offset.normalized() * _pace() * 0.7
 			return
 		if offset.length() < radius + START_REACH:
 			if _cooldown <= 0.0:
-				_windup = WINDUP
+				_start_attack(&"attack")
 			return
 	if _last_seen != Vector2.INF:
 		if global_position.distance_to(_last_seen) < 4.0:
@@ -254,6 +303,11 @@ func _think(delta: float) -> void:
 			_going_home = true
 		else:
 			velocity += global_position.direction_to(_last_seen) * _pace()
+
+
+func _start_attack(action: StringName) -> void:
+	_windup = WINDUP
+	figure.act(action, WINDUP)
 
 
 func _attack(offset: Vector2) -> void:
@@ -264,6 +318,8 @@ func _attack(offset: Vector2) -> void:
 	_cooldown = ATTACK_COOLDOWN
 	if offset.length() < radius + STRIKE_REACH and _can_see_target():
 		target.take_damage(_damage_to_target(), level)
+		if target is Enemy:
+			Effects.burst(&"spark", target.global_position, 0.8, Color(1.0, 0.9, 0.7), 0.6)
 		if target is Player:
 			player.powers.on_struck(self, damage)
 
@@ -279,6 +335,7 @@ func shoot(direction: Vector2, strength: float) -> void:
 	shot.distance = 190.0
 	shot.damage = roundi(_damage_to_target() * strength)
 	shot.color = data.color.lightened(0.3)
+	shot.theme = data.theme
 	shot.shooter_level = level
 	shot.victim = target
 	shot.position = position + direction * radius
@@ -354,6 +411,13 @@ func take_companion_hit(amount: int, from: CompanionBody) -> void:
 func hold(seconds: float) -> void:
 	_held = seconds
 	_windup = 0.0
+	figure.stop_acting()
+
+
+## Drags it along, unless it is too heavy.
+func pull(way: Vector2) -> void:
+	if not data.is_boss:
+		_knockback = way
 
 
 ## It leaves the wild without loot, but it was a fight to learn from.
@@ -362,6 +426,7 @@ func leave_caught() -> void:
 	_learn()
 	player.killed.emit(data)
 	died.emit()
+	figure.vanish(Color(0.55, 1.0, 0.75))
 	queue_free()
 
 
@@ -414,10 +479,18 @@ func _lose(amount: int, color: Color) -> void:
 	health -= amount
 	_flash = 0.12
 	FloatingText.spawn(self, str(amount), color)
+	Effects.burst(&"spark", global_position, figure.tall * 0.55, Color(1.0, 0.92, 0.75), 0.7)
+	Effects.burst(&"blood", global_position, figure.tall * 0.5, data.color.darkened(0.2), 0.6)
+	figure.flinch()
 	if health <= 0:
 		if player != null and _hurt_by_player:
 			_reward()
 		died.emit()
+		if data.is_boss:
+			Effects.pillar(global_position, 2.0, 10.0, data.color.lightened(0.3), 1.6)
+			Effects.wave(global_position, 130.0, data.color.lightened(0.3), 1.0)
+			Effects.shake(global_position, 1.0)
+		figure.die()
 		queue_free()
 
 
@@ -433,25 +506,3 @@ func _learn() -> void:
 	var share := clampf(1.0 - behind * 0.15, 0.1, 1.0)
 	var bonus := Scaling.BALANCE.elite_strength if is_elite else 1.0
 	player.gain_experience(maxi(roundi(Scaling.mob_experience(level) * data.experience * bonus * share * player.home_bonus), 1))
-
-
-func _draw() -> void:
-	var tint := Color.WHITE
-	if _flash > 0.0:
-		tint = Color(3.0, 3.0, 3.0)
-	elif _windup > 0.0:
-		tint = Color(1.7, 0.75, 0.55)
-	elif _slow > 0.0:
-		tint = Color(0.65, 0.95, 1.5)
-	var ring := Color.TRANSPARENT
-	if is_elite:
-		ring = Color(1.0, 0.85, 0.3)
-	elif is_soldier():
-		ring = Factions.color_of(data.faction)
-	elif data.is_boss:
-		ring = Color(0.95, 0.25, 0.2)
-	if absf(velocity.x) > 6.0:
-		_looks_left = velocity.x < 0.0
-	CreatureArt.draw(self, data, radius, ring, tint, _looks_left, CreatureArt.step_of(velocity, get_instance_id() % 7))
-	if health < max_health:
-		CreatureArt.draw_health(self, radius, float(health) / max_health, Color(0.35, 0.7, 1.0) if is_ally else Color(0.95, 0.28, 0.25))

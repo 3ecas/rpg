@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://effects/burst_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pulled"
+shape = 1
+count = 26
+seconds = 0.55
+goes_on = true
+brightness = 2.0
+size = 0.22
+speed_min = -3.6
+speed_max = -2.0
+spread = 180.0
+fall = 0.0
+width = Vector3(1.6, 0.3, 1.6)
+is_ring = true

@@ -90,7 +90,7 @@ func _show_creature(entry: CodexEntry, data: EnemyData) -> void:
 	elif home == null:
 		where = "Level 1"
 	_add_header(data.display_name, where, func(canvas: Control) -> void:
-		canvas.draw_texture_rect(VectorArt.picture("creatures/%s" % data.look, data.color), Rect2(Vector2.ZERO, canvas.size), false))
+		canvas.draw_texture_rect(Photos.creature(data), Rect2(Vector2.ZERO, canvas.size), false))
 	_add(data.description)
 	var kills: int = _player.records.kills.get(data.id, 0)
 	_add("You have defeated %d." % kills if kills > 0 else "You have not defeated one yet.", PanelStyle.GOOD_COLOR if kills > 0 else PanelStyle.DIM_COLOR)
@@ -158,8 +158,7 @@ func _show_area(area: AreaPlace) -> void:
 
 func _show_person(person: Person) -> void:
 	_add_header(person.display_name, person.role, func(canvas: Control) -> void:
-		canvas.draw_set_transform(Vector2(canvas.size.x / 2.0, canvas.size.y))
-		canvas.draw_texture_rect(PersonArt.villager(person), Rect2(-canvas.size.y / 3.0, -canvas.size.y, canvas.size.y / 1.5, canvas.size.y), false))
+		canvas.draw_texture_rect(Photos.person(PersonLook.of_person(person)), Rect2(Vector2.ZERO, canvas.size), false))
 	_add(person.description)
 	var tasks := person.quests.filter(func(quest: Quest) -> bool: return not quest.is_story)
 	if not tasks.is_empty():
@@ -220,7 +219,7 @@ func _add_header(title: String, subtitle: String, paint: Callable) -> void:
 	row.add_theme_constant_override("separation", 12)
 	add_child(row)
 	var picture := Control.new()
-	picture.custom_minimum_size = Vector2(56, 56)
+	picture.custom_minimum_size = Vector2(88, 88)
 	picture.draw.connect(paint.bind(picture))
 	row.add_child(picture)
 	var column := VBoxContainer.new()

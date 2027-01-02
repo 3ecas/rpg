@@ -7,6 +7,9 @@ signal emptied
 ## Array of [ItemData, count] pairs.
 var items: Array = []
 
+var _model: Node3D
+var _moves: AnimationPlayer
+
 
 func touched(player: Player) -> void:
 	if items.is_empty():
@@ -24,10 +27,26 @@ func touched(player: Player) -> void:
 	player.said.emit(text)
 	if items.is_empty():
 		emptied.emit()
-	queue_redraw()
+		show_state()
 
 
-func _draw() -> void:
-	VectorArt.draw_shadow(self, Vector2(0, 6), 17.0)
-	draw_texture_rect(VectorArt.picture("places/chest_open" if items.is_empty() else "places/chest", Color(0.66, 0.4, 0.2)), Rect2(-8, -9, 16, 16), false,
-			Color(0.75, 0.75, 0.75) if items.is_empty() else Color.WHITE)
+func _ready() -> void:
+	super()
+	_model = Models.make("places/chest")
+	for part: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
+		Models.tint(part, &"tint_main", Color(0.95, 0.76, 0.35))
+	_model.scale = Vector3.ONE * 1.15
+	Stage.stand_at(self, _model)
+	_moves = _model.find_children("*", "AnimationPlayer", true, false)[0]
+	show_state(true)
+
+
+## Open and dull when nothing is left inside.
+func show_state(at_once := false) -> void:
+	_moves.play(&"open" if items.is_empty() else &"idle")
+	if at_once:
+		_moves.advance(_moves.current_animation_length)
+	elif items.is_empty():
+		Effects.pillar(global_position, 0.5, 2.6, Color(1.0, 0.85, 0.4), 0.9)
+		Effects.burst(&"star", global_position, 0.6, Color(1.0, 0.85, 0.4))
+		Effects.flash(global_position, Color(1.0, 0.85, 0.5), 2.5, 4.0, 0.6)

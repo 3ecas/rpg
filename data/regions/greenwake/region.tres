@@ -136,3 +136,14 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The Waking Vale"
 story_text = "You came out of that cave alive? Then the old seal is broken. Long ago a star fell and split into shards, and every shard bent the land around it. Old Briarhide guards the first. Bring him down, and we will know if the stories are true."
+mood = &"day"
+small_things = Dictionary[StringName, int]({
+&"tuft": 230,
+&"flower": 34,
+&"fern": 16,
+&"mushroom": 6,
+&"pebbles": 12,
+&"log": 2,
+&"stump": 2,
+&"reeds": 14
+})

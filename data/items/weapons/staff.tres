@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_bkiy5")
+move = &"cast"
 damage = 1.3
 reach = 140.0
 arc_degrees = 0.0

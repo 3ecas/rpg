@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Mood" format=3]
+
+[ext_resource type="Script" path="res://stage/mood.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/bursts/air_snow.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"frost"
+sun_color = Color(0.92, 0.95, 1, 1)
+sun_energy = 1.0
+sun_height = 34.0
+shade_color = Color(0.55, 0.7, 0.98, 1)
+shade_energy = 0.66
+haze_color = Color(0.78, 0.88, 1, 1)
+haze = 0.009
+glow = 0.5
+colors = 1.05
+floats = ExtResource("2")

@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_xy2xp")
+theme = &"light"
+move = &"raise"
 glyph = &"mend"
 effect = 8
 unlock_level = 3

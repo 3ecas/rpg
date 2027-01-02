@@ -28,8 +28,6 @@ const DASH_TIME := 0.16
 const SWING_TIME := 0.18
 const WAKE_TIME := 2.2
 const WORLD_MASK := 1
-## Of the picture, in the world.
-const HEIGHT := 24.0
 ## How far a snare can be thrown, and how close to a creature the mouse has to be.
 const SNARE_REACH := 95.0
 const SNARE_AIM := 26.0
@@ -60,16 +58,19 @@ var companions := Companions.new(self)
 var records := Records.new(self)
 var powers := GearPowers.new(self)
 var hero_name := "Wanderer"
+var view := HeroView.new(self)
+## The body that is seen.
+var figure: HeroFigure:
+	get: return view.figure
 
 var _aim := Vector2.RIGHT
 var _mouse := Vector2.ZERO
 var _waking := WAKE_TIME
 var _swing := 0.0
-var _swing_arc := 0.0
-var _swing_reach := 0.0
 var _busy := 0.0
 var _dash := 0.0
 var _dash_direction := Vector2.ZERO
+var _dash_speed := DASH_SPEED
 var _haste := 0.0
 var _might := 0.0
 var _might_left := 0.0
@@ -88,6 +89,7 @@ func _ready() -> void:
 	add_child(gathering)
 	add_child(casting)
 	add_child(companions)
+	add_child(view)
 	_update_health()
 	health = max_health
 	experience.leveled_up.connect(_on_leveled_up)
@@ -98,7 +100,6 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_tick(delta)
-	queue_redraw()
 	if health <= 0 or _waking > 0.0:
 		return
 	if Input.is_action_just_pressed("toggle_companions"):
@@ -110,7 +111,7 @@ func _physics_process(delta: float) -> void:
 			gathering.work(delta)
 		return
 
-	var to_mouse := get_global_mouse_position() - global_position
+	var to_mouse := Stage.current.mouse_point() - global_position
 	_mouse = global_position + to_mouse
 	if to_mouse.length() > 1.0 and _swing <= 0.0:
 		_aim = to_mouse.normalized()
@@ -127,7 +128,7 @@ func _physics_process(delta: float) -> void:
 		_click_used = false
 
 	var move := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	velocity = _dash_direction * DASH_SPEED if _dash > 0.0 else move * speed()
+	velocity = _dash_direction * _dash_speed if _dash > 0.0 else move * speed()
 	move_and_slide()
 
 	for i in ActionBarLayout.SLOTS.size():
@@ -219,7 +220,8 @@ func _use_weapon(item: ItemData) -> bool:
 		return false
 	_busy = item.cooldown
 	if item.shoots:
-		casting.shoot(_aim, weapon_damage(item), item.reach, item.color.lightened(0.2))
+		view.shoot(item, _aim)
+		casting.shoot(_aim, weapon_damage(item), item.reach, item.color.lightened(0.2), null, &"arrow" if item.move == &"shoot" else &"magic")
 	else:
 		_melee(item, item.reach, item.arc_degrees, weapon_damage(item))
 	return true
@@ -237,9 +239,35 @@ func whirlwind(ability: AbilityData) -> bool:
 	return true
 
 
-func dash(direction: Vector2) -> void:
-	_dash = DASH_TIME
+func dash(direction: Vector2, seconds := DASH_TIME, pace := DASH_SPEED) -> void:
+	_dash = seconds
 	_dash_direction = direction
+	_dash_speed = pace
+
+
+func is_dashing() -> bool:
+	return _dash > 0.0
+
+
+func is_waking() -> bool:
+	return _waking > 0.0
+
+
+func is_hurt() -> bool:
+	return _flash > 0.0
+
+
+func is_empowered() -> bool:
+	return _might_left > 0.0
+
+
+func is_hasty() -> bool:
+	return _haste > 0.0
+
+
+## Where the next blow goes.
+func aim() -> Vector2:
+	return _aim
 
 
 func ward(amount: int, seconds: float) -> void:
@@ -255,6 +283,7 @@ func empower(percent: float, seconds: float) -> void:
 func heal(amount: int) -> void:
 	health = mini(health + amount, max_health)
 	FloatingText.spawn(self, "+%d" % amount, Color(0.4, 0.95, 0.45))
+	view.healed()
 	health_changed.emit()
 
 
@@ -275,6 +304,7 @@ func _throw_snare(item: ItemData) -> bool:
 	if not state.consume(item):
 		said.emit("No %s left." % item.display_name)
 		return false
+	view.throw(enemy.global_position - global_position)
 	get_parent().add_child(CatchAttempt.new(enemy, self, item))
 	return true
 
@@ -297,6 +327,7 @@ func _use_consumable(item: ItemData) -> bool:
 	if not state.consume(item):
 		said.emit("No %s left." % item.display_name)
 		return false
+	view.drink(item.color)
 	if item.heal > 0:
 		heal(item.heal)
 	if item.haste_seconds > 0.0:
@@ -311,13 +342,12 @@ func _use_consumable(item: ItemData) -> bool:
 
 func _melee(weapon: ItemData, reach: float, arc: float, damage: int) -> void:
 	_swing = SWING_TIME
-	_swing_arc = deg_to_rad(arc)
-	_swing_reach = reach
+	view.strike(weapon, _aim, deg_to_rad(arc), reach)
 	for target: Node2D in get_tree().get_nodes_in_group("hittable"):
 		var offset := target.global_position - global_position
 		if offset.length() - target.radius > reach:
 			continue
-		if arc < 360.0 and absf(_aim.angle_to(offset)) > _swing_arc / 2.0:
+		if arc < 360.0 and absf(_aim.angle_to(offset)) > deg_to_rad(arc) / 2.0:
 			continue
 		if _wall_between(target):
 			continue
@@ -405,7 +435,6 @@ func teleport(at: Vector2) -> void:
 	_dash = 0.0
 	velocity = Vector2.ZERO
 	global_position = at
-	$Camera2D.reset_smoothing()
 	companions.follow_jump()
 
 
@@ -423,6 +452,7 @@ func take_damage(amount: int, attacker_level := 1) -> void:
 	var blocked := mini(shield, taken)
 	shield -= blocked
 	taken -= blocked
+	view.hurt(taken == 0)
 	if taken == 0:
 		FloatingText.spawn(self, "Blocked", Color(0.8, 0.85, 1.0))
 		return
@@ -434,63 +464,6 @@ func take_damage(amount: int, attacker_level := 1) -> void:
 	if health == 0:
 		died.emit()
 
-
-func _draw() -> void:
-	var tint := Color.WHITE
-	if _flash > 0.0:
-		tint = Color(2.2, 0.8, 0.8)
-	elif health <= 0 or _waking > 0.5:
-		tint = Color(0.55, 0.55, 0.6)
-	# The side they fight for, around the feet.
-	draw_set_transform(Vector2(0, 7), 0.0, Vector2(1.0, 0.42))
-	if faction != &"":
-		draw_circle(Vector2.ZERO, 9.5, Color(Factions.color_of(faction), 0.28))
-		draw_arc(Vector2.ZERO, 9.5, 0.0, TAU, 32, Factions.color_of(faction), 1.3)
-	if _might_left > 0.0:
-		draw_arc(Vector2.ZERO, 12.0, 0.0, TAU, 32, Color(1.0, 0.6, 0.2, 0.9), 1.6)
-	draw_set_transform(Vector2.ZERO)
-
-	var angle := _aim.angle()
-	if _swing > 0.0:
-		var progress := 1.0 - _swing / SWING_TIME
-		angle += lerpf(-_swing_arc / 2.0, _swing_arc / 2.0, progress)
-		_draw_swing(_aim.angle() - _swing_arc / 2.0, angle)
-	var weapon := state.weapon()
-	if gathering.is_active():
-		weapon = gathering.tool
-		angle += gathering.chop_angle()
-	# A weapon that points away is behind the body.
-	var is_behind := sin(angle) < -0.2
-	if is_behind:
-		_draw_weapon(weapon, angle)
-	PersonArt.draw(self, PersonArt.hero(self), Vector2(0, 7), HEIGHT, tint, CreatureArt.step_of(velocity))
-	if not is_behind:
-		_draw_weapon(weapon, angle)
-	if shield > 0:
-		draw_circle(Vector2(0, -3), 15.0, Color(0.7, 0.82, 1.0, 0.13))
-		draw_arc(Vector2(0, -3), 15.0, 0.0, TAU, 40, Color(0.8, 0.88, 1.0, 0.85), 1.4)
-
-
-## A crescent that grows with the blow.
-func _draw_swing(from: float, to: float) -> void:
-	if absf(to - from) < 0.05:
-		return
-	var crescent := PackedVector2Array()
-	for i in 17:
-		crescent.append(Vector2.from_angle(lerpf(from, to, i / 16.0)) * _swing_reach)
-	for i in 16:
-		var share := (15 - i) / 16.0
-		crescent.append(Vector2.from_angle(lerpf(from, to, share)) * (_swing_reach - 1.0 - 7.0 * share))
-	draw_colored_polygon(crescent, Color(1, 1, 1, 0.5))
-
-
-func _draw_weapon(weapon: ItemData, angle: float) -> void:
-	if weapon == null:
-		return
-	# Pictures point up, so turn them a quarter to face the aim direction.
-	draw_set_transform(Vector2(0, -2) + Vector2.from_angle(angle) * 12.0, angle + PI / 2.0)
-	VectorArt.draw(self, weapon, Rect2(-7.5, -7.5, 15, 15))
-	draw_set_transform(Vector2.ZERO)
 
 func _is_over_button() -> bool:
 	var over := get_viewport().gui_get_hovered_control()

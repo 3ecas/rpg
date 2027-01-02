@@ -135,3 +135,11 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The Second Shadow"
 story_text = "Everyone on this isle has two shadows. One of them belongs to the Hollow Regent, and it listens. We serve the dark, but we do not serve him. Put out his light."
+mood = &"void"
+small_things = Dictionary[StringName, int]({
+&"tuft": 130,
+&"mushroom": 18,
+&"spike": 16,
+&"bones": 5,
+&"pebbles": 16
+})

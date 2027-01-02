@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_o2cak")
+theme = &"void"
+move = &"raise"
 glyph = &"hollow"
 effect = 5
 unlock_level = 58

@@ -21,8 +21,12 @@ var resources: Array = []
 var mobs: Array = []
 ## Soldiers on the roads: [position, level, region, both sides at once]
 var squads: Array = []
-## [position, size, color] of small things on the ground.
-var details: Array = []
+## Small things on the ground: kind -> numbers, see small_things.gd.
+var details: Dictionary[StringName, PackedFloat32Array] = {}
+## The region in the middle, which decides what they are.
+var main_region: RegionData
+## The arrays of the mesh of the ground.
+var surface: Array = []
 ## Chests: positions and the tier of what is inside.
 var chests: Array = []
 
@@ -47,6 +51,7 @@ func _init(map: WorldMap, cave: PackedByteArray, at: Vector2i) -> void:
 	_plan_squads()
 	_plan_resources()
 	_plan_details()
+	surface = GroundShape.build(self)
 
 
 func origin() -> Vector2i:
@@ -242,13 +247,49 @@ func _has_room(cell: Vector2i, at: Vector2, radius: float) -> bool:
 
 
 func _plan_details() -> void:
-	for i in 70:
-		var cell := origin() + Vector2i(_random.randi_range(0, SIZE - 1), _random.randi_range(0, SIZE - 1))
-		if not Ground.is_open(ground_at(cell)):
+	@warning_ignore("integer_division")
+	main_region = area_at(origin() + Vector2i(SIZE, SIZE) / 2).region
+	if WorldMap.CAVE_RECT.intersects(Rect2i(origin(), Vector2i(SIZE, SIZE))) and ground.has(Ground.NONE):
+		_plant(&"pebbles", 14)
+		_plant(&"bones", 3)
+		return
+	for kind in main_region.small_things:
+		_plant(kind, main_region.small_things[kind])
+
+
+## Most of them grow in groups, so the land has full and bare places.
+func _plant(kind: StringName, count: int) -> void:
+	var numbers := PackedFloat32Array()
+	var group := 9 if kind == &"tuft" else 5 if count > 12 else 2
+	var middle := Vector2.ZERO
+	for i in count:
+		if i % group == 0:
+			middle = Vector2(_random.randf(), _random.randf()) * SIZE
+		var at := middle + Vector2.from_angle(_random.randf() * TAU) * sqrt(_random.randf()) * (1.0 + group * 0.28)
+		var cell := Vector2i(at.floor())
+		if cell.x < 0 or cell.y < 0 or cell.x >= SIZE or cell.y >= SIZE or not _can_grow(kind, cell + origin()):
 			continue
-		var area := area_at(cell)
-		var at := center_of(cell) + Vector2(_random.randf_range(-6, 6), _random.randf_range(-6, 6))
-		if _random.randf() < 0.25:
-			details.append([at, 2.0, area.region.material_color(&"herb")])
-		else:
-			details.append([at, _random.randf_range(2.0, 4.0), area.tint(area.region.grass_dark).darkened(0.18)])
+		var color := Color.WHITE
+		if kind in SmallThings.GRASSY:
+			var area := area_at(cell + origin())
+			color = area.tint(area.region.grass).lerp(area.tint(area.region.grass_dark), _random.randf()) * (1.55 if kind == &"tuft" else 1.2)
+		numbers.append_array(SmallThings.row(at, GroundShape.WATER_LEVEL + 0.02 if kind in SmallThings.FLOATING else 0.0, _random.randf_range(1.5, 2.4) if kind == &"tuft" else _random.randf_range(1.0, 1.7), color, _random))
+	if not numbers.is_empty():
+		details[kind] = numbers
+
+
+func _can_grow(kind: StringName, cell: Vector2i) -> bool:
+	var here := ground_at(cell)
+	if kind in SmallThings.FLOATING:
+		return here == Ground.WATER
+	var by_water := false
+	for side: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+		var near := ground_at(cell + side)
+		if near == Ground.ROCK or near == Ground.ROCK_EDGE:
+			return false
+		by_water = by_water or near == Ground.WATER_EDGE or near == Ground.WATER
+	if kind in SmallThings.BY_WATER:
+		return by_water and (Ground.is_open(here) or here == Ground.SHORE)
+	if kind in [&"pebbles", &"bones"] and here in [Ground.SHORE, Ground.ROAD, Ground.NONE]:
+		return true
+	return Ground.is_open(here) and not by_water

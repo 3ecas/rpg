@@ -9,6 +9,8 @@ extends Resource
 @export var roles: Array[String] = []
 ## What each role does, for the encyclopedia.
 @export var role_texts: Dictionary[String, String] = {}
+## What each role wears: pieces of models/people/human.glb besides shirt and trousers.
+@export var role_clothes: Dictionary[String, Array] = {}
 ## Something about the person. Everyone gets one of these.
 @export var quirks: Array[String] = []
 

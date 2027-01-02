@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_a16il")
+theme = &"magic"
+move = &"roll"
 glyph = &"dash"
 id = &"dash"
 display_name = "Dash"

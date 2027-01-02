@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_lvsp5")
+theme = &"frost"
+move = &"slam"
 glyph = &"snow"
 effect = 4
 unlock_level = 25

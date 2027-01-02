@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_xi8jt")
+theme = &"lightning"
+move = &"slam"
 glyph = &"nova"
 effect = 4
 unlock_level = 37

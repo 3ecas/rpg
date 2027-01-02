@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Mood" format=3]
+
+[ext_resource type="Script" path="res://stage/mood.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/bursts/air_ash.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"ember"
+sun_color = Color(1, 0.66, 0.42, 1)
+sun_energy = 0.95
+sun_turn = -35.0
+sun_height = 42.0
+shade_color = Color(0.62, 0.42, 0.46, 1)
+shade_energy = 0.56
+haze_color = Color(0.42, 0.2, 0.16, 1)
+haze = 0.012
+glow = 1.1
+contrast = 1.08
+floats = ExtResource("2")

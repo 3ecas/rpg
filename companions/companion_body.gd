@@ -15,6 +15,7 @@ const COOLDOWN := 1.0
 const SHOT_COOLDOWN := 1.6
 const SHOT_REACH := 85.0
 const QUIET_SECONDS := 6.0
+const COLOR := Color(0.55, 1.0, 0.75)
 
 var companion: Companion
 var radius := 5.0
@@ -30,7 +31,9 @@ var _stuck := 0.0
 var _quiet := 0.0
 var _healing := 0.0
 var _label: WorldLabel
-var _looks_left := false
+var _bar: WorldBar
+## The body that is seen.
+var figure: CreatureFigure
 
 
 func _init(from: Companion, player: Player, companions: Companions) -> void:
@@ -50,9 +53,16 @@ func _ready() -> void:
 	var shape := CollisionShape2D.new()
 	shape.shape = circle
 	add_child(shape)
-	_label = WorldLabel.create("", CreatureArt.top(radius) + 4.0)
-	_label.add_theme_color_override("font_color", Color(0.55, 1.0, 0.75))
+	figure = CreatureFigure.create(companion.data, radius)
+	figure.follow(self)
+	figure.stand_in(COLOR)
+	_label = WorldLabel.create("", figure.tall + 0.12, 11, 7.0)
+	_label.add_theme_color_override("font_color", COLOR)
 	add_child(_label)
+	_bar = WorldBar.create(figure.tall + 0.12, clampf(radius * 7.0, 34.0, 90.0), Color(0.4, 0.95, 0.55))
+	add_child(_bar)
+	Effects.pillar(global_position, 0.6, 3.0, COLOR, 0.6)
+	Effects.burst(&"motes", global_position, 0.5, COLOR, 1.3)
 	update_label()
 
 
@@ -76,7 +86,6 @@ func _physics_process(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	_flash = maxf(_flash - delta, 0.0)
 	_rest(delta)
-	queue_redraw()
 	_search -= delta
 	if _search <= 0.0:
 		_search = SEARCH_PAUSE
@@ -97,6 +106,16 @@ func _physics_process(delta: float) -> void:
 		_stuck = 0.0
 	if position.distance_to(_player.position) > JUMP_DISTANCE or _stuck > STUCK_SECONDS:
 		jump_to_player()
+
+
+## What is seen of all this.
+func _process(_delta: float) -> void:
+	_bar.show_share(float(companion.health) / companion.max_health(), companion.health < companion.max_health() and figure.visible)
+	figure.flash(Color(1.0, 1.0, 1.0, 0.85) if _flash > 0.0 else Color.TRANSPARENT)
+	if _windup > 0.0 and is_instance_valid(_foe):
+		figure.face(_foe.global_position - global_position)
+	elif velocity.length_squared() > 30.0:
+		figure.face(velocity)
 
 
 ## As fast as the player, so it can keep up.
@@ -146,6 +165,7 @@ func _fight(delta: float) -> Vector2:
 		return position + offset
 	if _cooldown <= 0.0:
 		_windup = WINDUP
+		figure.act(&"cast" if shoots else &"attack", WINDUP)
 	return Vector2.INF
 
 
@@ -155,6 +175,7 @@ func _shoot(direction: Vector2) -> void:
 	shot.speed = 150.0
 	shot.damage = _strength()
 	shot.color = companion.data.color.lightened(0.3)
+	shot.theme = companion.data.theme
 	shot.shooter_level = companion.experience.level
 	shot.victim = _foe
 	shot.companion = self
@@ -174,7 +195,9 @@ func take_damage(amount: int, _attacker_level: int) -> void:
 	_flash = 0.12
 	companion.health = maxi(companion.health - amount, 0)
 	FloatingText.spawn(self, "-%d" % amount, Color(1.0, 0.6, 0.5))
+	figure.flinch()
 	if companion.health == 0:
+		figure.die()
 		_owner.on_defeated(companion)
 
 
@@ -186,16 +209,3 @@ func _rest(delta: float) -> void:
 	if _healing >= 1.0:
 		companion.health = mini(companion.health + int(_healing), companion.max_health())
 		_healing -= int(_healing)
-
-
-func _draw() -> void:
-	var tint := Color.WHITE
-	if _flash > 0.0:
-		tint = Color(3.0, 3.0, 3.0)
-	elif _windup > 0.0:
-		tint = Color(1.4, 1.4, 1.4)
-	if absf(velocity.x) > 6.0:
-		_looks_left = velocity.x < 0.0
-	CreatureArt.draw(self, companion.data, radius, Color(0.55, 1.0, 0.75), tint, _looks_left, CreatureArt.step_of(velocity))
-	if companion.health < companion.max_health():
-		CreatureArt.draw_health(self, radius, float(companion.health) / companion.max_health(), Color(0.4, 0.95, 0.55))

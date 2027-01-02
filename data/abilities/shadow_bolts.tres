@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_gj0de")
+theme = &"shadow"
+move = &"cast"
 glyph = &"skull"
 effect = 3
 unlock_level = 40
