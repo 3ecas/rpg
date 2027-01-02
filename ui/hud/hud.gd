@@ -99,6 +99,7 @@ func setup(player: Player, world: World) -> void:
 	_fade.setup()
 
 	player.said.connect(say)
+	player.station_used.connect(open_window)
 
 
 func show_title() -> void:

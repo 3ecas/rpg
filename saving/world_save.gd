@@ -3,7 +3,9 @@ class_name WorldSave
 ## their id, so a changed balance also counts for old saves. Something that no
 ## longer exists is left out.
 
-const VERSION := 1
+const VERSION := 2
+## Where the slots of the first version are now: LMB, RMB, Q, E and 1 to 4.
+const OLD_BAR: Array[int] = [0, 2, 1, 3, 9, 10, 11, 12]
 
 
 static func collect(world: World) -> Dictionary:
@@ -65,12 +67,14 @@ static func apply(world: World, data: Dictionary) -> void:
 	state.coins = data.get("coins", 0)
 	player.restore_level()
 	var bar: Array = data.get("bar", [])
-	for i in mini(bar.size(), state.bar.size()):
+	var is_old: bool = data.get("version", 1) < 2
+	for i in mini(bar.size(), OLD_BAR.size() if is_old else state.bar.size()):
 		if bar[i] != null:
+			var slot := OLD_BAR[i] if is_old else i
 			if bar[i][0]:
-				state.bar[i] = Spells.find(bar[i][1])
+				state.bar[slot] = Spells.find(bar[i][1])
 			else:
-				state.bar[i] = Items.find(bar[i][1])
+				state.bar[slot] = Items.find(bar[i][1])
 
 	for id: StringName in data.get("quests_done", []):
 		player.quests.done[id] = true

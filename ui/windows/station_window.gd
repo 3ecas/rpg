@@ -37,7 +37,7 @@ func setup(player: Player, station: Station) -> void:
 	_coins = CoinPlate.new()
 	header.add_child(_coins)
 	var close := Button.new()
-	close.text = "Close (F)"
+	close.text = "Close (Space)"
 	close.focus_mode = Control.FOCUS_NONE
 	close.pressed.connect(close_pressed.emit)
 	header.add_child(close)

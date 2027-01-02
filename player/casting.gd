@@ -129,6 +129,7 @@ func _blink(to: Vector2) -> bool:
 	Effects.burst(&"star", _player.global_position, 0.8, Color(0.8, 0.5, 1.0))
 	Effects.pillar(_player.global_position, 0.6, 3.0, Color(0.8, 0.5, 1.0), 0.4)
 	_player.global_position += way
+	_player.walking.stop()
 	Effects.burst(&"star", to, 0.8, Color(0.8, 0.5, 1.0))
 	Effects.wave(to, 24.0, Color(0.8, 0.5, 1.0))
 	Effects.pillar(to, 0.6, 3.0, Color(0.8, 0.5, 1.0), 0.4)

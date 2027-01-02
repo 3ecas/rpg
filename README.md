@@ -2,7 +2,7 @@
 
 Top-down RPG in Godot 4.7, in 3D, with models made in Blender. One big world, no loading screens.
 
-Keys: WASD move, LMB RMB Q E fight, 1 to 4 food, potions and snares, G call your companions, F use or talk, Tab character, M map, P journal, O encyclopedia, Esc menu and saving.
+Keys: right click to walk, left click to strike, gather, talk and shop, Q W E R and A S D F abilities, 1 to 4 food, potions and snares, G call your companions, Space use or talk, Tab character, M map, P journal, O encyclopedia, Esc menu and saving.
 
 **To add or tweak something, go to [`data/`](data/README.md).** That folder holds all content, one file per thing. The other folders hold the code that brings it to life.
 

@@ -1,19 +1,19 @@
 class_name PromptLabel
 extends ScreenLabel
-## Tells the player what F does here.
+## Tells the player what the space bar does here.
 
 var _player: Player
 
 
 func setup(player: Player) -> void:
 	_player = player
-	place(18, 530)
+	place(18, 492)
 	player.station_changed.connect(_refresh)
 	_refresh()
 
 
 func _refresh() -> void:
-	text = "" if _player.station == null else "Press F: %s" % _player.station.title
+	text = "" if _player.station == null else "Click or press Space: %s" % _player.station.title
 
 
 func _process(_delta: float) -> void:

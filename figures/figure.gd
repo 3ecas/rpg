@@ -5,7 +5,7 @@ extends Node3D
 
 ## How fast it catches up with where the rules say it is, and turns.
 const FOLLOWS := 24.0
-const TURNS := 13.0
+const TURNS := 22.0
 ## Further than this in pixels it does not glide but is simply there.
 const JUMP := 48.0
 const FADE_SECONDS := 0.7
@@ -13,12 +13,16 @@ const FADE_SECONDS := 0.7
 ## Meters from the ground to the top of the head.
 var tall := 1.5
 var animation: AnimationPlayer
+## How quickly it turns to where it looks.
+var turns := TURNS
 
 var _walker: Node2D
 var _model: Node3D
 var _parts: Array[MeshInstance3D] = []
 var _at := Vector2.ZERO
 var _yaw := 0.0
+## How fast it is turning, in radians per second.
+var _spin := 0.0
 var _last_flash := Color.TRANSPARENT
 var _is_gone := false
 
@@ -44,7 +48,12 @@ func move_along(delta: float) -> void:
 	var goal := _walker.global_position
 	_at = goal if _at.distance_to(goal) > JUMP else _at.lerp(goal, 1.0 - exp(-FOLLOWS * delta))
 	position = Stage.place(_at)
-	_model.rotation.y = lerp_angle(_model.rotation.y, _yaw, 1.0 - exp(-TURNS * delta))
+	# A spring without any bounce: it starts to turn gently and ends gently.
+	var off := angle_difference(_yaw, _model.rotation.y)
+	var part := (_spin + turns * off) * delta
+	var calm := exp(-turns * delta)
+	_spin = (_spin - turns * part) * calm
+	_model.rotation.y = _yaw + (off + part) * calm
 
 
 func at() -> Vector2:
@@ -56,6 +65,7 @@ func face(direction: Vector2, at_once := false) -> void:
 		return
 	_yaw = Stage.turn_to(direction)
 	if at_once:
+		_spin = 0.0
 		_model.rotation.y = _yaw
 
 

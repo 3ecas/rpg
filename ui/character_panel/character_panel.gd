@@ -40,7 +40,7 @@ func setup(player: Player) -> void:
 	grow_horizontal = Control.GROW_DIRECTION_BOTH
 	offset_left = 0
 	offset_right = 0
-	offset_top = 62
+	offset_top = 20
 	PanelStyle.dress(self)
 
 	tabs = TabContainer.new()
@@ -150,7 +150,7 @@ func _abilities_tab() -> Control:
 	var tab := MarginContainer.new()
 	tab.name = "Abilities"
 	tab.add_theme_constant_override("margin_left", 24)
-	var column := _column(tab, "Drag an ability to LMB, RMB, Q or E")
+	var column := _column(tab, "Drag an ability to Q W E R or A S D F")
 	_ability_list = VBoxContainer.new()
 	_ability_list.add_theme_constant_override("separation", 10)
 	_scroll(column).add_child(_ability_list)

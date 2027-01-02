@@ -8,6 +8,9 @@ signal died
 signal arrived(place: StringName)
 signal said(text: String)
 signal station_changed
+## A click on a shop, a fire or a person, and the player is there now.
+@warning_ignore("unused_signal")
+signal station_used(station: Station)
 signal faction_changed
 ## Asked for at a ferry.
 @warning_ignore("unused_signal")
@@ -27,6 +30,8 @@ const DASH_SPEED := 330.0
 const DASH_TIME := 0.16
 const SWING_TIME := 0.18
 const WAKE_TIME := 2.2
+## How quickly it gets up to speed and changes direction.
+const AGILITY := 16.0
 const WORLD_MASK := 1
 ## How far a snare can be thrown, and how close to a creature the mouse has to be.
 const SNARE_REACH := 95.0
@@ -51,6 +56,7 @@ var faction: StringName
 var home_bonus := 1.0
 var gathering := Gathering.new(self)
 var casting := Casting.new(self)
+var walking := Walking.new(self)
 ## Damage the ward can still take.
 var shield := 0
 var quests := QuestLog.new(self)
@@ -88,6 +94,7 @@ func _ready() -> void:
 	add_to_group("player")
 	add_child(gathering)
 	add_child(casting)
+	add_child(walking)
 	add_child(companions)
 	add_child(view)
 	_update_health()
@@ -119,7 +126,7 @@ func _physics_process(delta: float) -> void:
 	gathering.hover(_mouse)
 	if Input.is_action_just_pressed("slot_left_click"):
 		# A click on a button of the screen is not a blow.
-		_click_used = _is_over_button() or gathering.click(_mouse)
+		_click_used = _is_over_button() or _use_station_at(_mouse) or gathering.click(_mouse)
 		if gathering.is_active():
 			_aim = global_position.direction_to(gathering.target.global_position)
 			velocity = Vector2.ZERO
@@ -127,9 +134,18 @@ func _physics_process(delta: float) -> void:
 	elif not Input.is_action_pressed("slot_left_click"):
 		_click_used = false
 
-	var move := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	velocity = _dash_direction * _dash_speed if _dash > 0.0 else move * speed()
+	var wanted := walking.steer(delta, _mouse, _is_over_button())
+	if gathering.is_active():
+		_aim = global_position.direction_to(gathering.target.global_position)
+		velocity = Vector2.ZERO
+		return
+	if _dash > 0.0:
+		velocity = _dash_direction * _dash_speed
+	else:
+		velocity = velocity.limit_length(speed()).lerp(wanted, 1.0 - exp(-AGILITY * delta))
 	move_and_slide()
+	# Only the arrow keys change where a dash goes. Otherwise it follows the mouse.
+	var move := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
 	for i in ActionBarLayout.SLOTS.size():
 		var slot := ActionBarLayout.SLOTS[i]
@@ -219,6 +235,9 @@ func _use_weapon(item: ItemData) -> bool:
 	if _busy > 0.0 or not state.wield(item):
 		return false
 	_busy = item.cooldown
+	# A blow is made standing, unless the button to walk is held.
+	if not walking.is_held():
+		walking.stop()
 	if item.shoots:
 		view.shoot(item, _aim)
 		casting.shoot(_aim, weapon_damage(item), item.reach, item.color.lightened(0.2), null, &"arrow" if item.move == &"shoot" else &"magic")
@@ -240,6 +259,7 @@ func whirlwind(ability: AbilityData) -> bool:
 
 
 func dash(direction: Vector2, seconds := DASH_TIME, pace := DASH_SPEED) -> void:
+	walking.stop()
 	_dash = seconds
 	_dash_direction = direction
 	_dash_speed = pace
@@ -432,6 +452,7 @@ func respawn(at: Vector2) -> void:
 
 func teleport(at: Vector2) -> void:
 	gathering.cancel()
+	walking.stop()
 	_dash = 0.0
 	velocity = Vector2.ZERO
 	global_position = at
@@ -463,6 +484,20 @@ func take_damage(amount: int, attacker_level := 1) -> void:
 	health_changed.emit()
 	if health == 0:
 		died.emit()
+
+
+## Walks up to the shop or person at this point. False if there is none.
+func _use_station_at(point: Vector2) -> bool:
+	for found: Station in get_tree().get_nodes_in_group("stations"):
+		if found.is_at(point):
+			if gathering.enemy_is_close():
+				return false
+			if station == found:
+				station_used.emit(found)
+			else:
+				walking.visit(found)
+			return true
+	return false
 
 
 func _is_over_button() -> bool:

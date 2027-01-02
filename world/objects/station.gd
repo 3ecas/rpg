@@ -4,6 +4,7 @@ extends Trigger
 ## Standing next to it lets the player open its window.
 
 const SCALE := 0.86
+const CLICK_ROOM := 3.0
 
 var title := ""
 var action := ""
@@ -30,6 +31,7 @@ func setup(type: StationType, in_region: RegionData) -> void:
 
 func _ready() -> void:
 	super()
+	add_to_group("stations")
 	_show_model()
 	add_child(WorldLabel.create(title, top() + 0.15, 13))
 	body_exited.connect(func(who: Node2D) -> void:
@@ -59,6 +61,19 @@ func open_window() -> StationWindow:
 ## How far it reaches up, in meters.
 func top() -> float:
 	return Models.height("places/%s" % kind) * SCALE
+
+
+## If a click on this point of the ground is meant for it. Tall things are seen
+## in front of the ground behind them.
+func is_at(point: Vector2) -> bool:
+	var half := _solid() / 2.0 + Vector2.ONE * CLICK_ROOM
+	var high := 0.0
+	while high <= top():
+		var away := (Stage.current.under(point, high) - global_position).abs()
+		if away.x < half.x and away.y < half.y:
+			return true
+		high += 0.4
+	return false
 
 
 func _solid() -> Vector2:

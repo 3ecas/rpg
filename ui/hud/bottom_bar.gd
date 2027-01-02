@@ -4,7 +4,7 @@ extends Control
 ## the right one.
 
 const WIDTH := 580.0
-const HEIGHT := 98.0
+const HEIGHT := 142.0
 const ORB_AT := 322.0
 const ORB_UP := 62.0
 

@@ -7,6 +7,9 @@ extends Node
 const LOOKS_AT_BLOW := 0.5
 ## Blows are shown a bit faster than they were made, so they feel quick.
 const PACE := 1.35
+## How quickly the hero turns while walking, and toward a blow.
+const WALK_TURNS := 15.0
+const BLOW_TURNS := 42.0
 const BUBBLE: Shader = preload("res://effects/bubble.gdshader")
 const RAGE_COLOR := Color(1.0, 0.55, 0.2)
 const WARD_COLOR := Color(0.75, 0.86, 1.0)
@@ -61,6 +64,7 @@ func _process(delta: float) -> void:
 		figure.face(work.target.global_position - _player.global_position)
 	else:
 		figure.set_base(&"move")
+		figure.turns = BLOW_TURNS if _aims > 0.0 else WALK_TURNS
 		if _aims > 0.0:
 			figure.face(_player.aim())
 		elif _player.velocity.length_squared() > 60.0:
@@ -83,7 +87,7 @@ func take_tool(tool: ItemData) -> void:
 ## A blow with a weapon. The reach is in pixels and the arc in radians.
 func strike(weapon: ItemData, aim: Vector2, arc: float, reach: float) -> void:
 	_aims = LOOKS_AT_BLOW
-	figure.face(aim, true)
+	figure.face(aim)
 	var at := _player.global_position
 	var color := Color.WHITE if weapon.rarity == 0 else Color.WHITE.lerp(Rarity.of(weapon.rarity).color, 0.7)
 	if arc >= TAU - 0.01:
@@ -111,14 +115,14 @@ func strike(weapon: ItemData, aim: Vector2, arc: float, reach: float) -> void:
 
 func shoot(weapon: ItemData, aim: Vector2) -> void:
 	_aims = LOOKS_AT_BLOW
-	figure.face(aim, true)
+	figure.face(aim)
 	figure.act(&"shoot" if weapon.move == &"shoot" else &"cast", PACE)
 
 
 ## The movement and the light in the hands for a spell.
 func cast(ability: AbilityData, aim: Vector2) -> void:
 	_aims = LOOKS_AT_BLOW
-	figure.face(aim, true)
+	figure.face(aim)
 	var is_whole := ability.move in [&"roll", &"leap", &"slam", &"spin"]
 	figure.act(ability.move, 1.5 if ability.move == &"roll" else PACE, is_whole)
 	var at := _player.global_position
@@ -131,7 +135,7 @@ func cast(ability: AbilityData, aim: Vector2) -> void:
 
 func throw(aim: Vector2) -> void:
 	_aims = LOOKS_AT_BLOW
-	figure.face(aim, true)
+	figure.face(aim)
 	figure.act(&"throw", PACE)
 
 
