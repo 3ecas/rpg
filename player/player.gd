@@ -28,7 +28,6 @@ const BASE_SPEED := 85.0
 const HASTE_MULTIPLIER := 1.5
 const DASH_SPEED := 330.0
 const DASH_TIME := 0.16
-const SWING_TIME := 0.18
 const WAKE_TIME := 2.2
 ## How quickly it gets up to speed and changes direction.
 const AGILITY := 16.0
@@ -72,7 +71,6 @@ var figure: HeroFigure:
 var _aim := Vector2.RIGHT
 var _mouse := Vector2.ZERO
 var _waking := WAKE_TIME
-var _swing := 0.0
 var _busy := 0.0
 var _dash := 0.0
 var _dash_direction := Vector2.ZERO
@@ -120,7 +118,8 @@ func _physics_process(delta: float) -> void:
 
 	var to_mouse := Stage.current.mouse_point() - global_position
 	_mouse = global_position + to_mouse
-	if to_mouse.length() > 1.0 and _swing <= 0.0:
+	# A dash may go past the mouse, and does not turn around then.
+	if to_mouse.length() > 1.0 and _dash <= 0.0:
 		_aim = to_mouse.normalized()
 
 	gathering.hover(_mouse)
@@ -144,8 +143,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity = velocity.limit_length(speed()).lerp(wanted, 1.0 - exp(-AGILITY * delta))
 	move_and_slide()
-	# Only the arrow keys change where a dash goes. Otherwise it follows the mouse.
-	var move := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
 	for i in ActionBarLayout.SLOTS.size():
 		var slot := ActionBarLayout.SLOTS[i]
@@ -156,13 +153,12 @@ func _physics_process(delta: float) -> void:
 		if slot.action == &"slot_left_click" and _click_used:
 			pressed = false
 		if pressed:
-			use_slot(i, move)
+			use_slot(i)
 
 
 func _tick(delta: float) -> void:
 	records.seconds += delta
 	_waking = maxf(_waking - delta, 0.0)
-	_swing = maxf(_swing - delta, 0.0)
 	_busy = maxf(_busy - delta, 0.0)
 	_dash = maxf(_dash - delta, 0.0)
 	_haste = maxf(_haste - delta, 0.0)
@@ -210,13 +206,13 @@ func roll_critical(damage: int) -> int:
 	return damage * 2 if randf() * 100.0 < 5.0 + state.total_critical() else damage
 
 
-func use_slot(index: int, move := Vector2.ZERO) -> void:
+func use_slot(index: int) -> void:
 	var thing := state.bar[index]
 	if thing == null or cooldowns.has(thing.id):
 		return
 	var used := false
 	if thing is AbilityData:
-		used = casting.cast(thing, move, _aim, _mouse)
+		used = casting.cast(thing, _aim, _mouse)
 		if not used:
 			# A short cooldown stops a message repeating every frame.
 			cooldowns[thing.id] = 0.6
@@ -285,7 +281,7 @@ func is_hasty() -> bool:
 	return _haste > 0.0
 
 
-## Where the next blow goes.
+## Where the next blow or ability goes: toward the mouse.
 func aim() -> Vector2:
 	return _aim
 
@@ -361,7 +357,6 @@ func _use_consumable(item: ItemData) -> bool:
 
 
 func _melee(weapon: ItemData, reach: float, arc: float, damage: int) -> void:
-	_swing = SWING_TIME
 	view.strike(weapon, _aim, deg_to_rad(arc), reach)
 	for target: Node2D in get_tree().get_nodes_in_group("hittable"):
 		var offset := target.global_position - global_position

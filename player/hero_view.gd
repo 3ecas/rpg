@@ -17,6 +17,8 @@ const WARD_COLOR := Color(0.75, 0.86, 1.0)
 var figure: HeroFigure
 
 var _player: Player
+## Where the last blow or spell went, and for how long it still looks there.
+var _look := Vector2.DOWN
 var _aims := 0.0
 var _backhand := false
 var _ring: GroundMark
@@ -66,13 +68,18 @@ func _process(delta: float) -> void:
 		figure.set_base(&"move")
 		figure.turns = BLOW_TURNS if _aims > 0.0 else WALK_TURNS
 		if _aims > 0.0:
-			figure.face(_player.aim())
+			figure.face(_look)
 		elif _player.velocity.length_squared() > 60.0:
 			figure.face(_player.velocity)
 	figure.flash(Color(1.0, 0.25, 0.2, 0.55) if _player.is_hurt() else Color.TRANSPARENT)
 	_show_rage(_player.is_empowered())
 	_show_haste(_player.is_hasty())
 	_show_bubble(_player.shield > 0)
+
+
+func _look_at(direction: Vector2) -> void:
+	_look = direction
+	_aims = LOOKS_AT_BLOW
 
 
 ## Called when the work in the hands changes.
@@ -86,8 +93,7 @@ func take_tool(tool: ItemData) -> void:
 
 ## A blow with a weapon. The reach is in pixels and the arc in radians.
 func strike(weapon: ItemData, aim: Vector2, arc: float, reach: float) -> void:
-	_aims = LOOKS_AT_BLOW
-	figure.face(aim)
+	_look_at(aim)
 	var at := _player.global_position
 	var color := Color.WHITE if weapon.rarity == 0 else Color.WHITE.lerp(Rarity.of(weapon.rarity).color, 0.7)
 	if arc >= TAU - 0.01:
@@ -114,15 +120,13 @@ func strike(weapon: ItemData, aim: Vector2, arc: float, reach: float) -> void:
 
 
 func shoot(weapon: ItemData, aim: Vector2) -> void:
-	_aims = LOOKS_AT_BLOW
-	figure.face(aim)
+	_look_at(aim)
 	figure.act(&"shoot" if weapon.move == &"shoot" else &"cast", PACE)
 
 
 ## The movement and the light in the hands for a spell.
 func cast(ability: AbilityData, aim: Vector2) -> void:
-	_aims = LOOKS_AT_BLOW
-	figure.face(aim)
+	_look_at(aim)
 	var is_whole := ability.move in [&"roll", &"leap", &"slam", &"spin"]
 	figure.act(ability.move, 1.5 if ability.move == &"roll" else PACE, is_whole)
 	var at := _player.global_position
@@ -134,8 +138,7 @@ func cast(ability: AbilityData, aim: Vector2) -> void:
 
 
 func throw(aim: Vector2) -> void:
-	_aims = LOOKS_AT_BLOW
-	figure.face(aim)
+	_look_at(aim)
 	figure.act(&"throw", PACE)
 
 

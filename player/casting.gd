@@ -13,20 +13,20 @@ func _init(player: Player) -> void:
 
 
 ## Returns false if nothing happened, so there is no cooldown.
-func cast(ability: AbilityData, move: Vector2, aim: Vector2, mouse: Vector2) -> bool:
-	if not _carry_out(ability, move, aim, mouse):
+func cast(ability: AbilityData, aim: Vector2, mouse: Vector2) -> bool:
+	if not _carry_out(ability, aim, mouse):
 		return false
 	# A whirlwind is a blow with the weapon, and shows itself.
 	if ability.effect != AbilityData.Effect.WHIRLWIND:
-		_player.view.cast(ability, move.normalized() if ability.effect == AbilityData.Effect.DASH and move != Vector2.ZERO else aim)
+		_player.view.cast(ability, aim)
 	return true
 
 
-func _carry_out(ability: AbilityData, move: Vector2, aim: Vector2, mouse: Vector2) -> bool:
+func _carry_out(ability: AbilityData, aim: Vector2, mouse: Vector2) -> bool:
 	var damage := roundi(ability.power * _player.spell_damage())
 	match ability.effect:
 		AbilityData.Effect.DASH:
-			_player.dash(move.normalized() if move != Vector2.ZERO else aim)
+			_player.dash(aim)
 		AbilityData.Effect.BLINK:
 			return _blink(_in_range(mouse, ability.distance))
 		AbilityData.Effect.WHIRLWIND:
