@@ -16,6 +16,14 @@ static func power(level: float) -> float:
 	return 1.0 + BALANCE.growth * above + BALANCE.growth_curve * above * above
 
 
+## The level that has this power. It can lie between two levels.
+static func level_of(strength: float) -> float:
+	var above := maxf(strength - 1.0, 0.0)
+	if BALANCE.growth_curve <= 0.0:
+		return 1.0 + above / BALANCE.growth
+	return 1.0 + (sqrt(BALANCE.growth * BALANCE.growth + 4.0 * BALANCE.growth_curve * above) - BALANCE.growth) / (2.0 * BALANCE.growth_curve)
+
+
 static func player_health(level: int) -> int:
 	return roundi(BALANCE.player_health * power(level))
 

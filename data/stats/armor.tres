@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatData" format=3]
+
+[ext_resource type="Script" path="res://stats/stat_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"armor"
+title = "Armor"
+text = "Takes a part out of every blow. Strong attackers need more of it."
+order = 90

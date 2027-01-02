@@ -17,7 +17,7 @@ var picture: Texture2D
 ## Without health there is no bar.
 var health := 0
 var max_health := 0
-## Rows of name, value and color.
+## Rows of name, value and color. The name of a stat in data/stats/ becomes its icon.
 var stats: Array[Array] = []
 var note := ""
 
@@ -50,12 +50,12 @@ func _tell_enemy(enemy: Enemy, player: Player) -> void:
 		subtitle = "Level %d, %s" % [enemy.level, Factions.find(data.faction).army]
 	else:
 		subtitle = "Level %d%s, %s" % [enemy.level, " boss" if data.is_boss else "", TEMPERS[data.temper]]
-	_add("Damage", str(enemy.damage))
+	_add(&"damage", str(enemy.damage))
 	if not enemy.is_ally:
 		var taken := Scaling.damage_taken(enemy.damage, player.state.total_armor(), enemy.level)
-		_add("Hits you for", str(taken), PanelStyle.BAD_COLOR if taken * 5 > player.max_health else Color.WHITE)
-	_add("Speed", str(roundi(data.speed)))
-	_add("Fights", "From afar" if data.shoots else "Up close")
+		_add(&"hurt", str(taken), PanelStyle.BAD_COLOR if taken * 5 > player.max_health else Color.WHITE)
+	_add(&"speed", str(roundi(data.speed)))
+	_add(&"reach", "From afar" if data.shoots else "Up close")
 
 
 func _tell_companion(companion: Companion) -> void:
@@ -65,10 +65,10 @@ func _tell_companion(companion: Companion) -> void:
 	picture = Photos.creature(companion.data)
 	health = companion.health
 	max_health = companion.max_health()
-	_add("Damage", str(companion.damage()))
+	_add(&"damage", str(companion.damage()))
 	_add("Next level", "%d%%" % roundi(100.0 * companion.experience.points / companion.experience.needed()))
-	_add("Speed", str(roundi(companion.data.speed)))
-	_add("Fights", "From afar" if companion.data.shoots else "Up close")
+	_add(&"speed", str(roundi(companion.data.speed)))
+	_add(&"reach", "From afar" if companion.data.shoots else "Up close")
 
 
 func _tell_person(person: Person, player: Player) -> void:
@@ -105,5 +105,5 @@ func _tell_rubble(player: Player) -> void:
 	_add("Needs", "Pickaxe", Color.WHITE if player.state.best_tool(ItemData.Tool.PICKAXE) != null else PanelStyle.BAD_COLOR)
 
 
-func _add(stat: String, value: String, value_color := Color.WHITE) -> void:
+func _add(stat: StringName, value: String, value_color := Color.WHITE) -> void:
 	stats.append([stat, value, value_color])

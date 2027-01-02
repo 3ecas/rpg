@@ -88,7 +88,7 @@ func _add_sections(row: HBoxContainer) -> void:
 		var button := PanelStyle.button(Codex.NAMES[section], open_section.bind(section))
 		button.toggle_mode = true
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.custom_minimum_size.y = 27
+		button.custom_minimum_size.y = 25
 		button.add_theme_font_size_override("font_size", 14)
 		_sections.add_child(button)
 
@@ -107,6 +107,7 @@ func _add_list(row: HBoxContainer) -> void:
 	list = ItemList.new()
 	list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	list.focus_mode = Control.FOCUS_NONE
+	list.fixed_icon_size = Vector2i(18, 18)
 	list.add_theme_font_size_override("font_size", 14)
 	list.item_selected.connect(func(index: int) -> void: _show_page(list.get_item_metadata(index)))
 	column.add_child(list)
@@ -188,7 +189,7 @@ func _refresh_list() -> void:
 			heading = above
 			var at := list.add_item(heading, null, false)
 			list.set_item_custom_fg_color(at, PanelStyle.TITLE_COLOR)
-		var index := list.add_item("  " + entry.title)
+		var index := list.add_item("  " + entry.title, entry.thing.picture() if entry.thing is StatData else null)
 		var is_known := _is_known(entry)
 		list.set_item_metadata(index, entry.key)
 		list.set_item_tooltip_enabled(index, false)

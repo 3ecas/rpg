@@ -8,6 +8,8 @@ const POWER_COLOR := Color(1.0, 0.65, 0.25)
 const QUOTE_COLOR := Color(0.78, 0.74, 0.62)
 
 var _player: Player
+## In the encyclopedia the card tells more.
+var _is_short := false
 
 
 ## The card in a frame, for _make_custom_tooltip. `place` is the kind of slot it
@@ -17,13 +19,14 @@ static func as_tooltip(thing: Usable, player: Player, place := -1) -> Control:
 	frame.add_theme_stylebox_override("panel", PanelStyle.create(16.0))
 	if thing is ItemData and thing.rarity > 0:
 		PanelStyle.outline(frame, Rarity.of(thing.rarity).color)
-	frame.add_child(create(thing, player, place))
+	frame.add_child(create(thing, player, place, true))
 	return frame
 
 
-static func create(thing: Usable, player: Player, place := -1) -> ItemCard:
+static func create(thing: Usable, player: Player, place := -1, is_short := false) -> ItemCard:
 	var card := ItemCard.new()
 	card._player = player
+	card._is_short = is_short
 	card.custom_minimum_size.x = WIDTH
 	card.add_theme_constant_override("separation", 5)
 	if thing is ItemData:
@@ -34,58 +37,52 @@ static func create(thing: Usable, player: Player, place := -1) -> ItemCard:
 
 
 func _fill_item(item: ItemData, place: int) -> void:
-	_add_header(item, Rarity.of(item.rarity).color if item.rarity > 0 else Color.WHITE, _kind_of(item))
-	if item.level > 1 and item.kind != ItemData.Kind.MATERIAL:
-		_add("Needs level %d" % item.level, 13, PanelStyle.BAD_COLOR if item.level > _player.experience.level else PanelStyle.DIM_COLOR)
-	if item.is_gear():
-		_add_stats(item, place)
-	for line in ItemStats.effects(item):
-		_add(line, 14, PanelStyle.GOOD_COLOR)
+	_add_header(item, Rarity.of(item.rarity).color if item.rarity > 0 else Color.WHITE, _kind_of(item), PowerBadge.create(item))
+	_add_stats(item, place)
 	if item.power != &"":
 		_add(GearPower.describe(item.power, item.power_value), 14, POWER_COLOR)
 	_add_gap()
 	if item.description != "":
 		_add(item.description, 13, QUOTE_COLOR)
-	if item.lore != "":
-		_add(item.lore, 13, QUOTE_COLOR)
-	for line in ItemSources.of(item):
-		_add(line, 12, PanelStyle.DIM_COLOR)
-	var owned := _player.state.count_of(item)
-	_add("Sells for %d coins%s" % [item.sell_price(), "    You have %d" % owned if owned > 1 else ""], 12, PanelStyle.TITLE_COLOR)
+	if not _is_short:
+		if item.lore != "":
+			_add(item.lore, 13, QUOTE_COLOR)
+		for line in ItemSources.of(item):
+			_add(line, 12, PanelStyle.DIM_COLOR)
+	_add_facts(item)
 	var hint := _hint_for(item, place)
 	if hint != "":
 		_add(hint, 12, PanelStyle.GOAL_COLOR)
-	if place >= 0:
-		_add("Press O to look it up", 12, PanelStyle.GOAL_COLOR)
 
 
 func _fill_ability(ability: AbilityData) -> void:
-	_add_header(ability, ability.color.lightened(0.2), "Ability, learned at level %d" % ability.unlock_level)
+	_add_header(ability, ability.color.lightened(0.2), "Ability")
+	var row := StatChip.flow(WIDTH)
+	add_child(row)
 	var damage := roundi(ability.power * _player.spell_damage())
 	match ability.effect:
 		AbilityData.Effect.HEAL:
-			_add_line("Heals", "%d health" % roundi(_player.max_health * ability.power))
+			row.add_child(StatChip.create(&"heal", "+%d" % roundi(_player.max_health * ability.power)))
 		AbilityData.Effect.WARD:
-			_add_line("Holds back", "%d damage" % roundi(_player.max_health * ability.power))
+			row.add_child(StatChip.create(&"armor", str(roundi(_player.max_health * ability.power))))
 		AbilityData.Effect.EMPOWER:
-			_add_line("Damage", "+%d%%" % roundi(ability.power * 100.0))
-		AbilityData.Effect.WHIRLWIND:
-			_add_line("Damage", "x%s of your weapon" % String.num(ability.power, 1))
+			row.add_child(StatChip.create(&"might", "+%d%%" % roundi(ability.power * 100.0)))
 		_:
 			if damage > 0:
-				_add_line("Damage", "%d%s" % [damage, "  x%d" % ability.count if ability.count > 1 else ""])
+				row.add_child(StatChip.create(&"damage", "%d%s" % [damage, " x%d" % ability.count if ability.count > 1 else ""]))
 	if ability.burn > 0.0:
-		_add_line("Burns for", str(roundi(ability.burn * _player.spell_damage())))
+		row.add_child(StatChip.create(&"burn", str(roundi(ability.burn * _player.spell_damage()))))
 	if ability.slow_seconds > 0.0:
-		_add_line("Slows for", "%s s" % String.num(ability.slow_seconds, 1))
+		row.add_child(StatChip.create(&"slow", "%s s" % String.num(ability.slow_seconds, 1)))
 	if ability.effect in [AbilityData.Effect.WARD, AbilityData.Effect.EMPOWER]:
-		_add_line("Lasts", "%d s" % roundi(ability.seconds))
-	_add_line("Ready again after", "%s s" % String.num(ability.cooldown, 1))
+		row.add_child(StatChip.create(&"duration", "%d s" % roundi(ability.seconds)))
+	row.add_child(StatChip.create(&"cooldown", "%s s" % String.num(ability.cooldown, 1)))
+	row.add_child(level_chip(ability.unlock_level, _player))
 	_add_gap()
 	_add(ability.description, 13, QUOTE_COLOR)
 
 
-func _add_header(thing: Usable, color: Color, kind: String) -> void:
+func _add_header(thing: Usable, color: Color, kind: String, badge: Control = null) -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	add_child(row)
@@ -95,46 +92,51 @@ func _add_header(thing: Usable, color: Color, kind: String) -> void:
 	row.add_child(picture)
 	var column := VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.add_theme_constant_override("separation", 0)
 	for label: Label in [PanelStyle.text(thing.display_name, 17, color), PanelStyle.text(kind, 12, PanelStyle.DIM_COLOR)]:
-		label.custom_minimum_size.x = WIDTH - 50.0
+		label.custom_minimum_size.x = WIDTH - 50.0 - (PowerBadge.SIZE + 10.0 if badge != null else 0.0)
 		column.add_child(label)
 	row.add_child(column)
+	if badge != null:
+		row.add_child(badge)
 
 
+## Two in a row, so the numbers stand below each other.
 func _add_stats(item: ItemData, place: int) -> void:
 	var worn: ItemData = _player.state.gear.get(item.gear_slot)
-	var compares := worn != item and place != CharacterState.Place.GEAR
-	for line in ItemStats.compare(item, worn) if compares else ItemStats.of(item):
-		var change: float = line.get("change", 0.0)
-		var written := ""
-		if absf(change) >= pow(10.0, -line.digits) * 0.5:
-			written = ("+" if change > 0.0 else "-") + String.num(absf(change), line.digits)
-		_add_line(line.name, ItemStats.write(line.value, line), written, PanelStyle.GOOD_COLOR if change > 0.0 else PanelStyle.BAD_COLOR)
-	if compares:
-		_add("Compared with %s" % (worn.display_name + ", which you wear" if worn != null else "an empty slot"), 12, PanelStyle.DIM_COLOR)
+	var compares := item.is_gear() and worn != item and place != CharacterState.Place.GEAR
+	var lines := ItemStats.compare(item, worn) if compares else ItemStats.of(item)
+	if lines.is_empty():
+		return
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 4)
+	add_child(grid)
+	for line in lines:
+		var chip := StatChip.of_line(line)
+		chip.custom_minimum_size.x = (WIDTH - 8.0) / 2.0
+		grid.add_child(chip)
+	if compares and worn != null:
+		_add("Compared with %s" % worn.display_name, 12, PanelStyle.DIM_COLOR)
 
 
-func _add_line(title: String, value: String, change := "", change_color := Color.WHITE) -> void:
-	var row := HBoxContainer.new()
+## The level it needs, what it is worth and how many there are.
+func _add_facts(item: ItemData) -> void:
+	var row := StatChip.flow(WIDTH)
 	add_child(row)
-	var name_label := _label(title, PanelStyle.DIM_COLOR)
-	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(name_label)
-	row.add_child(_label(value, Color.WHITE))
-	if change != "":
-		var change_label := _label(change, change_color)
-		change_label.custom_minimum_size.x = 52
-		change_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		row.add_child(change_label)
+	if item.level > 1 and item.kind != ItemData.Kind.MATERIAL:
+		row.add_child(level_chip(item.level, _player))
+	row.add_child(StatChip.create(&"price", str(item.sell_price()), PanelStyle.TITLE_COLOR))
+	var owned := _player.state.count_of(item)
+	if owned > 1:
+		row.add_child(StatChip.create(&"owned", str(owned)))
 
 
-func _label(message: String, color: Color) -> Label:
-	var label := Label.new()
-	label.text = message
-	label.add_theme_font_size_override("font_size", 14)
-	label.add_theme_color_override("font_color", color)
-	return label
+## Red while the player is not that far.
+static func level_chip(level: int, player: Player, font_size := 14) -> StatChip:
+	return StatChip.create(&"level", str(level), PanelStyle.BAD_COLOR if level > player.experience.level else Color.WHITE, font_size)
 
 
 func _add(message: String, font_size: int, color: Color) -> void:
@@ -158,10 +160,9 @@ static func _kind_of(item: ItemData) -> String:
 
 
 func _hint_for(item: ItemData, place: int) -> String:
-	if place == CharacterState.Place.GEAR:
-		return "You wear this. Drag it to the bag to take it off."
-	if place != CharacterState.Place.BAG:
+	if place < 0:
 		return ""
-	if item.is_gear():
-		return "Double click to wear it" if item.level <= _player.experience.level else "You are not strong enough for this yet"
-	return "Drag it to the bar to use it" if item.kind == ItemData.Kind.CONSUMABLE else ""
+	var more := "O: more about it"
+	if place == CharacterState.Place.BAG and item.is_gear() and item.level <= _player.experience.level:
+		return "Double click: wear it    " + more
+	return more

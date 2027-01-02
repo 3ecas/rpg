@@ -16,7 +16,8 @@ Keys: right click to walk, fight, gather, talk and shop, left click to select an
 | `figures/` | People and creatures in the world: their colors, gear and movements |
 | `effects/` | Everything that glows, flies or explodes |
 | `stage/` | The 3D scene: camera, light, fog and colors. The rules of the game stay on a flat plane below it |
-| `art/` | The pictures on abilities and window frames |
+| `art/` | The pictures on abilities, stats and window frames |
+| `stats/` | The stats that items, abilities and creatures show, each with an icon. Their power from 1 to 100 is in `items/item_power.gd` |
 | `enemies/` | Behavior, boss attacks and loot |
 | `companions/` | Caught creatures: who you have, their levels, and how they walk and fight with you |
 | `items/` | What an item is. `types/` has one script per sort of item |
@@ -32,7 +33,7 @@ Keys: right click to walk, fight, gather, talk and shop, left click to select an
 | `world/war/` | The two sides, who holds which outpost, attacks and garrisons |
 | `world/streaming/` | Loads the world around the player, and remembers what is gathered or defeated |
 | `world/regions/`, `world/settlements/`, `world/harvest/`, `world/objects/`, `world/dungeon/` | The parts of the world |
-| `ui/` | `style/` (skins, generated textures and the theme of every window), `hud/`, `map/`, `war/`, `companions/`, `quests/` (the journal), `codex/`, `item_card/`, `action_bar/`, `character_panel/`, `slot/`, `windows/` and `screens/` |
+| `ui/` | `style/` (skins, generated textures and the theme of every window), `hud/`, `map/`, `war/`, `companions/`, `quests/` (the journal), `codex/`, `item_card/`, `stats/` (icons with numbers), `action_bar/`, `character_panel/`, `slot/`, `windows/` and `screens/` |
 | `shared/` | Small pieces used by several folders, such as the loader and the checker for `data/` |
 
 The story: 12 chapters, one for each region on the mainland, from waking up at level 1 to the crater at level 60. Steps ask for armor, weapons, tools and food before the hard fights. An arrow shows where to go. Islands have bosses and tasks of their own.

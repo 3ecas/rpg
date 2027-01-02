@@ -2,11 +2,12 @@ class_name Codex
 ## Collects everything in the game for the encyclopedia. New files in data/
 ## show up here on their own.
 
-enum Section { GUIDE, LORE, REGIONS, SETTLEMENTS, AREAS, PEOPLE, CREATURES, BOSSES, SOLDIERS, WEAPONS, ARMOR, JEWELRY, CONSUMABLES, MATERIALS,
+enum Section { GUIDE, STATS, LORE, REGIONS, SETTLEMENTS, AREAS, PEOPLE, CREATURES, BOSSES, SOLDIERS, WEAPONS, ARMOR, JEWELRY, CONSUMABLES, MATERIALS,
 		LEGENDARIES, ABILITIES, WORKPLACES, FACTIONS }
 
 const NAMES: Dictionary[Section, String] = {
 	Section.GUIDE: "How to play",
+	Section.STATS: "Stats and their icons",
 	Section.LORE: "Lore",
 	Section.REGIONS: "Regions",
 	Section.SETTLEMENTS: "Cities and villages",
@@ -63,6 +64,8 @@ static func _build() -> void:
 	articles.sort_custom(func(a: CodexArticle, b: CodexArticle) -> bool: return a.order < b.order)
 	for article: CodexArticle in articles:
 		_add("article:%s" % article.id, article.title, Section.LORE if article.section == CodexArticle.Section.LORE else Section.GUIDE, article)
+	for stat in StatTypes.all():
+		_add("stat:%s" % stat.id, stat.title, Section.STATS, stat)
 	for region in Regions.all():
 		_add("region:%s" % region.id, region.display_name, Section.REGIONS, region, region, region.grass.lightened(0.45)).group = ""
 		for place in region.settlements:

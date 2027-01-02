@@ -15,9 +15,9 @@ func _fill() -> void:
 	var state := _player.state
 	_clear(_buy_list)
 	for item in ShopStock.of(_station.kind, _station.region):
-		_buy_list.add_child(ItemRow.create(item, item.display_name, item.facts(),
+		_buy_list.add_child(ItemRow.create(item, item.display_name, "",
 				"Buy %d" % item.price, state.coins >= item.price and state.has_room(item),
-				state.buy.bind(item)))
+				state.buy.bind(item), true))
 
 	_clear(_sell_list)
 	var listed: Array[ItemData] = []

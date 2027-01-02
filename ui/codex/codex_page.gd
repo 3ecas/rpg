@@ -40,6 +40,8 @@ func show_entry(entry: CodexEntry) -> void:
 		_show_faction(thing)
 	elif thing is CodexArticle:
 		_show_article(thing)
+	elif thing is StatData:
+		_show_stat(thing)
 
 
 func _show_article(article: CodexArticle) -> void:
@@ -48,6 +50,12 @@ func _show_article(article: CodexArticle) -> void:
 		_add("You do not know this yet. Follow the story.", PanelStyle.DIM_COLOR)
 	else:
 		_add(article.text)
+
+
+func _show_stat(stat: StatData) -> void:
+	_add_header(stat.title, "Stat", func(canvas: Control) -> void:
+		canvas.draw_texture_rect(stat.picture(), Rect2(Vector2.ZERO, canvas.size).grow(-14.0), false))
+	_add(stat.text)
 
 
 func _show_usable(thing: Usable) -> void:

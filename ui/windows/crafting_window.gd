@@ -15,5 +15,5 @@ func _fill() -> void:
 	_clear(_list)
 	for recipe in _recipes:
 		_list.add_child(ItemRow.create(recipe.result, recipe.result.display_name,
-				(recipe.result.facts() + "\n" + recipe.describe(_player.state)).strip_edges(), _station.action,
-				recipe.can_make(_player.state), recipe.make.bind(_player.state)))
+				recipe.describe(_player.state), _station.action,
+				recipe.can_make(_player.state), recipe.make.bind(_player.state), true))

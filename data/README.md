@@ -28,6 +28,7 @@ Everything you add or tweak lives in this folder, one file per thing. Click a fi
 | A region's level, colors, trees, rocks or towns | `regions/<name>/region.tres` |
 | The look of a spell: its bolts, hits and landing | `effects/themes/` |
 | Sparks, smoke, leaves, rain and other small flying things | `effects/bursts/` |
+| The name and text of a stat, such as armor | `stats/`. Its icon has the same name in `art/stats/` |
 | Light, fog and colors of the day, the cave or a region | `moods/` |
 | Names, jobs and small stories of people | `people.tres` |
 | The first and last pages of the story | `story/story.tres` |

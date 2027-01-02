@@ -76,49 +76,5 @@ func is_gear() -> bool:
 	return gear_slot != GearSlot.NONE
 
 
-## Short facts for shop and crafting rows.
-func facts() -> String:
-	var parts: Array[String] = []
-	if level > 1:
-		parts.append("Lv %d" % level)
-	if damage > 0:
-		parts.append("Damage %d" % damage)
-	if tool != Tool.NONE:
-		parts.append("%s speed x%.2f" % [TOOL_NAMES[tool].capitalize(), tool_power])
-	if armor > 0:
-		parts.append("Armor %d" % armor)
-	if health > 0:
-		parts.append("Health +%d" % health)
-	if might > 0.0:
-		parts.append("Might +%d%%" % roundi(might))
-	if critical > 0.0:
-		parts.append("Critical +%d%%" % roundi(critical))
-	if move_speed > 0.0:
-		parts.append("Speed +%d" % int(move_speed))
-	if heal > 0:
-		parts.append("Heals %d" % heal)
-	if haste_seconds > 0.0:
-		parts.append("Faster for %d s" % int(haste_seconds))
-	if buff_might > 0.0:
-		parts.append("Might +%d%% for %d s" % [roundi(buff_might), int(buff_seconds)])
-	if buff_guard > 0.0:
-		parts.append("Guard +%d%% for %d s" % [roundi(buff_guard), int(buff_seconds)])
-	if companion_heal > 0.0:
-		parts.append("Companions +%d%% health" % roundi(companion_heal * 100.0))
-	if catch_power > 0.0:
-		parts.append("Catches up to Lv %d" % catch_level)
-		parts.append("Strength %d%%" % roundi(catch_power * 100.0))
-	return "   ".join(parts)
-
-
 func tooltip() -> String:
-	var lines: Array[String] = [display_name]
-	if is_gear():
-		lines.append(Rarity.of(rarity).display_name)
-	if description != "":
-		lines.append(description)
-	if facts() != "":
-		lines.append_array(Array(facts().split("   ")))
-	if power != &"":
-		lines.append(GearPower.describe(power, power_value))
-	return "\n".join(lines)
+	return super() if power == &"" else "%s\n%s" % [super(), GearPower.describe(power, power_value)]

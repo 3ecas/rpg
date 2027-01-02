@@ -7,6 +7,7 @@ extends PanelContainer
 const BAG_COLUMNS := 8
 const LIST_HEIGHT := 346.0
 const SPACING := 2
+const STAT_WIDTH := 104.0
 ## The slots on both sides of the hero, from top to bottom.
 const LEFT_GEAR := [ItemData.GearSlot.HEAD, ItemData.GearSlot.CHEST, ItemData.GearSlot.HANDS, ItemData.GearSlot.LEGS, ItemData.GearSlot.FEET]
 const RIGHT_GEAR := [ItemData.GearSlot.WEAPON, ItemData.GearSlot.OFFHAND, ItemData.GearSlot.TALISMAN, ItemData.GearSlot.RING]
@@ -79,9 +80,9 @@ func _hero_side() -> Control:
 	row.add_child(doll)
 	row.add_child(_gear_column(RIGHT_GEAR))
 	_stats = GridContainer.new()
-	_stats.columns = 4
+	_stats.columns = 3
 	_stats.add_theme_constant_override("h_separation", 10)
-	_stats.add_theme_constant_override("v_separation", 1)
+	_stats.add_theme_constant_override("v_separation", 4)
 	side.add_child(_stats)
 	return side
 
@@ -183,33 +184,38 @@ func _refresh() -> void:
 	_room.text = "%d of %d slots used" % [CharacterState.BAG_SIZE - state.bag.count(null), CharacterState.BAG_SIZE]
 	_show_bag()
 	PanelStyle.clear(_stats)
-	_add_stat("Health", "%d / %d" % [_player.health, _player.max_health])
-	_add_stat("Armor", str(state.total_armor()))
-	_add_stat("Damage", str(_player.weapon_damage(weapon) if weapon != null else 0))
-	_add_stat("Spells", str(roundi(_player.spell_damage())))
-	_add_stat("Might", "+%d%%" % roundi((_player.might() - 1.0) * 100.0))
-	_add_stat("Critical", "%d%%" % (5 + roundi(state.total_critical())))
-	_add_stat("Speed", str(roundi(_player.speed())))
-	_add_stat("Level", str(_player.experience.level))
-
+	_add_stat(&"power", str(ItemPower.of_gear(state.gear)))
+	_add_stat(&"level", str(_player.experience.level))
+	_add_stat(&"health", "%d / %d" % [_player.health, _player.max_health])
+	_add_stat(&"armor", str(state.total_armor()))
+	_add_stat(&"damage", str(_player.weapon_damage(weapon) if weapon != null else 0))
+	_add_stat(&"spell", str(roundi(_player.spell_damage())))
+	_add_stat(&"might", "+%d%%" % roundi((_player.might() - 1.0) * 100.0))
+	_add_stat(&"critical", "%d%%" % (5 + roundi(state.total_critical())))
+	_add_stat(&"speed", str(roundi(_player.speed())))
 	# Abilities are only ever added, so add rows for the new ones.
 	for i in range(_ability_list.get_child_count(), _player.state.abilities.size()):
 		var ability := _player.state.abilities[i]
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 14)
 		row.add_child(SlotUI.create(_player, CharacterState.Place.ABILITY, i))
-		var text := Label.new()
-		text.text = "%s   (level %d, %.1f s)\n%s" % [ability.display_name, ability.unlock_level, ability.cooldown, ability.description]
+		var text := VBoxContainer.new()
 		text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		text.add_theme_constant_override("separation", 0)
+		var line := StatChip.flow(700)
+		var title := Label.new()
+		title.text = ability.display_name
+		line.add_child(title)
+		line.add_child(StatChip.create(&"level", str(ability.unlock_level)))
+		line.add_child(StatChip.create(&"cooldown", "%s s" % String.num(ability.cooldown, 1)))
+		text.add_child(line)
+		var description := PanelStyle.text(ability.description, 14, PanelStyle.DIM_COLOR)
+		text.add_child(description)
 		row.add_child(text)
 		_ability_list.add_child(row)
 
 
-func _add_stat(title: String, value: String) -> void:
-	for part: Array in [[title, 64.0, PanelStyle.DIM_COLOR], [value, 86.0, Color.WHITE]]:
-		var label := Label.new()
-		label.text = part[0]
-		label.custom_minimum_size.x = part[1]
-		label.add_theme_font_size_override("font_size", 14)
-		label.add_theme_color_override("font_color", part[2])
-		_stats.add_child(label)
+func _add_stat(stat: StringName, value: String) -> void:
+	var chip := StatChip.create(stat, value)
+	chip.custom_minimum_size.x = STAT_WIDTH
+	_stats.add_child(chip)

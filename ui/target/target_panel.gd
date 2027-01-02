@@ -74,8 +74,13 @@ func _draw() -> void:
 	var half := (WIDTH - EDGE * 2.0) / 2.0
 	for i in _info.stats.size():
 		var at := Vector2(EDGE + (i % 2) * (half + 4.0), y + floorf(i / 2.0) * ROW + 12.0)
-		_write(at, _info.stats[i][0], 12, PanelStyle.DIM_COLOR, half - 4.0)
-		_write(at, _info.stats[i][1], 12, _info.stats[i][2], half - 4.0, HORIZONTAL_ALIGNMENT_RIGHT)
+		var stat := StatTypes.find(_info.stats[i][0])
+		if stat != null:
+			draw_texture_rect(stat.picture(), Rect2(at.x, at.y - 12.0, 15, 15), false)
+			_write(at + Vector2(21, 0), _info.stats[i][1], 12, _info.stats[i][2], half - 25.0)
+		else:
+			_write(at, _info.stats[i][0], 12, PanelStyle.DIM_COLOR, half - 4.0)
+			_write(at, _info.stats[i][1], 12, _info.stats[i][2], half - 4.0, HORIZONTAL_ALIGNMENT_RIGHT)
 	y += ceilf(_info.stats.size() / 2.0) * ROW
 	if _info.note != "":
 		draw_multiline_string(get_theme_default_font(), Vector2(EDGE, y + 14.0), _info.note, HORIZONTAL_ALIGNMENT_LEFT, WIDTH - EDGE * 2.0, 12, NOTE_LINES, PanelStyle.TEXT_COLOR)

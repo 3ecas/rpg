@@ -139,7 +139,9 @@ func _draw_thing(here: Usable, font: Font) -> void:
 	var tint := Color.WHITE if count > 0 else Color(0.4, 0.4, 0.4)
 	VectorArt.draw(self, here, Rect2((size - Vector2(38, 38)) / 2.0, Vector2(38, 38)), tint)
 
-	if here is ItemData and here.max_stack > 1:
+	if here is ItemData and here.is_gear() and place != CharacterState.Place.BAR:
+		PowerBadge.write_small(self, here, Vector2(0, size.y - 6), size.x - 6)
+	elif here is ItemData and here.max_stack > 1:
 		var at := Vector2(0, size.y - 6)
 		draw_string_outline(font, at, str(count), HORIZONTAL_ALIGNMENT_RIGHT, size.x - 6, 14, 4, Color.BLACK)
 		draw_string(font, at, str(count), HORIZONTAL_ALIGNMENT_RIGHT, size.x - 6, 14)
