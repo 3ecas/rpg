@@ -14,12 +14,11 @@ func set_person(from: Person, quest_log: QuestLog) -> void:
 	size = 40.0
 	title = person.display_name
 	region = person.site.region
-	_color = person.color
 
 
 func _ready() -> void:
 	super()
-	_sign = WorldLabel.create("", HALF + 12.0, 26)
+	_sign = WorldLabel.create("", top() + 6.0, 26)
 	_sign.add_theme_color_override("font_color", Color(1.0, 0.85, 0.25))
 	add_child(_sign)
 	_log.changed.connect(_refresh)
@@ -34,6 +33,9 @@ func open_window() -> StationWindow:
 	return QuestWindow.new()
 
 
+func top() -> float:
+	return 17.0
+
+
 func _draw() -> void:
-	draw_circle(Vector2.ZERO, HALF - 1.0, _color)
-	draw_circle(Vector2(0, -2), 3.0, Color(0.95, 0.8, 0.65))
+	PersonArt.draw(self, PersonArt.villager(person), Vector2(0, HALF), 23.0)

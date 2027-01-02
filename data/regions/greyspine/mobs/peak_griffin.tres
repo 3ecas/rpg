@@ -10,6 +10,6 @@ display_name = "Peak Griffin"
 description = "Nests on the highest ledge and owns everything it can see from there."
 role = ExtResource("1_bvwb7")
 order = 20
-shape = 3
+look = &"bird"
 color = Color(0.8156863, 0.65882355, 0.3529412, 1)
 loot = Array[StringName]([&"hide"])

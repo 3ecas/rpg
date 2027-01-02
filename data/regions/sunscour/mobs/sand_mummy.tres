@@ -10,6 +10,6 @@ display_name = "Sand Mummy"
 description = "Buried with honors, woken without any."
 role = ExtResource("1_42n52")
 order = 40
-shape = 1
+look = &"zombie"
 color = Color(0.8784314, 0.8156863, 0.627451, 1)
 loot = Array[StringName]([&"cloth"])

@@ -12,9 +12,10 @@ extends Resource
 @export var return_seconds := 600.0
 
 @export_group("Looks")
-@export var shape := EnemyData.Shape.CIRCLE
+## A picture in art/nature/.
+@export var look := &"rock"
 @export var color := Color.WHITE
-## Shown in the middle of trees.
+## Of the wood, for trees.
 @export var trunk := Color.TRANSPARENT
 @export var radius_min := 8.0
 @export var radius_max := 12.0

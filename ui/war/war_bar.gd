@@ -5,8 +5,11 @@ extends Control
 const WIDTH := 170.0
 ## The news about attacks needs more room than the bar.
 const TEXT_WIDTH := 340.0
+## Seconds between two looks at the war.
+const REFRESH := 0.25
 
 var _war: War
+var _wait := 0.0
 
 
 func setup(war: War) -> void:
@@ -19,9 +22,12 @@ func setup(war: War) -> void:
 	offset_bottom = 210.0
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	visible = not get_tree().paused
-	queue_redraw()
+	_wait -= delta
+	if _wait <= 0.0:
+		_wait = REFRESH
+		queue_redraw()
 
 
 func _draw() -> void:
@@ -29,7 +35,7 @@ func _draw() -> void:
 	var light := Factions.find(&"light")
 	var dark := Factions.find(&"dark")
 	var share := _war.count(light.id) / maxf(total, 1.0)
-	draw_style_box(UiStyle.box(&"inset", 4), Rect2(-4, -4, WIDTH + 8, 16))
+	UiStyle.draw(self, &"inset", Rect2(-4, -4, WIDTH + 8, 16))
 	draw_rect(Rect2(0, 0, WIDTH * share, 8), light.color.darkened(0.25))
 	draw_rect(Rect2(WIDTH * share, 0, WIDTH * (1.0 - share), 8), dark.color.darkened(0.25))
 	draw_rect(Rect2(0, 0, WIDTH * share, 3), light.color)

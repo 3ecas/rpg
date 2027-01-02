@@ -135,7 +135,13 @@ func _draw() -> void:
 	draw_arc(Vector2.ZERO, RADIUS, 0.0, TAU, 64, Color(0, 0, 0, 0.35), 3.0)
 	draw_arc(Vector2.ZERO, RADIUS, -PI / 2.0, -PI / 2.0 + TAU * _raised, 64, Color(color, 0.85), 3.0)
 	# The flag climbs its pole.
-	draw_circle(Vector2.ZERO, 7.0, site.region.rock.darkened(0.3))
-	draw_line(Vector2.ZERO, Vector2(0, -46), Color(0.35, 0.28, 0.22), 2.5)
+	VectorArt.draw_shadow(self, Vector2(0, 3), 26.0)
+	draw_texture_rect(VectorArt.picture("nature/rock", site.region.rock), Rect2(-11, -13, 22, 22), false)
+	draw_line(Vector2(0, -2), Vector2(0, -47), Color(0.11, 0.09, 0.13), 4.0)
+	draw_line(Vector2(0, -2), Vector2(0, -46), Color(0.55, 0.4, 0.25), 2.0)
 	var top := -14.0 - 31.0 * _raised
-	draw_colored_polygon(PackedVector2Array([Vector2(1, top), Vector2(24, top + 3), Vector2(17, top + 8), Vector2(24, top + 14), Vector2(1, top + 14)]), color)
+	var wave := sin(Time.get_ticks_msec() * 0.004) * 1.5
+	var flag := PackedVector2Array([Vector2(1, top), Vector2(12, top + 2 + wave), Vector2(25, top + 1 - wave), Vector2(18, top + 8), Vector2(25, top + 15 - wave), Vector2(12, top + 15 + wave), Vector2(1, top + 14)])
+	draw_colored_polygon(flag, color)
+	flag.append(flag[0])
+	draw_polyline(flag, Color(0.11, 0.09, 0.13), 1.2)

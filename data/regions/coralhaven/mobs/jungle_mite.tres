@@ -9,5 +9,6 @@ id = &"jungle_mite"
 display_name = "Jungle Mite"
 description = "Gets in everywhere. Everywhere."
 role = ExtResource("1_oa2xv")
+look = &"beetle"
 color = Color(0.70980394, 0.7882353, 0.29803923, 1)
 loot = Array[StringName]([&"essence"])

@@ -10,6 +10,6 @@ display_name = "Mangrove Lurker"
 description = "Looks like a root. Is not a root."
 role = ExtResource("1_xmumm")
 order = 40
-shape = 5
+look = &"lizard"
 color = Color(0.47843137, 0.2901961, 0.23529412, 1)
 loot = Array[StringName]([&"hide"])

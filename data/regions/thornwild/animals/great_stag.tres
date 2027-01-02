@@ -9,6 +9,6 @@ id = &"great_stag"
 display_name = "Great Stag"
 description = "Its antlers have more rings than most trees."
 role = ExtResource("1_yoa0d")
-shape = 3
+look = &"deer"
 color = Color(0.65882355, 0.4627451, 0.24313726, 1)
 loot = Array[StringName]([&"meat", &"hide"])

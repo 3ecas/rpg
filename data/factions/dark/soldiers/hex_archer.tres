@@ -10,6 +10,6 @@ display_name = "Hex Archer"
 description = "Whispers a name to each arrow. Sometimes the right one."
 role = ExtResource("1_6403d")
 order = 10
-shape = 1
+look = &"mage"
 color = Color(0.5647059, 0.3764706, 0.7529412, 1)
 loot = Array[StringName]([&"cloth"])

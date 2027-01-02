@@ -6,7 +6,7 @@ extends Usable
 enum Effect { DASH, BLINK, WHIRLWIND, BOLT, NOVA, BLAST, RAIN, CHAIN, HEAL, WARD, EMPOWER }
 
 @export var effect := Effect.DASH
-## Name of its picture in shared/ability_glyphs.gd.
+## Name of its picture in art/abilities/.
 @export var glyph: StringName
 ## Learned at this level.
 @export var unlock_level := 1

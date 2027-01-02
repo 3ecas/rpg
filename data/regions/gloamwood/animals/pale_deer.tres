@@ -10,6 +10,6 @@ display_name = "Pale Deer"
 description = "White as a candle and just as quiet."
 role = ExtResource("1_3c8ar")
 order = 10
-shape = 3
+look = &"deer"
 color = Color(0.84705883, 0.8156863, 0.8784314, 1)
 loot = Array[StringName]([&"meat", &"hide"])

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 152" width="152" height="152">
+<g stroke="#1c1822" stroke-width="2" stroke-linejoin="round">
+<circle cx="76" cy="76" r="68" fill="none" stroke="#1c1822" stroke-width="11"/>
+<circle cx="76" cy="76" r="68" fill="none" stroke="#5c5048" stroke-width="7"/>
+<path fill="none" stroke="#c8ac84" stroke-width="2.1" d="M8 76 A68 68 0 0 1 76 8"/>
+<circle fill="#c08c3c" cx="141.7" cy="93.6" r="3.5"/>
+<circle fill="#c08c3c" cx="124.1" cy="124.1" r="3.5"/>
+<circle fill="#c08c3c" cx="93.6" cy="141.7" r="3.5"/>
+<circle fill="#c08c3c" cx="58.4" cy="141.7" r="3.5"/>
+<circle fill="#c08c3c" cx="27.9" cy="124.1" r="3.5"/>
+<circle fill="#c08c3c" cx="10.3" cy="93.6" r="3.5"/>
+<circle fill="#c08c3c" cx="10.3" cy="58.4" r="3.5"/>
+<circle fill="#c08c3c" cx="27.9" cy="27.9" r="3.5"/>
+<circle fill="#c08c3c" cx="58.4" cy="10.3" r="3.5"/>
+<circle fill="#c08c3c" cx="93.6" cy="10.3" r="3.5"/>
+<circle fill="#c08c3c" cx="124.1" cy="27.9" r="3.5"/>
+<circle fill="#c08c3c" cx="141.7" cy="58.4" r="3.5"/>
+</g>
+</svg>

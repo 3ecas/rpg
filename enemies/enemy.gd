@@ -57,6 +57,7 @@ var _hurt_by_player := false
 ## Seconds it is held in a snare.
 var _held := 0.0
 var _label: WorldLabel
+var _looks_left := false
 var _boss: BossAttacks
 
 
@@ -84,7 +85,7 @@ func _ready() -> void:
 	circle.radius = radius
 	$CollisionShape2D.shape = circle
 	var title := "%s%s  Lv %d" % ["Elite " if is_elite else "", data.display_name, level]
-	_label = WorldLabel.create(title, radius + 9.0, 15 if data.is_boss else 11)
+	_label = WorldLabel.create(title, CreatureArt.top(radius) + 4.0, 15 if data.is_boss else 11)
 	add_child(_label)
 	if data.is_boss:
 		_boss = BossAttacks.new(self)
@@ -435,22 +436,22 @@ func _learn() -> void:
 
 
 func _draw() -> void:
-	var color: Color = data.color
+	var tint := Color.WHITE
 	if _flash > 0.0:
-		color = Color.WHITE
+		tint = Color(3.0, 3.0, 3.0)
 	elif _windup > 0.0:
-		color = color.lerp(Color(1, 0.3, 0.1), 0.6)
+		tint = Color(1.7, 0.75, 0.55)
 	elif _slow > 0.0:
-		color = color.lerp(Color(0.5, 0.85, 1.0), 0.5)
-	var outline := Color.TRANSPARENT
+		tint = Color(0.65, 0.95, 1.5)
+	var ring := Color.TRANSPARENT
 	if is_elite:
-		outline = Color(1.0, 0.85, 0.3)
+		ring = Color(1.0, 0.85, 0.3)
 	elif is_soldier():
-		outline = Factions.color_of(data.faction)
+		ring = Factions.color_of(data.faction)
 	elif data.is_boss:
-		outline = Color(0.1, 0.05, 0.1)
-	Shapes.draw(self, data.shape, radius, color, outline)
+		ring = Color(0.95, 0.25, 0.2)
+	if absf(velocity.x) > 6.0:
+		_looks_left = velocity.x < 0.0
+	CreatureArt.draw(self, data, radius, ring, tint, _looks_left, CreatureArt.step_of(velocity, get_instance_id() % 7))
 	if health < max_health:
-		var width := radius * 2.0 + 4.0
-		draw_rect(Rect2(-width / 2.0, -radius - 7, width, 2), Color(0, 0, 0, 0.7))
-		draw_rect(Rect2(-width / 2.0, -radius - 7, width * health / max_health, 2), Color(0.35, 0.7, 1.0) if is_ally else Color(0.9, 0.25, 0.25))
+		CreatureArt.draw_health(self, radius, float(health) / max_health, Color(0.35, 0.7, 1.0) if is_ally else Color(0.95, 0.28, 0.25))

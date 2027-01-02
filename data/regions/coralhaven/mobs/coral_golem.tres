@@ -10,6 +10,6 @@ display_name = "Coral Golem"
 description = "The reef grew legs the year the lagoon went quiet."
 role = ExtResource("1_0is7o")
 order = 50
-shape = 4
+look = &"golem"
 color = Color(0.8901961, 0.5411765, 0.5019608, 1)
 loot = Array[StringName]([&"stone"])

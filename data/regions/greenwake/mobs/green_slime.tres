@@ -9,5 +9,6 @@ id = &"green_slime"
 display_name = "Green Slime"
 description = "The first thing every child in the Vale is told not to poke."
 role = ExtResource("1_40po0")
+look = &"slime"
 color = Color(0.37254903, 0.7529412, 0.3764706, 1)
 loot = Array[StringName]([&"essence"])

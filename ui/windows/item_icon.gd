@@ -17,7 +17,7 @@ func _make_custom_tooltip(_text: String) -> Object:
 
 
 func _draw() -> void:
-	draw_texture_rect(UiArt.texture(&"slot"), Rect2(-4, -4, 48, 48), false)
+	UiStyle.draw(self, &"slot", Rect2(-4, -4, 48, 48))
 	if _item.rarity > 0:
 		draw_texture_rect(UiArt.texture(&"glow"), Rect2(0, 0, 40, 40), false, Color(Rarity.of(_item.rarity).color, 0.5))
-	PlaceholderArt.draw(self, _item, Rect2(4, 4, 32, 32))
+	VectorArt.draw(self, _item, Rect2(4, 4, 32, 32))

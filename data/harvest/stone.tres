@@ -11,6 +11,6 @@ drop_max = 4
 where = 1
 share = 0.55
 order = 10
-shape = 4
 radius_min = 6.0
 radius_max = 10.0
+look = &"rock"

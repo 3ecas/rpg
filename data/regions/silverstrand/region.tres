@@ -95,7 +95,7 @@ wall = Color(0.70980394, 0.6745098, 0.6117647, 1)
 trees = 0.3
 cliffs = 0.08
 rivers = 0.7
-tree_shape = 5
+tree = &"tree_palm"
 material_names = Dictionary[StringName, String]({
 &"cloth": "Sailcloth",
 &"essence": "Tide Essence",

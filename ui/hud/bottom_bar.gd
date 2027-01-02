@@ -46,6 +46,6 @@ func _refresh() -> void:
 
 
 func _draw() -> void:
-	draw_style_box(UiStyle.box(&"plate", 16, 0, 0, true), Rect2(-WIDTH / 2.0, -HEIGHT, WIDTH, HEIGHT - 2.0))
+	UiStyle.draw(self, &"plate", Rect2(-WIDTH / 2.0, -HEIGHT, WIDTH, HEIGHT - 2.0))
 	var crest := UiArt.texture(&"crest")
 	draw_texture(crest, Vector2(-crest.get_width() / 2.0, -HEIGHT - 26.0))

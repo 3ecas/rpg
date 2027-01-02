@@ -10,6 +10,6 @@ display_name = "Canyon Ram"
 description = "Climbs walls for fun and knocks others off for more fun."
 role = ExtResource("1_vmbo3")
 order = 10
-shape = 2
+look = &"goat"
 color = Color(0.78431374, 0.72156864, 0.627451, 1)
 loot = Array[StringName]([&"meat", &"hide"])

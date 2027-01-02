@@ -15,6 +15,7 @@ var empty_label := ""
 var _can_receive := false
 var _hovered := false
 var _is_drag_source := false
+var _was_cooling := false
 
 
 static func create(for_player: Player, in_place: CharacterState.Place, at: int) -> SlotUI:
@@ -37,9 +38,14 @@ func _ready() -> void:
 	refresh()
 
 
+## Only a running cooldown changes from frame to frame.
 func _process(_delta: float) -> void:
-	if place == CharacterState.Place.BAR:
+	if place != CharacterState.Place.BAR:
+		return
+	var is_cooling := thing() != null and player.cooldowns.has(thing().id)
+	if is_cooling or _was_cooling:
 		queue_redraw()
+	_was_cooling = is_cooling
 
 
 func refresh() -> void:
@@ -95,12 +101,12 @@ func _notification(what: int) -> void:
 
 func _draw() -> void:
 	var box := Rect2(Vector2.ZERO, size)
-	draw_texture_rect(UiArt.texture(&"slot"), box, false)
+	UiStyle.draw(self, &"slot", box)
 	if thing() is ItemData and thing().rarity > 0:
 		draw_texture_rect(UiArt.texture(&"glow"), box.grow(-4), false, Color(Rarity.of(thing().rarity).color, 0.5))
 	# Too strong for the player.
 	if place == CharacterState.Place.BAG and thing() is ItemData and thing().is_gear() and thing().level > player.experience.level:
-		draw_rect(box, Color(0.6, 0.1, 0.1, 0.3))
+		draw_rect(box.grow(-5), Color(0.6, 0.1, 0.1, 0.3))
 	var border := Color.TRANSPARENT
 	if thing() is ItemData and thing().rarity > 0:
 		border = Rarity.of(thing().rarity).color.darkened(0.15)
@@ -109,7 +115,7 @@ func _draw() -> void:
 	elif _hovered:
 		border = Color(0.95, 0.85, 0.5)
 	if border.a > 0.0:
-		draw_rect(box.grow(-3), border, false, 2.0)
+		UiStyle.draw_outline(self, box.grow(-2), border, 2, 7)
 
 	var font := get_theme_default_font()
 	var here := thing()
@@ -131,7 +137,7 @@ func _draw_thing(here: Usable, font: Font) -> void:
 	elif place == CharacterState.Place.BAR and here is ItemData:
 		count = player.state.count_of(here)
 	var tint := Color.WHITE if count > 0 else Color(0.4, 0.4, 0.4)
-	PlaceholderArt.draw(self, here, Rect2((size - Vector2(32, 32)) / 2.0, Vector2(32, 32)), tint)
+	VectorArt.draw(self, here, Rect2((size - Vector2(38, 38)) / 2.0, Vector2(38, 38)), tint)
 
 	if here is ItemData and here.max_stack > 1:
 		var at := Vector2(0, size.y - 6)
@@ -139,7 +145,7 @@ func _draw_thing(here: Usable, font: Font) -> void:
 		draw_string(font, at, str(count), HORIZONTAL_ALIGNMENT_RIGHT, size.x - 6, 14)
 	if place == CharacterState.Place.BAR and player.cooldowns.has(here.id):
 		var left: float = clampf(player.cooldowns[here.id] / here.cooldown, 0.0, 1.0)
-		draw_rect(Rect2(2, 2 + (size.y - 4) * (1.0 - left), size.x - 4, (size.y - 4) * left), Color(0, 0, 0, 0.6))
+		draw_rect(Rect2(4, 4 + (size.y - 8) * (1.0 - left), size.x - 8, (size.y - 8) * left), Color(0, 0, 0, 0.6))
 
 
 class DragPreview extends Control:
@@ -149,4 +155,4 @@ class DragPreview extends Control:
 		_thing = dragged
 
 	func _draw() -> void:
-		PlaceholderArt.draw(self, _thing, Rect2(-20, -20, 40, 40), Color(1, 1, 1, 0.85))
+		VectorArt.draw(self, _thing, Rect2(-20, -20, 40, 40), Color(1, 1, 1, 0.85))

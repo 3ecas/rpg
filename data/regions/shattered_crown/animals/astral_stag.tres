@@ -9,6 +9,6 @@ id = &"astral_stag"
 display_name = "Astral Stag"
 description = "Each of its points is a small cold light."
 role = ExtResource("1_c61ut")
-shape = 3
+look = &"deer"
 color = Color(0.78431374, 0.72156864, 1, 1)
 loot = Array[StringName]([&"meat", &"hide"])

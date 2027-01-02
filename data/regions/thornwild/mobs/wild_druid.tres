@@ -10,6 +10,6 @@ display_name = "Wild Druid"
 description = "Gave up their name so the forest would take them in. It kept its promise."
 role = ExtResource("1_oixv0")
 order = 20
-shape = 5
+look = &"mage"
 color = Color(0.47843137, 0.79607844, 0.3529412, 1)
 loot = Array[StringName]([&"cloth"])

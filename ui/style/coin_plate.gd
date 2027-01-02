@@ -16,6 +16,6 @@ func show_amount(amount: int) -> void:
 
 
 func _draw() -> void:
-	draw_style_box(UiStyle.box(&"inset", 4), Rect2(Vector2.ZERO, size))
+	UiStyle.draw(self, &"inset", Rect2(Vector2.ZERO, size))
 	Coin.draw(self, Vector2(16, size.y / 2.0), 6.0)
 	draw_string(get_theme_default_font(), Vector2(0, size.y / 2.0 + 5), str(_amount), HORIZONTAL_ALIGNMENT_RIGHT, size.x - 10, 15, Coin.COLOR)

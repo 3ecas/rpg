@@ -1,6 +1,8 @@
 class_name Harvests
 ## Makes what can be gathered in each region from the files in data/harvest/.
 
+const LEAF := Color(0.36, 0.6, 0.24)
+
 static var _types: Array[HarvestType] = []
 ## HarvestType -> the version of each region, by tier.
 static var _all: Dictionary[HarvestType, Array] = {}
@@ -48,10 +50,10 @@ static func _create(type: HarvestType, region: RegionData) -> HarvestData:
 	data.return_seconds = type.return_seconds
 	data.radius_min = type.radius_min
 	data.radius_max = type.radius_max
-	data.shape = type.shape
+	data.look = type.look
 	data.color = data.drop.color
 	if type.is_tree:
-		data.shape = region.tree_shape
-		data.color = region.grass_dark.lerp(data.drop.color, 0.25).darkened(0.12)
+		data.look = region.tree
+		data.color = region.grass_dark.lerp(LEAF, region.leaf_green).lerp(data.drop.color, 0.08)
 		data.trunk = data.drop.color
 	return data

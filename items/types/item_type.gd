@@ -12,9 +12,9 @@ extends Resource
 @export var material: StringName
 ## The color of the item. Leave it clear to use the color of the material.
 @export var own_color := Color.TRANSPARENT
-## Name of a placeholder pattern in shared/placeholder_art.gd.
+## Name of its picture in art/items/.
 @export var shape: StringName
-## Real art, once there is some. It replaces the pattern.
+## Another picture to use instead, in any format.
 @export var icon: Texture2D
 @export_multiline var description := ""
 ## Compared to the base price of the region's level.

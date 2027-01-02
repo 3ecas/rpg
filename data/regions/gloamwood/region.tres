@@ -92,7 +92,7 @@ roof = Color(0.2901961, 0.22745098, 0.36862746, 1)
 wall = Color(0.3137255, 0.3137255, 0.41568628, 1)
 trees = 0.72
 cliffs = 0.14
-tree_shape = 1
+tree = &"tree_pine"
 material_names = Dictionary[StringName, String]({
 &"cloth": "Shroudcloth",
 &"essence": "Gloom Essence",

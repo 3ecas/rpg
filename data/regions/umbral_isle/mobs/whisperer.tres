@@ -10,6 +10,6 @@ display_name = "Whisperer"
 description = "It tells each listener a different lie, and all of them are about you."
 role = ExtResource("1_ei7iu")
 order = 30
-shape = 5
+look = &"ghost"
 color = Color(0.62352943, 0.49803922, 1, 1)
 loot = Array[StringName]([&"essence"])

@@ -10,5 +10,6 @@ display_name = "Gray Seal"
 description = "Watches the war from the rocks and barks at both sides."
 role = ExtResource("1_0ok3j")
 order = 10
+look = &"seal"
 color = Color(0.5411765, 0.57254905, 0.6039216, 1)
 loot = Array[StringName]([&"meat", &"hide"])

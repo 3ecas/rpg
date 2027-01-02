@@ -10,6 +10,6 @@ display_name = "Mire Witch"
 description = "Trades in warts, whispers and weather."
 role = ExtResource("1_bpihs")
 order = 10
-shape = 5
+look = &"mage"
 color = Color(0.6039216, 0.37254903, 0.6901961, 1)
 loot = Array[StringName]([&"cloth"])

@@ -195,7 +195,6 @@ func _press(action: StringName) -> void:
 func _restyle(skin: UiSkin) -> void:
 	UiStyle.choose(skin)
 	bottom.restyle()
-	buttons.restyle()
 	propagate_call("queue_redraw")
 
 

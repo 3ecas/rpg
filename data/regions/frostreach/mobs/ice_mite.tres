@@ -10,5 +10,6 @@ display_name = "Ice Mite"
 description = "Chews through fur, leather and fingers."
 role = ExtResource("1_gtj8y")
 order = 40
+look = &"beetle"
 color = Color(0.5411765, 0.8156863, 0.9098039, 1)
 loot = Array[StringName]([&"essence"])

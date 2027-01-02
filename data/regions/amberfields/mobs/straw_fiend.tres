@@ -10,6 +10,6 @@ display_name = "Straw Fiend"
 description = "A scarecrow with something in the sack that is not straw."
 role = ExtResource("1_3ox7q")
 order = 10
-shape = 5
+look = &"plant"
 color = Color(0.8784314, 0.7607843, 0.3529412, 1)
 loot = Array[StringName]([&"essence"])

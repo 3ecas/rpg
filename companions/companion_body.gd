@@ -30,6 +30,7 @@ var _stuck := 0.0
 var _quiet := 0.0
 var _healing := 0.0
 var _label: WorldLabel
+var _looks_left := false
 
 
 func _init(from: Companion, player: Player, companions: Companions) -> void:
@@ -49,7 +50,7 @@ func _ready() -> void:
 	var shape := CollisionShape2D.new()
 	shape.shape = circle
 	add_child(shape)
-	_label = WorldLabel.create("", radius + 9.0)
+	_label = WorldLabel.create("", CreatureArt.top(radius) + 4.0)
 	_label.add_theme_color_override("font_color", Color(0.55, 1.0, 0.75))
 	add_child(_label)
 	update_label()
@@ -188,13 +189,13 @@ func _rest(delta: float) -> void:
 
 
 func _draw() -> void:
-	var color := companion.data.color
+	var tint := Color.WHITE
 	if _flash > 0.0:
-		color = Color.WHITE
+		tint = Color(3.0, 3.0, 3.0)
 	elif _windup > 0.0:
-		color = color.lightened(0.4)
-	Shapes.draw(self, companion.data.shape, radius, color, Color(0.55, 1.0, 0.75))
+		tint = Color(1.4, 1.4, 1.4)
+	if absf(velocity.x) > 6.0:
+		_looks_left = velocity.x < 0.0
+	CreatureArt.draw(self, companion.data, radius, Color(0.55, 1.0, 0.75), tint, _looks_left, CreatureArt.step_of(velocity))
 	if companion.health < companion.max_health():
-		var width := radius * 2.0 + 4.0
-		draw_rect(Rect2(-width / 2.0, -radius - 7, width, 2), Color(0, 0, 0, 0.7))
-		draw_rect(Rect2(-width / 2.0, -radius - 7, width * companion.health / companion.max_health(), 2), Color(0.4, 0.95, 0.55))
+		CreatureArt.draw_health(self, radius, float(companion.health) / companion.max_health(), Color(0.4, 0.95, 0.55))

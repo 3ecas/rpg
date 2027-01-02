@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<g stroke="#1c1822" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#787878" d="M8 61C6 46 12 34 20 36C26 24 38 24 44 36C52 34 58 46 56 61Z"/>
+<path fill="#b4b4b4" d="M22 14C16 8 12 10 11 14C14 20 18 21 22 20Z"/>
+<g transform="matrix(-1 0 0 1 64 0)"><path fill="#b4b4b4" d="M22 14C16 8 12 10 11 14C14 20 18 21 22 20Z"/>
+</g><path fill="#787878" d="M24 9Q32 2 40 9L38 16H26Z"/>
+<path fill="#b4b4b4" d="M32 9C42 9 45 17 43 26L42 42C42 52 38 55 32 55C26 55 22 52 22 42L21 26C19 17 22 9 32 9Z"/>
+<path fill="#dcdcdc" stroke="none" d="M32 36C39 36 40 41 39.5 45C39 51 36 52.5 32 52.5S25 51 24.5 45C24 41 25 36 32 36Z"/>
+<circle fill="#ffffff" stroke="none" cx="26" cy="23" r="3.6"/>
+<circle fill="#1c1822" stroke="none" cx="26.72" cy="23.54" r="2.09"/>
+<g transform="matrix(-1 0 0 1 64 0)"><circle fill="#ffffff" stroke="none" cx="26" cy="23" r="3.6"/>
+<circle fill="#1c1822" stroke="none" cx="26.72" cy="23.54" r="2.09"/>
+</g><path fill="none" d="M21.5 20.500Q26 17 30.5 20M33.5 20Q38 17 42.5 20.500M28 48Q32 51 36 48"/>
+<ellipse fill="#1c1822" stroke="none" cx="29.5" cy="41" rx="1.4" ry="2.2"/>
+<g transform="matrix(-1 0 0 1 64 0)"><ellipse fill="#1c1822" stroke="none" cx="29.5" cy="41" rx="1.4" ry="2.2"/>
+</g>
+</g>
+</svg>

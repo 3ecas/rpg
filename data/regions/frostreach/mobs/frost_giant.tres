@@ -10,6 +10,6 @@ display_name = "Frost Giant"
 description = "Breaks the ice for water and breaks the rest for warmth."
 role = ExtResource("1_0mhpt")
 order = 10
-shape = 2
+look = &"giant"
 color = Color(0.47843137, 0.627451, 0.78431374, 1)
 loot = Array[StringName]([&"essence"])

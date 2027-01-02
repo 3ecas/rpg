@@ -41,5 +41,6 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var bob := roundf(sin(Time.get_ticks_msec() / 300.0))
-	PlaceholderArt.draw(self, item, Rect2(-6, -6 + bob, 12, 12))
+	var bob := sin(Time.get_ticks_msec() / 300.0) * 1.2
+	VectorArt.draw_shadow(self, Vector2(0, 7), 10.0)
+	VectorArt.draw(self, item, Rect2(-7, -8 + bob, 14, 14))

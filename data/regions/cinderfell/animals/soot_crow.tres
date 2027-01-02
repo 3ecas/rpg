@@ -10,6 +10,6 @@ display_name = "Soot Crow"
 description = "Was white once, so the story goes."
 role = ExtResource("1_j3l8j")
 order = 20
-shape = 1
+look = &"bird"
 color = Color(0.12156863, 0.101960786, 0.10980392, 1)
 loot = Array[StringName]([&"meat", &"hide"])

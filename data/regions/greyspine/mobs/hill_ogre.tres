@@ -10,6 +10,6 @@ display_name = "Hill Ogre"
 description = "Thinks slowly, hits early."
 role = ExtResource("1_jo2bj")
 order = 30
-shape = 2
+look = &"giant"
 color = Color(0.64705884, 0.5411765, 0.3529412, 1)
 loot = Array[StringName]([&"hide"])

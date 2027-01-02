@@ -28,6 +28,8 @@ const DASH_TIME := 0.16
 const SWING_TIME := 0.18
 const WAKE_TIME := 2.2
 const WORLD_MASK := 1
+## Of the picture, in the world.
+const HEIGHT := 24.0
 ## How far a snare can be thrown, and how close to a creature the mouse has to be.
 const SNARE_REACH := 95.0
 const SNARE_AIM := 26.0
@@ -434,35 +436,61 @@ func take_damage(amount: int, attacker_level := 1) -> void:
 
 
 func _draw() -> void:
-	var color := Color(0.3, 0.55, 0.95)
+	var tint := Color.WHITE
 	if _flash > 0.0:
-		color = Color(1, 0.4, 0.4)
+		tint = Color(2.2, 0.8, 0.8)
 	elif health <= 0 or _waking > 0.5:
-		color = color.darkened(0.5)
-	draw_circle(Vector2.ZERO, 6.0, color)
+		tint = Color(0.55, 0.55, 0.6)
+	# The side they fight for, around the feet.
+	draw_set_transform(Vector2(0, 7), 0.0, Vector2(1.0, 0.42))
 	if faction != &"":
-		draw_arc(Vector2.ZERO, 6.0, 0.0, TAU, 24, Factions.color_of(faction), 1.2)
-	if shield > 0:
-		draw_arc(Vector2.ZERO, 10.0, 0.0, TAU, 32, Color(0.8, 0.88, 1.0, 0.8), 1.5)
+		draw_circle(Vector2.ZERO, 9.5, Color(Factions.color_of(faction), 0.28))
+		draw_arc(Vector2.ZERO, 9.5, 0.0, TAU, 32, Factions.color_of(faction), 1.3)
 	if _might_left > 0.0:
-		draw_arc(Vector2.ZERO, 8.0, 0.0, TAU, 32, Color(1.0, 0.6, 0.2, 0.7), 1.0)
+		draw_arc(Vector2.ZERO, 12.0, 0.0, TAU, 32, Color(1.0, 0.6, 0.2, 0.9), 1.6)
+	draw_set_transform(Vector2.ZERO)
 
 	var angle := _aim.angle()
 	if _swing > 0.0:
 		var progress := 1.0 - _swing / SWING_TIME
 		angle += lerpf(-_swing_arc / 2.0, _swing_arc / 2.0, progress)
-		draw_arc(Vector2.ZERO, _swing_reach - 3.0, _aim.angle() - _swing_arc / 2.0,
-				angle, 16, Color(1, 1, 1, 0.45), 3.0)
+		_draw_swing(_aim.angle() - _swing_arc / 2.0, angle)
 	var weapon := state.weapon()
 	if gathering.is_active():
 		weapon = gathering.tool
 		angle += gathering.chop_angle()
-	if weapon != null:
-		# Patterns point up, so turn them a quarter to face the aim direction.
-		draw_set_transform(Vector2.from_angle(angle) * 12.0, angle + PI / 2.0)
-		PlaceholderArt.draw(self, weapon, Rect2(-5, -5, 10, 10))
-		draw_set_transform(Vector2.ZERO)
+	# A weapon that points away is behind the body.
+	var is_behind := sin(angle) < -0.2
+	if is_behind:
+		_draw_weapon(weapon, angle)
+	PersonArt.draw(self, PersonArt.hero(self), Vector2(0, 7), HEIGHT, tint, CreatureArt.step_of(velocity))
+	if not is_behind:
+		_draw_weapon(weapon, angle)
+	if shield > 0:
+		draw_circle(Vector2(0, -3), 15.0, Color(0.7, 0.82, 1.0, 0.13))
+		draw_arc(Vector2(0, -3), 15.0, 0.0, TAU, 40, Color(0.8, 0.88, 1.0, 0.85), 1.4)
 
+
+## A crescent that grows with the blow.
+func _draw_swing(from: float, to: float) -> void:
+	if absf(to - from) < 0.05:
+		return
+	var crescent := PackedVector2Array()
+	for i in 17:
+		crescent.append(Vector2.from_angle(lerpf(from, to, i / 16.0)) * _swing_reach)
+	for i in 16:
+		var share := (15 - i) / 16.0
+		crescent.append(Vector2.from_angle(lerpf(from, to, share)) * (_swing_reach - 1.0 - 7.0 * share))
+	draw_colored_polygon(crescent, Color(1, 1, 1, 0.5))
+
+
+func _draw_weapon(weapon: ItemData, angle: float) -> void:
+	if weapon == null:
+		return
+	# Pictures point up, so turn them a quarter to face the aim direction.
+	draw_set_transform(Vector2(0, -2) + Vector2.from_angle(angle) * 12.0, angle + PI / 2.0)
+	VectorArt.draw(self, weapon, Rect2(-7.5, -7.5, 15, 15))
+	draw_set_transform(Vector2.ZERO)
 
 func _is_over_button() -> bool:
 	var over := get_viewport().gui_get_hovered_control()

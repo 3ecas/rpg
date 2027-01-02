@@ -10,6 +10,6 @@ display_name = "Magma Hound"
 description = "It digs its den in cooling stone and growls when it sets."
 role = ExtResource("1_3sxog")
 order = 40
-shape = 3
+look = &"wolf"
 color = Color(0.8156863, 0.2509804, 0.101960786, 1)
 loot = Array[StringName]([&"hide"])

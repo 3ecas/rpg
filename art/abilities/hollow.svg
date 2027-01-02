@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<g stroke="#1c1822" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#b4b4b4" d="M32 1l4 10h-8zM10 10l11 5-5 5zM1 32l10-4v8zM10 54l6-10 5 5z"/>
+<g transform="matrix(-1 0 0 1 64 0)"><path fill="#b4b4b4" d="M32 1l4 10h-8zM10 10l11 5-5 5zM1 32l10-4v8zM10 54l6-10 5 5z"/>
+</g><path fill="#b4b4b4" d="M32 63l-4-10h8z"/>
+<circle fill="none" cx="32" cy="32" r="17" stroke="#1c1822" stroke-width="11"/>
+<circle fill="none" cx="32" cy="32" r="17" stroke="#dcdcdc" stroke-width="6"/>
+<circle fill="#1c1822" cx="32" cy="32" r="12"/>
+</g>
+</svg>

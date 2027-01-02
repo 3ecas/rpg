@@ -9,6 +9,6 @@ id = &"painted_parrot"
 display_name = "Painted Parrot"
 description = "Repeats the last words of sailors, which are rarely polite."
 role = ExtResource("1_5shql")
-shape = 1
+look = &"bird"
 color = Color(1, 0.41960785, 0.2901961, 1)
 loot = Array[StringName]([&"meat", &"hide"])

@@ -5,9 +5,9 @@ extends Resource
 @export var id: StringName
 @export var display_name := ""
 @export_multiline var description := ""
-## Real art goes here. While it is empty, the placeholder shape is drawn.
+## Another picture to use. While it is empty, the drawing in art/ is used.
 @export var icon: Texture2D
-## Name of a placeholder pattern in placeholder_art.gd.
+## Name of its picture in art/items/.
 @export var shape: StringName
 @export var color := Color.WHITE
 ## Seconds before it can be used again.

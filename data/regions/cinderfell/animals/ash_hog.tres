@@ -10,6 +10,6 @@ display_name = "Ash Hog"
 description = "Rolls in embers to get rid of fleas."
 role = ExtResource("1_1cxth")
 order = 10
-shape = 2
+look = &"boar"
 color = Color(0.41568628, 0.3529412, 0.34509805, 1)
 loot = Array[StringName]([&"meat", &"hide"])

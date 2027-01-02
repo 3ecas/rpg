@@ -9,6 +9,6 @@ id = &"field_gnoll"
 display_name = "Field Gnoll"
 description = "Laughs while it fights. Farmers hear it in their sleep."
 role = ExtResource("1_o06g8")
-shape = 1
+look = &"wolf"
 color = Color(0.7254902, 0.54509807, 0.2901961, 1)
 loot = Array[StringName]([&"hide"])

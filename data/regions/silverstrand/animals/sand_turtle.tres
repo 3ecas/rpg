@@ -10,6 +10,6 @@ display_name = "Sand Turtle"
 description = "Carries its own beach."
 role = ExtResource("1_esj1j")
 order = 10
-shape = 4
+look = &"turtle"
 color = Color(0.43137255, 0.56078434, 0.30588236, 1)
 loot = Array[StringName]([&"meat", &"hide"])

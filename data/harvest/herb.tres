@@ -6,6 +6,6 @@
 script = ExtResource("1_2wvg4")
 item = &"herb"
 order = 40
-shape = 5
 radius_min = 3.5
 radius_max = 4.5
+look = &"plant"

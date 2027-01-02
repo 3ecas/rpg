@@ -10,6 +10,6 @@ display_name = "Snow Wolf"
 description = "Follows a tired traveler for three days and is never in a hurry."
 role = ExtResource("1_koik8")
 order = 20
-shape = 3
+look = &"wolf"
 color = Color(0.9607843, 0.972549, 1, 1)
 loot = Array[StringName]([&"hide"])

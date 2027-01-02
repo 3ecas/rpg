@@ -9,6 +9,6 @@ id = &"silver_gull"
 display_name = "Silver Gull"
 description = "Has stolen more dinners than any bandit on the coast."
 role = ExtResource("1_36tkj")
-shape = 1
+look = &"bird"
 color = Color(0.9411765, 0.9411765, 0.9411765, 1)
 loot = Array[StringName]([&"meat", &"hide"])

@@ -9,6 +9,6 @@ id = &"moon_moth"
 display_name = "Moon Moth"
 description = "Dust from its wings makes people dream of the sea."
 role = ExtResource("1_uftl8")
-shape = 3
+look = &"moth"
 color = Color(0.8784314, 0.84705883, 1, 1)
 loot = Array[StringName]([&"meat", &"hide"])

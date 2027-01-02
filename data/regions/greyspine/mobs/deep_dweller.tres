@@ -10,6 +10,6 @@ display_name = "Deep Dweller"
 description = "It has never seen the sun and blames you for bringing some."
 role = ExtResource("1_3ntpj")
 order = 50
-shape = 1
+look = &"goblin"
 color = Color(0.3137255, 0.3764706, 0.47843137, 1)
 loot = Array[StringName]([&"cloth"])

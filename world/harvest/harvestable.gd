@@ -68,8 +68,14 @@ func _set_gathered(gathered: bool) -> void:
 
 
 func _draw() -> void:
-	draw_set_transform(Vector2(_shake, 0.0))
-	Shapes.draw(self, data.shape, radius, data.color, Color.WHITE if _highlighted else Color.TRANSPARENT)
-	if data.trunk.a > 0.0:
-		Shapes.draw(self, data.shape, radius * 0.55, data.color.lightened(0.09))
-		draw_circle(Vector2.ZERO, 2.0, data.trunk)
+	var is_tree := data.trunk.a > 0.0
+	var half := radius * (1.55 if is_tree else 1.4)
+	var foot := radius * (0.85 if is_tree else 1.05)
+	VectorArt.draw_shadow(self, Vector2(0, foot - radius * 0.15), half * (1.35 if is_tree else 1.9))
+	if _highlighted:
+		draw_set_transform(Vector2(0, foot - radius * 0.15), 0.0, Vector2(1.0, 0.42))
+		draw_arc(Vector2.ZERO, half * 0.95, 0.0, TAU, 32, Color(1.0, 0.95, 0.7), 1.6)
+	# It bends from the foot when somebody works on it.
+	draw_set_transform(Vector2(0, foot), _shake * 0.035)
+	draw_texture_rect(VectorArt.picture("nature/%s" % data.look, data.color, data.trunk), Rect2(-half, -half * 2.0, half * 2.0, half * 2.0), false,
+			Color(1.25, 1.25, 1.2) if _highlighted else Color.WHITE)

@@ -1,6 +1,6 @@
 # RPG
 
-Top-down RPG in Godot 4.7, using placeholder shapes for now. One big world, no loading screens.
+Top-down RPG in Godot 4.7, drawn in smooth vector shapes. One big world, no loading screens.
 
 Keys: WASD move, LMB RMB Q E fight, 1 to 4 food, potions and snares, G call your companions, F use or talk, Tab character, M map, P journal, O encyclopedia, Esc menu and saving.
 

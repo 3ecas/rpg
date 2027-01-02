@@ -9,6 +9,6 @@ id = &"desert_camel"
 display_name = "Desert Camel"
 description = "Carries water for everyone and likes no one."
 role = ExtResource("1_u7o7f")
-shape = 2
+look = &"camel"
 color = Color(0.7882353, 0.6039216, 0.38431373, 1)
 loot = Array[StringName]([&"meat", &"hide"])

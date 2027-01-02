@@ -90,7 +90,7 @@ trees = 0.3
 rocks = 0.2
 cliffs = 0.28
 rivers = 0.0
-tree_shape = 1
+tree = &"tree_pine"
 material_names = Dictionary[StringName, String]({
 &"cloth": "Stormsilk",
 &"essence": "Thunder Essence",

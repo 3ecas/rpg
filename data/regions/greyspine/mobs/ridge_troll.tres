@@ -9,6 +9,6 @@ id = &"ridge_troll"
 display_name = "Ridge Troll"
 description = "Ask it the way and it will show you, down the cliff."
 role = ExtResource("1_xhbny")
-shape = 2
+look = &"giant"
 color = Color(0.41568628, 0.47843137, 0.41568628, 1)
 loot = Array[StringName]([&"hide"])

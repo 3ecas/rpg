@@ -9,6 +9,6 @@ id = &"void_walker"
 display_name = "Void Walker"
 description = "Steps over distances that you have to walk."
 role = ExtResource("1_5yxla")
-shape = 1
+look = &"ghost"
 color = Color(0.47843137, 0.2901961, 0.8156863, 1)
 loot = Array[StringName]([&"essence"])

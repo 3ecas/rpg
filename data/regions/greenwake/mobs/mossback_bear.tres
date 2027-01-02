@@ -10,6 +10,6 @@ display_name = "Mossback Bear"
 description = "So old that flowers grow on its back. It sleeps lightly."
 role = ExtResource("1_2st16")
 order = 60
-shape = 2
+look = &"bear"
 color = Color(0.41960785, 0.2901961, 0.1882353, 1)
 loot = Array[StringName]([&"hide"])

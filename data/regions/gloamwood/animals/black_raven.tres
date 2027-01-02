@@ -9,6 +9,6 @@ id = &"black_raven"
 display_name = "Black Raven"
 description = "Knows who is next. Looks at you for a while."
 role = ExtResource("1_aqp5q")
-shape = 1
+look = &"bird"
 color = Color(0.16470589, 0.16470589, 0.20784314, 1)
 loot = Array[StringName]([&"meat", &"hide"])

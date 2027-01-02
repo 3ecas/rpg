@@ -41,7 +41,10 @@ extends Resource
 @export_range(0.0, 1.0, 0.01) var rocks := 0.12
 @export_range(0.0, 1.0, 0.01) var cliffs := 0.15
 @export_range(0.0, 1.0, 0.01) var rivers := 0.5
-@export var tree_shape := EnemyData.Shape.CIRCLE
+## A picture in art/nature/.
+@export var tree := &"tree_round"
+## How much fresh green is mixed into the crowns.
+@export_range(0.0, 1.0, 0.05) var leaf_green := 0.35
 
 @export_group("Materials")
 ## wood, stone, metal, gem, herb, fruit, meat, hide, cloth and essence.

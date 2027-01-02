@@ -10,5 +10,6 @@ display_name = "Void Hare"
 description = "Gone before it ran."
 role = ExtResource("1_5i5i1")
 order = 20
+look = &"rabbit"
 color = Color(0.5411765, 0.47843137, 0.72156864, 1)
 loot = Array[StringName]([&"meat", &"hide"])

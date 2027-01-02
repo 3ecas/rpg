@@ -10,6 +10,6 @@ display_name = "Dust Hound"
 description = "Runs in the wake of the harvest carts and drags down the last one."
 role = ExtResource("1_vae5w")
 order = 40
-shape = 3
+look = &"wolf"
 color = Color(0.78039217, 0.6509804, 0.4745098, 1)
 loot = Array[StringName]([&"hide"])

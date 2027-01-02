@@ -10,6 +10,6 @@ display_name = "Grave Ghoul"
 description = "Digs for supper. Prefers it when supper digs back."
 role = ExtResource("1_atsr4")
 order = 10
-shape = 1
+look = &"zombie"
 color = Color(0.47843137, 0.5411765, 0.41568628, 1)
 loot = Array[StringName]([&"cloth"])

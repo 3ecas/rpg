@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<g stroke="#1c1822" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#787878" d="M6 26C0 34 2 48 6 54H15L18 34Z"/>
+<path fill="#80542e" d="M17 50H31V61H15Z"/>
+<g transform="matrix(-1 0 0 1 64 0)"><path fill="#787878" d="M6 26C0 34 2 48 6 54H15L18 34Z"/>
+<path fill="#80542e" d="M17 50H31V61H15Z"/>
+</g><path fill="#b4b4b4" d="M8 28C14 18 50 18 56 28L48 52H16Z"/>
+<path fill="#dcdcdc" stroke="none" d="M14 29Q21 23 30 23Q22 32 21 46Z"/>
+<path fill="#80542e" d="M15 43H49L48 53H16Z"/>
+<path fill="#b4b4b4" d="M32 3C42 3 46 10 45 18C44 27 40 31 32 31C24 31 20 27 19 18C18 10 22 3 32 3Z"/>
+<circle fill="#ffffff" stroke="none" cx="26.5" cy="15" r="3"/>
+<circle fill="#1c1822" stroke="none" cx="27.1" cy="15.45" r="1.74"/>
+<g transform="matrix(-1 0 0 1 64 0)"><circle fill="#ffffff" stroke="none" cx="26.5" cy="15" r="3"/>
+<circle fill="#1c1822" stroke="none" cx="27.1" cy="15.45" r="1.74"/>
+</g><path fill="none" d="M21 10l8 3M43 10l-8 3M26 25h12"/>
+<path fill="#ffffff" d="M25 25L26 19L29 25Z"/>
+<g transform="matrix(-1 0 0 1 64 0)"><path fill="#ffffff" d="M25 25L26 19L29 25Z"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<g stroke="#1c1822" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#b4b4b4" d="M28 24C18 20 14 8 18 2C26 2 31 12 31 22Z"/>
+<path fill="#dcdcdc" stroke="none" d="M26.5 19C21 15 19 8 20 5C24 7 27.5 13 27.5 19Z"/>
+<g transform="matrix(-1 0 0 1 64 0)"><path fill="#b4b4b4" d="M28 24C18 20 14 8 18 2C26 2 31 12 31 22Z"/>
+<path fill="#dcdcdc" stroke="none" d="M26.5 19C21 15 19 8 20 5C24 7 27.5 13 27.5 19Z"/>
+</g><path fill="#787878" d="M14 61C12 48 20 42 32 42C44 42 52 48 50 61Z"/>
+<path fill="#b4b4b4" d="M32 20C46 20 50 29 48 38C46 47 40 52 32 52C24 52 18 47 16 38C14 29 18 20 32 20Z"/>
+<ellipse fill="#dcdcdc" stroke="none" cx="27" cy="44" rx="6" ry="4.5"/>
+<g transform="matrix(-1 0 0 1 64 0)"><ellipse fill="#dcdcdc" stroke="none" cx="27" cy="44" rx="6" ry="4.5"/>
+</g><circle fill="#ffffff" stroke="none" cx="23.5" cy="34" r="4"/>
+<circle fill="#1c1822" stroke="none" cx="24.3" cy="34.6" r="2.32"/>
+<g transform="matrix(-1 0 0 1 64 0)"><circle fill="#ffffff" stroke="none" cx="23.5" cy="34" r="4"/>
+<circle fill="#1c1822" stroke="none" cx="24.3" cy="34.6" r="2.32"/>
+</g><path fill="#1c1822" d="M29 40h6l-3 4z"/>
+</g>
+</svg>

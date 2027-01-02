@@ -10,6 +10,6 @@ display_name = "Night Hound"
 description = "The dog of a hunter who never came home. It is still looking."
 role = ExtResource("1_pkcyp")
 order = 30
-shape = 3
+look = &"wolf"
 color = Color(0.22745098, 0.1882353, 0.28235295, 1)
 loot = Array[StringName]([&"hide"])

@@ -22,8 +22,9 @@ enum Where { FOREST, ROCKS, OPEN }
 @export var order := 0
 
 @export_group("Looks")
-## Trees have the shape and colors of their region.
+## Trees have the picture and colors of their region.
 @export var is_tree := false
-@export var shape := EnemyData.Shape.CIRCLE
+## A picture in art/nature/.
+@export var look := &"rock"
 @export var radius_min := 4.0
 @export var radius_max := 6.0

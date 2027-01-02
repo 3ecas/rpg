@@ -9,6 +9,6 @@ id = &"tide_crab"
 display_name = "Tide Crab"
 description = "Walks sideways, thinks sideways, pinches straight."
 role = ExtResource("1_m3r6e")
-shape = 2
+look = &"crab"
 color = Color(0.8862745, 0.4117647, 0.2901961, 1)
 loot = Array[StringName]([&"hide"])

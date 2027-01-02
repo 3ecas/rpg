@@ -9,6 +9,6 @@ id = &"thorn_stalker"
 display_name = "Thorn Stalker"
 description = "Moves when the wind does."
 role = ExtResource("1_g8eq3")
-shape = 3
+look = &"plant"
 color = Color(0.30980393, 0.6039216, 0.2901961, 1)
 loot = Array[StringName]([&"hide"])

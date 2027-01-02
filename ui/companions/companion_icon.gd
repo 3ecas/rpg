@@ -1,6 +1,6 @@
 class_name CompanionIcon
 extends Control
-## The shape and color of a companion.
+## The picture of a companion.
 
 var _companion: Companion
 
@@ -12,6 +12,6 @@ func _init(companion: Companion) -> void:
 
 
 func _draw() -> void:
-	draw_set_transform(size / 2.0)
-	var outline := Color(1.0, 0.85, 0.3) if _companion.is_elite else Color(0, 0, 0, 0.6)
-	Shapes.draw(self, _companion.data.shape, 15.0, _companion.data.color, outline)
+	if _companion.is_elite:
+		draw_circle(size / 2.0, size.x / 2.0, Color(1.0, 0.85, 0.3, 0.25))
+	draw_texture_rect(VectorArt.picture("creatures/%s" % _companion.data.look, _companion.data.color), Rect2(Vector2.ZERO, size).grow(-2), false)

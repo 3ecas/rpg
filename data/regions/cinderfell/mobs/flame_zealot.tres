@@ -10,6 +10,6 @@ display_name = "Flame Zealot"
 description = "Walks barefoot over coals to prove a point nobody asked about."
 role = ExtResource("1_b0my1")
 order = 30
-shape = 5
+look = &"mage"
 color = Color(1, 0.7529412, 0.2901961, 1)
 loot = Array[StringName]([&"cloth"])

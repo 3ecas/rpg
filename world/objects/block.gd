@@ -39,7 +39,7 @@ func open() -> void:
 
 
 func _draw() -> void:
-	var color := Color(0.45, 0.65, 0.7) if is_gate else Color(0.55, 0.42, 0.3)
 	# Rubble shrinks as it is dug away.
-	var side := SIZE if is_gate else SIZE - (3 - hits_left) * 4.0
-	draw_rect(Rect2(-side / 2.0, -side / 2.0, side, side), color)
+	var side := SIZE * 1.15 if is_gate else SIZE * 1.3 - (3 - hits_left) * 4.5
+	draw_texture_rect(VectorArt.picture("places/gate" if is_gate else "places/rubble", Color(0.45, 0.65, 0.7) if is_gate else Color(0.58, 0.47, 0.37)),
+			Rect2(-side / 2.0, SIZE * 0.55 - side, side, side), false)

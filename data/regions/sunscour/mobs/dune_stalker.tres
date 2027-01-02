@@ -9,6 +9,6 @@ id = &"dune_stalker"
 display_name = "Dune Stalker"
 description = "Follows you under the sand, one step behind."
 role = ExtResource("1_mtjvr")
-shape = 3
+look = &"lizard"
 color = Color(0.84705883, 0.6039216, 0.2901961, 1)
 loot = Array[StringName]([&"hide"])

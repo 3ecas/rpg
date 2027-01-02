@@ -28,7 +28,6 @@ func touched(player: Player) -> void:
 
 
 func _draw() -> void:
-	var color := Color(0.85, 0.6, 0.2)
-	if items.is_empty():
-		color = color.darkened(0.6)
-	draw_rect(Rect2(-6, -5, 12, 10), color)
+	VectorArt.draw_shadow(self, Vector2(0, 6), 17.0)
+	draw_texture_rect(VectorArt.picture("places/chest_open" if items.is_empty() else "places/chest", Color(0.66, 0.4, 0.2)), Rect2(-8, -9, 16, 16), false,
+			Color(0.75, 0.75, 0.75) if items.is_empty() else Color.WHITE)

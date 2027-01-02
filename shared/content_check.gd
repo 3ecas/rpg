@@ -21,7 +21,7 @@ static func find_problems() -> Array[String]:
 	_check_ids(Spells.FOLDER)
 	_check_ids(UiStyle.FOLDER)
 	for ability in Spells.all():
-		_need(ability.icon != null or AbilityGlyphs.ALL.has(ability.glyph), ability, "there is no glyph \"%s\" and no icon" % ability.glyph)
+		_need(ability.icon != null or VectorArt.has("abilities/%s" % ability.glyph), ability, "there is no picture art/abilities/%s.svg and no icon" % ability.glyph)
 	_check_ids("res://data/stations")
 	_check_codex()
 	return _problems
@@ -31,7 +31,7 @@ static func _check_items() -> void:
 	_check_ids(Items.FOLDER)
 	for type in Items.types():
 		_need(type.description != "", type, "the description is empty")
-		_need(type.icon != null or PlaceholderArt.PATTERNS.has(type.shape), type, "there is no pattern \"%s\" and no icon" % type.shape)
+		_need(type.icon != null or VectorArt.has("items/%s" % type.shape), type, "there is no picture art/items/%s.svg and no icon" % type.shape)
 		for shop in type.sold_at:
 			var station := StationTypes.find(shop)
 			_need(station != null and station.is_shop, type, "there is no shop \"%s\"" % shop)
@@ -66,6 +66,9 @@ static func _check_regions() -> void:
 		for area in region.areas:
 			_need(area.mob == &"" or area.mob_data() != null, region, "there is no mob \"%s\" for the area %s" % [area.mob, area.title])
 		_need(region.levels.x <= region.levels.y, region, "the first level is above the last")
+		_need(VectorArt.has("nature/%s" % region.tree), region, "there is no picture art/nature/%s.svg" % region.tree)
+		for creature: EnemyData in region.mobs + region.animals + [region.boss]:
+			_need(VectorArt.has("creatures/%s" % creature.look), creature, "there is no picture art/creatures/%s.svg" % creature.look)
 		_need(not region.settlements.is_empty(), region, "there are no settlements")
 		_need(not region.mobs.is_empty(), region, "the folder mobs is empty")
 		_need(not region.animals.is_empty(), region, "the folder animals is empty")

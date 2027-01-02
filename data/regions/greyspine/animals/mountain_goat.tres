@@ -9,6 +9,6 @@ id = &"mountain_goat"
 display_name = "Mountain Goat"
 description = "Went up for the view."
 role = ExtResource("1_tx8wn")
-shape = 2
+look = &"goat"
 color = Color(0.9098039, 0.89411765, 0.8627451, 1)
 loot = Array[StringName]([&"meat", &"hide"])

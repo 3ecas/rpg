@@ -10,6 +10,6 @@ display_name = "Storm Caller"
 description = "Every thunderclap on the isle has somebody asking for it."
 role = ExtResource("1_1ya7q")
 order = 30
-shape = 1
+look = &"mage"
 color = Color(0.49803922, 0.62352943, 0.8784314, 1)
 loot = Array[StringName]([&"cloth"])

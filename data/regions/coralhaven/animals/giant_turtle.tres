@@ -10,6 +10,6 @@ display_name = "Giant Turtle"
 description = "The islanders paint its shell on feast days. It allows this."
 role = ExtResource("1_qxbih")
 order = 20
-shape = 4
+look = &"turtle"
 color = Color(0.37254903, 0.56078434, 0.3529412, 1)
 loot = Array[StringName]([&"meat", &"hide"])

@@ -10,6 +10,6 @@ display_name = "Sunlance Ranger"
 description = "Aims with the sun behind them, as they were taught."
 role = ExtResource("1_ae87n")
 order = 10
-shape = 1
+look = &"mage"
 color = Color(1, 0.9137255, 0.6901961, 1)
 loot = Array[StringName]([&"cloth"])

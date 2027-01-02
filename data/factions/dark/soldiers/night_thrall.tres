@@ -9,6 +9,6 @@ id = &"night_thrall"
 display_name = "Night Thrall"
 description = "Marches at night because the day asks questions."
 role = ExtResource("1_epxvo")
-shape = 1
+look = &"zombie"
 color = Color(0.41568628, 0.2901961, 0.5647059, 1)
 loot = Array[StringName]([&"cloth"])

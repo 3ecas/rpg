@@ -10,6 +10,6 @@ display_name = "Wild Boar"
 description = "Minds its own business until you make it yours."
 role = ExtResource("1_efhrn")
 order = 20
-shape = 2
+look = &"boar"
 color = Color(0.5411765, 0.3529412, 0.26666668, 1)
 loot = Array[StringName]([&"meat", &"hide"])

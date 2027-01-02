@@ -10,6 +10,6 @@ display_name = "Dune Tortoise"
 description = "Older than the dune it lives on."
 role = ExtResource("1_xcslv")
 order = 20
-shape = 4
+look = &"turtle"
 color = Color(0.6039216, 0.5411765, 0.2901961, 1)
 loot = Array[StringName]([&"meat", &"hide"])

@@ -11,6 +11,8 @@ const REACH := 95.0
 
 var _player: Player
 var _world: World
+## The land itself, below the marks.
+var _land := Control.new()
 
 
 func setup(player: Player, world: World) -> void:
@@ -22,30 +24,42 @@ func setup(player: Player, world: World) -> void:
 	offset_right = -20.0
 	offset_top = 14.0
 	offset_bottom = offset_top + RADIUS * 2.0
+	_land.material = world.painter.material
+	_land.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_land.show_behind_parent = true
+	_land.draw.connect(_draw_land)
+	add_child(_land)
 
 
 func _process(_delta: float) -> void:
 	visible = not get_tree().paused and not _world.is_in_cave
 	if visible:
 		queue_redraw()
+		_land.queue_redraw()
 
 
 func _has_point(point: Vector2) -> bool:
 	return point.distance_to(size / 2.0) < RADIUS
 
 
+func _draw_land() -> void:
+	if not _world.painter.is_ready():
+		return
+	var here := _player.position / FlatTiles.SIZE
+	var corners := PackedVector2Array()
+	var places := PackedVector2Array()
+	for i in 48:
+		var way := Vector2.from_angle(i * TAU / 48.0)
+		corners.append(size / 2.0 + way * RADIUS)
+		places.append((here + way * REACH - Vector2(WorldMap.BOUNDS.position)) / Vector2(WorldMap.BOUNDS.size))
+	_land.draw_colored_polygon(corners, Color(0.92, 0.9, 0.88), places, _world.painter.texture)
+
+
 func _draw() -> void:
 	var middle := size / 2.0
-	draw_circle(middle, RADIUS, UiStyle.skin.slot)
 	var here := _player.position / FlatTiles.SIZE
-	if _world.painter.is_ready():
-		var corners := PackedVector2Array()
-		var places := PackedVector2Array()
-		for i in 48:
-			var way := Vector2.from_angle(i * TAU / 48.0)
-			corners.append(middle + way * RADIUS)
-			places.append((here + way * REACH - Vector2(WorldMap.BOUNDS.position)) / Vector2(WorldMap.BOUNDS.size))
-		draw_colored_polygon(corners, Color(0.92, 0.9, 0.88), places, _world.painter.texture)
+	if not _world.painter.is_ready():
+		draw_circle(middle, RADIUS, UiStyle.skin.slot)
 	for site in _world.map.sites:
 		var away := (Vector2(site.cell) - here) / REACH
 		if away.length() > 0.9:

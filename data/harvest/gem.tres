@@ -10,5 +10,5 @@ drop_max = 2
 where = 1
 share = 0.05
 order = 30
-shape = 3
 radius_min = 5.0
+look = &"crystal"

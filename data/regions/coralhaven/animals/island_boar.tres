@@ -10,6 +10,6 @@ display_name = "Island Boar"
 description = "Grew up on mangoes and bad temper."
 role = ExtResource("1_ggjq2")
 order = 10
-shape = 2
+look = &"boar"
 color = Color(0.5411765, 0.41568628, 0.30980393, 1)
 loot = Array[StringName]([&"meat", &"hide"])

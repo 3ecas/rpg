@@ -90,7 +90,8 @@ trees = 0.35
 rocks = 0.24
 cliffs = 0.35
 rivers = 0.6
-tree_shape = 3
+tree = &"tree_crystal"
+leaf_green = 0.0
 material_names = Dictionary[StringName, String]({
 &"cloth": "Aetherweave",
 &"essence": "Void Essence",

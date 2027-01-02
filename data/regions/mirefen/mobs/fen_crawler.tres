@@ -10,6 +10,6 @@ display_name = "Fen Crawler"
 description = "Too many legs, and it knows how to use them."
 role = ExtResource("1_3hldv")
 order = 30
-shape = 3
+look = &"spider"
 color = Color(0.5411765, 0.6039216, 0.22745098, 1)
 loot = Array[StringName]([&"hide"])

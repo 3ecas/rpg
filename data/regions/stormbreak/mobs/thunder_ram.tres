@@ -10,6 +10,6 @@ display_name = "Thunder Ram"
 description = "When two of them fight, people count the seconds after."
 role = ExtResource("1_7m4k4")
 order = 60
-shape = 2
+look = &"goat"
 color = Color(0.84705883, 0.8156863, 0.47843137, 1)
 loot = Array[StringName]([&"hide"])

@@ -10,6 +10,6 @@ display_name = "Mud Buffalo"
 description = "Only the horns show. That is your warning."
 role = ExtResource("1_8tect")
 order = 20
-shape = 2
+look = &"bull"
 color = Color(0.32941177, 0.27450982, 0.22745098, 1)
 loot = Array[StringName]([&"meat", &"hide"])

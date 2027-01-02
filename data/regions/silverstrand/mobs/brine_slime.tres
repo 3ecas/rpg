@@ -10,5 +10,6 @@ display_name = "Brine Slime"
 description = "Salty, sticky and always at low tide."
 role = ExtResource("1_7cbxr")
 order = 20
+look = &"slime"
 color = Color(0.34509805, 0.78039217, 0.8156863, 1)
 loot = Array[StringName]([&"essence"])

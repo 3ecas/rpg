@@ -9,6 +9,6 @@ id = &"guardian"
 display_name = "Guardian"
 description = "It was built to keep the cave shut. It has forgotten for whom."
 role = ExtResource("1_ux3wb")
-shape = 2
+look = &"golem"
 color = Color(0.7, 0.25, 0.35, 1)
 loot = Array[StringName]([&"essence"])

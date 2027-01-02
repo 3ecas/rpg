@@ -9,5 +9,6 @@ id = &"marsh_toad"
 display_name = "Marsh Toad"
 description = "Sings all night about being a toad."
 role = ExtResource("1_7jl54")
+look = &"toad"
 color = Color(0.47843137, 0.6039216, 0.2901961, 1)
 loot = Array[StringName]([&"meat", &"hide"])

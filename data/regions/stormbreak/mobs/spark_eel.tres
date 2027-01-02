@@ -10,6 +10,6 @@ display_name = "Spark Eel"
 description = "Touch the water near it and you will know."
 role = ExtResource("1_u8l0j")
 order = 20
-shape = 3
+look = &"eel"
 color = Color(0.9607843, 0.9019608, 0.3882353, 1)
 loot = Array[StringName]([&"hide"])

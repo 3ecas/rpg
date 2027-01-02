@@ -9,5 +9,6 @@ id = &"field_hare"
 display_name = "Field Hare"
 description = "Boxes its rivals in spring and runs from everything else."
 role = ExtResource("1_wawtw")
+look = &"rabbit"
 color = Color(0.7882353, 0.68235296, 0.5254902, 1)
 loot = Array[StringName]([&"meat", &"hide"])

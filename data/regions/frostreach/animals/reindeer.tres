@@ -10,6 +10,6 @@ display_name = "Reindeer"
 description = "The camps move when the reindeer move, never the other way around."
 role = ExtResource("1_j0718")
 order = 20
-shape = 3
+look = &"deer"
 color = Color(0.627451, 0.5411765, 0.47058824, 1)
 loot = Array[StringName]([&"meat", &"hide"])

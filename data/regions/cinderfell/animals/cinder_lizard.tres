@@ -9,6 +9,6 @@ id = &"cinder_lizard"
 display_name = "Cinder Lizard"
 description = "Warms itself on things that would melt a sword."
 role = ExtResource("1_wad3o")
-shape = 3
+look = &"lizard"
 color = Color(0.78431374, 0.41568628, 0.22745098, 1)
 loot = Array[StringName]([&"meat", &"hide"])

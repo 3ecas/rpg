@@ -10,6 +10,6 @@ display_name = "Vale Deer"
 description = "The Vale says it is bad luck to hunt one, and hunts them anyway."
 role = ExtResource("1_3q5r8")
 order = 10
-shape = 3
+look = &"deer"
 color = Color(0.78039217, 0.6039216, 0.38431373, 1)
 loot = Array[StringName]([&"meat", &"hide"])

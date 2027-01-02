@@ -19,17 +19,17 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	for i in 24:
-		var share := i / 24.0
-		draw_rect(Rect2(0, size.y * share, size.x, size.y / 24.0 + 1.0), Color(0.02, 0.02, 0.05).lerp(Color(0.16, 0.07, 0.17), share * share))
+	var high := Color(0.02, 0.02, 0.06)
+	var low := Color(0.2, 0.09, 0.22)
+	draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(size.x, 0), size, Vector2(0, size.y)]), PackedColorArray([high, high, low, low]))
 	for i in STARS:
-		var at := Vector2(fposmod(i * 0.754877, 1.0) * size.x, fposmod(i * 0.569840, 1.0) * size.y * 0.8).snapped(Vector2(2, 2))
+		var at := Vector2(fposmod(i * 0.754877, 1.0) * size.x, fposmod(i * 0.569840, 1.0) * size.y * 0.8)
 		var glow := 0.35 + 0.35 * sin(_time * (0.5 + i % 5 * 0.3) + i)
-		draw_rect(Rect2(at, Vector2(2, 2) * (2 if i % 17 == 0 else 1)), Color(0.9, 0.88, 1.0, glow))
+		draw_circle(at, 2.2 if i % 17 == 0 else 1.1, Color(0.9, 0.88, 1.0, glow))
 	var middle := Vector2(size.x / 2.0, size.y * 0.17)
 	for i in range(5, 0, -1):
 		draw_circle(middle, 46.0 + i * 22.0, Color(0.6, 0.35, 0.9, 0.035))
-	draw_arc(middle, 52.0, 0.0, TAU, 64, Color(0.95, 0.85, 1.0, 0.85), 4.0)
+	draw_arc(middle, 52.0, 0.0, TAU, 96, Color(0.95, 0.85, 1.0, 0.85), 4.0)
 	draw_circle(middle, 49.0, Color(0.01, 0.01, 0.03))
 	for i in SHARDS:
 		var way := Vector2.from_angle(i * TAU / SHARDS + _time * 0.05)
@@ -39,7 +39,7 @@ func _draw() -> void:
 	for layer in 3:
 		# The corners lie below the screen, so the hills never cross the bottom.
 		var hills := PackedVector2Array([Vector2(0, size.y + 80.0)])
-		for x in range(0, int(size.x) + 24, 24):
+		for x in range(0, int(size.x) + 12, 12):
 			hills.append(Vector2(x, size.y * (0.8 + layer * 0.07) - 34.0 * sin(x * 0.006 + layer * 2.1) - 16.0 * sin(x * 0.017 + layer)))
-		hills.append(Vector2(size.x + 24.0, size.y + 80.0))
+		hills.append(Vector2(size.x + 12.0, size.y + 80.0))
 		draw_colored_polygon(hills, Color(0.07, 0.045, 0.1).darkened(layer * 0.35))

@@ -9,6 +9,6 @@ id = &"woolly_mammoth"
 display_name = "Woolly Mammoth"
 description = "The ground tells you first."
 role = ExtResource("1_3wmvr")
-shape = 2
+look = &"bull"
 color = Color(0.47843137, 0.3529412, 0.28235295, 1)
 loot = Array[StringName]([&"meat", &"hide"])

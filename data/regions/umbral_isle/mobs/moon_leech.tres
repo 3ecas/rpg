@@ -9,5 +9,6 @@ id = &"moon_leech"
 display_name = "Moon Leech"
 description = "Drinks light first. Blood is for later."
 role = ExtResource("1_rmt4h")
+look = &"eel"
 color = Color(0.72156864, 0.627451, 1, 1)
 loot = Array[StringName]([&"essence"])

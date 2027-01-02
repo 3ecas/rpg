@@ -26,15 +26,14 @@ func setup(site: Site) -> void:
 func _ready() -> void:
 	collision_layer = Player.WORLD_MASK
 	collision_mask = 0
+	y_sort_enabled = true
 	for stone in _stones:
 		var shape := CollisionShape2D.new()
 		shape.shape = CircleShape2D.new()
 		shape.shape.radius = stone.z
 		shape.position = Vector2(stone.x, stone.y)
 		add_child(shape)
-
-
-func _draw() -> void:
-	for stone in _stones:
-		draw_set_transform(Vector2(stone.x, stone.y), stone.x)
-		Shapes.draw(self, EnemyData.Shape.HEXAGON, stone.z, color)
+		var pillar := VectorArt.stand("places/pillar", color, stone.z * 2.7, stone.z * 0.9)
+		pillar.position = shape.position
+		pillar.flip_h = stone.x > 0.0
+		add_child(pillar)

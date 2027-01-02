@@ -10,6 +10,6 @@ display_name = "Highland Yak"
 description = "Warm, woolly and impossible to move."
 role = ExtResource("1_4mr5j")
 order = 20
-shape = 2
+look = &"bull"
 color = Color(0.3529412, 0.2901961, 0.2509804, 1)
 loot = Array[StringName]([&"meat", &"hide"])

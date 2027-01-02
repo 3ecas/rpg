@@ -10,6 +10,6 @@ display_name = "Gloam Bat"
 description = "Flies by the sound of your heart."
 role = ExtResource("1_pxvs7")
 order = 20
-shape = 1
+look = &"bat"
 color = Color(0.3529412, 0.2901961, 0.47843137, 1)
 loot = Array[StringName]([&"hide"])

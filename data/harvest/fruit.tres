@@ -8,3 +8,4 @@ item = &"fruit"
 order = 50
 radius_min = 3.5
 radius_max = 4.5
+look = &"bush"

@@ -9,6 +9,7 @@ id = &"slime"
 display_name = "Slime"
 description = "Cave water with an appetite."
 role = ExtResource("1_f43s5")
+look = &"slime"
 color = Color(0.4, 0.9, 0.45, 1)
 loot = Array[StringName]([&"essence"])
 health_times = 0.8

@@ -10,6 +10,6 @@ display_name = "Dust Shaman"
 description = "Talks to the wind. Lately the wind answers."
 role = ExtResource("1_k5xiy")
 order = 30
-shape = 5
+look = &"mage"
 color = Color(0.9098039, 0.7529412, 0.47843137, 1)
 loot = Array[StringName]([&"cloth"])

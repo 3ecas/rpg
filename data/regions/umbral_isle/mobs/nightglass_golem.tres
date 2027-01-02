@@ -10,6 +10,6 @@ display_name = "Nightglass Golem"
 description = "Look into it and your reflection steps back."
 role = ExtResource("1_iqcnj")
 order = 50
-shape = 4
+look = &"golem"
 color = Color(0.30980393, 0.28235295, 0.4392157, 1)
 loot = Array[StringName]([&"stone"])

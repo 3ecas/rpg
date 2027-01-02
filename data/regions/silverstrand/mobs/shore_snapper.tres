@@ -10,6 +10,6 @@ display_name = "Shore Snapper"
 description = "Buried to the eyes in wet sand, waiting for a foot."
 role = ExtResource("1_7nvvp")
 order = 40
-shape = 3
+look = &"turtle"
 color = Color(0.24313726, 0.6039216, 0.53333336, 1)
 loot = Array[StringName]([&"hide"])

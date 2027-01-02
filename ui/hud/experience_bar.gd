@@ -20,7 +20,7 @@ func setup(experience: Experience) -> void:
 
 
 func _draw() -> void:
-	draw_style_box(UiStyle.box(&"inset", 4), Rect2(Vector2.ZERO, size))
+	UiStyle.draw(self, &"inset", Rect2(Vector2.ZERO, size))
 	var inside := Rect2(Vector2(2, 2), size - Vector2(4, 4))
 	var share := clampf(float(_experience.points) / _experience.needed(), 0.0, 1.0)
 	var filled := Rect2(inside.position, Vector2(inside.size.x * share, inside.size.y))

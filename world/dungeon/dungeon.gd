@@ -1,6 +1,7 @@
 class_name Dungeon
 extends TileMapLayer
 ## Builds the level from dungeon_map.gd and fills it with objects and enemies.
+## Its tiles only block the way, ground_picture.gd draws the floor and the walls.
 
 signal rubble_broken
 signal gate_opened
@@ -11,8 +12,6 @@ const GUARDIAN := preload("res://data/enemies/cave/guardian.tres")
 const PICKAXE := preload("res://data/items/starting/pickaxe.tres")
 const BREAD := preload("res://data/items/starting/bread.tres")
 const HEALTH_POTION := preload("res://data/items/starting/health_potion.tres")
-const FLOOR := Vector2i(0, 0)
-const WALL := Vector2i(1, 0)
 const FLOOR_COLOR := Color(0.22, 0.22, 0.27)
 const WALL_COLOR := Color(0.42, 0.4, 0.48)
 
@@ -30,15 +29,14 @@ var _gate: Block
 func build(player: Player) -> void:
 	_rows = DungeonMap.MAP.strip_edges().split("\n")
 	_round_corners()
-	tile_set = FlatTiles.create([FLOOR_COLOR, WALL_COLOR], [1], 2)
+	tile_set = FlatTiles.create()
 	for y in _rows.size():
 		for x in _rows[y].length():
 			var cell := Vector2i(x, y)
 			if _is_wall(cell):
 				if _touches_floor(cell):
-					set_cell(cell, 0, WALL)
+					set_cell(cell, 0, FlatTiles.SOLID)
 			else:
-				set_cell(cell, 0, FLOOR)
 				_spawn(_rows[y][x], map_to_local(cell), player)
 
 

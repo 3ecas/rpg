@@ -4,8 +4,6 @@ extends Resource
 ## from its role, and the "times" values make this one differ from the rest.
 ## Files are in the folders of data/regions/ and in data/enemies/.
 
-enum Shape { CIRCLE, TRIANGLE, SQUARE, DIAMOND, HEXAGON, STAR }
-
 @export var id: StringName
 @export var display_name := ""
 ## Shown in the encyclopedia.
@@ -15,7 +13,8 @@ enum Shape { CIRCLE, TRIANGLE, SQUARE, DIAMOND, HEXAGON, STAR }
 @export var order := 0
 
 @export_group("Looks")
-@export var shape := Shape.CIRCLE
+## A picture in art/creatures/.
+@export var look := &"slime"
 @export var color := Color.WHITE
 
 @export_group("Loot")

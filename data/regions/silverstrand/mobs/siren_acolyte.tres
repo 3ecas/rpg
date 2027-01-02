@@ -10,6 +10,6 @@ display_name = "Siren Acolyte"
 description = "Still learning the song. It already hurts."
 role = ExtResource("1_jedej")
 order = 30
-shape = 5
+look = &"siren"
 color = Color(0.6901961, 0.47843137, 0.84705883, 1)
 loot = Array[StringName]([&"essence"])

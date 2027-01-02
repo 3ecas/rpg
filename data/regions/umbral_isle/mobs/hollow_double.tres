@@ -10,6 +10,6 @@ display_name = "Hollow Double"
 description = "It wears the face of someone you met this morning."
 role = ExtResource("1_c540x")
 order = 40
-shape = 1
+look = &"ghost"
 color = Color(0.43529412, 0.40784314, 0.5019608, 1)
 loot = Array[StringName]([&"cloth"])

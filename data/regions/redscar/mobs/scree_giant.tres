@@ -10,6 +10,6 @@ display_name = "Scree Giant"
 description = "A landslide with a grudge."
 role = ExtResource("1_th3aj")
 order = 50
-shape = 2
+look = &"giant"
 color = Color(0.56078434, 0.32941177, 0.2509804, 1)
 loot = Array[StringName]([&"essence"])

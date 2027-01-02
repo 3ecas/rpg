@@ -10,6 +10,6 @@ display_name = "Dusk Boar"
 description = "The mushrooms here glow, and so does the boar that eats them."
 role = ExtResource("1_dcekf")
 order = 20
-shape = 2
+look = &"boar"
 color = Color(0.2901961, 0.22745098, 0.28235295, 1)
 loot = Array[StringName]([&"meat", &"hide"])

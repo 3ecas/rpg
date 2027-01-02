@@ -9,6 +9,6 @@ id = &"storm_petrel"
 display_name = "Storm Petrel"
 description = "Sailors say it carries the souls of the lost. It mostly carries fish."
 role = ExtResource("1_cb7xm")
-shape = 1
+look = &"bird"
 color = Color(0.30980393, 0.33333334, 0.3764706, 1)
 loot = Array[StringName]([&"meat", &"hide"])

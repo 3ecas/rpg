@@ -10,6 +10,6 @@ display_name = "Vale Wolf"
 description = "Hunts at the edge of the lamplight. Where you see one, count to three."
 role = ExtResource("1_l1g23")
 order = 20
-shape = 3
+look = &"wolf"
 color = Color(0.6627451, 0.6784314, 0.73333335, 1)
 loot = Array[StringName]([&"hide"])

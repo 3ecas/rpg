@@ -60,9 +60,12 @@ Everything you add or tweak lives in this folder, one file per thing. Click a fi
 - Stations: general, weapons, armor, smith, workbench, jeweler, alchemist, cook
 - Roles: fighter, fast, tank, caster, swarm, calm, shy, boss, captain
 - Boss attacks: slam, nova, volley, charge, summon
-- Placeholder patterns for items: the names in `shared/placeholder_art.gd`. Set `Icon` to use real art instead
+- Pictures of items: the files in `art/items/`, set as `Shape`. Set `Icon` to use any other picture instead
 - Look of the UI: copy a file in `ui_skins/`, give it a new `id` and name, and change its colors. It appears in the Esc menu on its own
-- Pictures on abilities: the names in `shared/ability_glyphs.gd`, set as `Glyph` in the ability file
+- Pictures on abilities: the files in `art/abilities/`, set as `Glyph` in the ability file
+- Pictures of creatures: the files in `art/creatures/`, set as `Look` in the mob file. `Color` paints it
+- Trees and resources: the files in `art/nature/`, set as `Tree` in a region or `Look` in `data/harvest/`
+- How the drawings work, and how to add one: `art/README.md`
 - Shapes of the frames, orbs and ornaments: `ui/style/ui_art.gd`
 
 ## Still in code

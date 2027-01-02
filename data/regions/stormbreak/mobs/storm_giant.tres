@@ -10,6 +10,6 @@ display_name = "Storm Giant"
 description = "It wades out at night to push ships back into the weather."
 role = ExtResource("1_a1y6n")
 order = 50
-shape = 4
+look = &"giant"
 color = Color(0.43529412, 0.5254902, 0.6901961, 1)
 loot = Array[StringName]([&"stone"])

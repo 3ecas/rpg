@@ -26,7 +26,7 @@ func setup(type: StationType, in_region: RegionData) -> void:
 
 func _ready() -> void:
 	super()
-	add_child(WorldLabel.create(title, HALF + 3.0, 13))
+	add_child(WorldLabel.create(title, top(), 13))
 	body_exited.connect(func(who: Node2D) -> void:
 		if who is Player and who.station == self:
 			who.station = null)
@@ -51,5 +51,11 @@ func open_window() -> StationWindow:
 	return CraftingWindow.new()
 
 
+## How far the picture reaches up.
+func top() -> float:
+	return 21.0
+
+
 func _draw() -> void:
-	draw_rect(Rect2(-HALF, -HALF, HALF * 2.0, HALF * 2.0), _color)
+	VectorArt.draw_shadow(self, Vector2(0, 8), 32.0)
+	draw_texture_rect(VectorArt.picture("places/%s" % kind, _color), Rect2(-15, -20, 30, 30), false)

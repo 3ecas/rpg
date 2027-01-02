@@ -10,5 +10,6 @@ display_name = "Gulch Rat"
 description = "Ate the miners' bread, then the miners' boots, then got ambitious."
 role = ExtResource("1_tsadr")
 order = 40
+look = &"rat"
 color = Color(0.5411765, 0.41568628, 0.3529412, 1)
 loot = Array[StringName]([&"hide"])

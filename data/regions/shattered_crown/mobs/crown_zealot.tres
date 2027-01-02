@@ -10,6 +10,6 @@ display_name = "Crown Zealot"
 description = "Waits for the star to open, and prays that it is hungry."
 role = ExtResource("1_gioye")
 order = 30
-shape = 5
+look = &"mage"
 color = Color(1, 0.6901961, 0.9411765, 1)
 loot = Array[StringName]([&"cloth"])

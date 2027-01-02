@@ -13,6 +13,8 @@ var _war: War
 ## Screen pixels per tile, and the tile in the middle of the screen.
 var _scale := 0.25
 var _middle := Vector2.ZERO
+## The land itself, below everything that is written on it.
+var _land := Control.new()
 
 
 func setup(player: Player, map: WorldMap, painter: MapPainter, discovered: Dictionary, war: War) -> void:
@@ -23,6 +25,17 @@ func setup(player: Player, map: WorldMap, painter: MapPainter, discovered: Dicti
 	_discovered = discovered
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	clip_contents = true
+	_land.material = painter.material
+	_land.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_land.show_behind_parent = true
+	_land.draw.connect(_draw_land)
+	var sea := ColorRect.new()
+	sea.color = map.regions[0].water
+	sea.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sea.show_behind_parent = true
+	sea.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(sea)
+	add_child(_land)
 	visibility_changed.connect(_show_everything)
 	_show_everything()
 
@@ -34,6 +47,7 @@ func _show_everything() -> void:
 
 func _process(_delta: float) -> void:
 	queue_redraw()
+	_land.queue_redraw()
 
 
 func _fit() -> float:
@@ -61,13 +75,16 @@ func _on_screen(tile: Vector2) -> Vector2:
 	return size / 2.0 + (tile - _middle) * _scale
 
 
+func _draw_land() -> void:
+	if _painter.is_ready():
+		_land.draw_texture_rect(_painter.texture, Rect2(_on_screen(WorldMap.BOUNDS.position), Vector2(WorldMap.BOUNDS.size) * _scale), false)
+
+
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), _map.regions[0].water)
 	if not _painter.is_ready():
 		_write(size / 2.0, "Drawing the map...", 22, Color.WHITE)
 		return
 	var corner := _on_screen(WorldMap.BOUNDS.position)
-	draw_texture_rect(_painter.texture, Rect2(corner, Vector2(WorldMap.BOUNDS.size) * _scale), false)
 	for region in _map.regions:
 		var side := _war.holder_of(region)
 		var strength := 0.34 if region.faction != &"" else 0.24

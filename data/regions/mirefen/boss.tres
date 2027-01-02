@@ -9,6 +9,7 @@ id = &"mother_murk"
 display_name = "Mother Murk"
 description = "The fen drowned her, and she made it her choir. Every year the water climbs to hear her sing."
 role = ExtResource("1_len1f")
+look = &"mage"
 color = Color(0.3529412, 0.47843137, 0.16470589, 1)
 loot = Array[StringName]([&"gem", &"essence"])
 attacks = Array[StringName]([&"nova", &"summon", &"volley"])

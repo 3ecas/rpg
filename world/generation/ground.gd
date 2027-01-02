@@ -1,6 +1,6 @@
 class_name Ground
-## The kinds of ground, and the tiles that show them. Every area has its own
-## row of colors. Solid tiles exist twice: only those at an edge need collision.
+## The kinds of ground and their colors in each area. Solid kinds exist twice:
+## only tiles at an edge need collision. ground_picture.gd draws them.
 
 enum { NONE, GRASS, GRASS_DARK, ROAD, TOWN, SHORE, BRIDGE, ROCK, WATER, ROCK_EDGE, WATER_EDGE }
 
@@ -28,14 +28,3 @@ static func color(area: AreaPlace, kind: int) -> Color:
 		ROCK, ROCK_EDGE: return region.rock
 		WATER, WATER_EDGE: return region.water
 	return Color.BLACK
-
-
-static func create_tiles() -> TileSet:
-	var colors: Array[Color] = []
-	var solid: Array[int] = []
-	for area in Regions.areas():
-		for kind in COUNT:
-			if kind == ROCK_EDGE or kind == WATER_EDGE:
-				solid.append(colors.size())
-			colors.append(color(area, kind))
-	return FlatTiles.create(colors, solid, COUNT)

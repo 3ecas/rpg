@@ -91,7 +91,7 @@ func _add_header(thing: Usable, color: Color, kind: String) -> void:
 	add_child(row)
 	var picture := Control.new()
 	picture.custom_minimum_size = Vector2(40, 40)
-	picture.draw.connect(func() -> void: PlaceholderArt.draw(picture, thing, Rect2(0, 0, 40, 40)))
+	picture.draw.connect(func() -> void: VectorArt.draw(picture, thing, Rect2(0, 0, 40, 40)))
 	row.add_child(picture)
 	var column := VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
