@@ -19,6 +19,7 @@ func setup() -> void:
 	color = Color(0.04, 0.04, 0.08)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	UiStyle.start()
+	Settings.apply_ui_size()
 	add_child(StarSky.new())
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

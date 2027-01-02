@@ -10,6 +10,9 @@ const CAVE_RECT := Rect2i(0, 0, 52, 26)
 const CAVE_MOUTH := Vector2i(59, 19)
 ## Roads are searched on a coarse grid of this many tiles.
 const ROAD_STEP := 16
+## Roads are never narrower than this to each side, in tiles, so neither rock
+## nor water pinches them.
+const ROAD_CLEAR := 1.6
 ## Places without a settlement in each region.
 const RUINS_PER_REGION := 4
 const OUTPOST_NAMES: Array[String] = ["Keep", "Watch", "Hold", "Gate"]
@@ -19,6 +22,8 @@ var areas: Array[AreaPlace]
 var sites: Array[Site] = []
 ## For drawing the map.
 var roads: Array[PackedVector2Array] = []
+## Half the width of each, in tiles.
+var road_widths := PackedFloat32Array()
 ## Regions that a road connects.
 var neighbors: Dictionary[RegionData, Array] = {}
 ## The middle of each area as it turned out, in tiles, for names on the map.
@@ -479,6 +484,7 @@ func _build_roads() -> void:
 	for site in sites:
 		if site.kind == Site.Kind.LAIR or site.kind == Site.Kind.RUIN or site.kind == Site.Kind.OUTPOST:
 			_join(grid, site, nearest_settlement(site.cell, site), 1.0)
+	_open_sites()
 	for site in sites:
 		if site.is_settlement():
 			_build_streets(site)
@@ -516,25 +522,19 @@ func _join(grid: AStarGrid2D, from: Site, to: Site, width: float) -> void:
 	line.append(to.cell)
 	line = _smooth(_smooth(line))
 	roads.append(line)
-	_stamp(line, width)
-	from.gates.append(_leaving(line, from))
-	line.reverse()
-	to.gates.append(_leaving(line, to))
-	for site in [from, to]:
-		var inside := PackedVector2Array()
-		for point in line:
-			# A little further than the edge, so the wall leaves a gate for it.
-			if site.depth(point) < 1.3:
-				inside.append(point)
-		site.streets.append(inside)
+	road_widths.append(maxf(width, ROAD_CLEAR))
+	_stamp(line, width, ROAD_CLEAR)
 
 
-## Direction in which a road that starts at a site leaves it.
-func _leaving(line: PackedVector2Array, site: Site) -> float:
-	for point in line:
-		if not site.contains(point):
-			return (point - Vector2(site.cell)).angle()
-	return 0.0
+## Roads also cross places on their way to others, and stay open there too.
+func _open_sites() -> void:
+	for i in roads.size():
+		var box := Rect2(roads[i][0], Vector2.ZERO)
+		for point in roads[i]:
+			box = box.expand(point)
+		for site in sites:
+			if box.grow(site.size() * 1.7).has_point(site.cell):
+				site.open_for(roads[i], road_widths[i])
 
 
 ## Cuts every corner, which turns a jagged line into a curve.
@@ -575,12 +575,12 @@ func _add_street(site: Site, line: PackedVector2Array, width: float) -> void:
 	_stamp(line, width)
 
 
-func _stamp(line: PackedVector2Array, half_width: float) -> void:
+func _stamp(line: PackedVector2Array, half_width: float, at_least := 0.0) -> void:
 	for i in line.size() - 1:
 		var steps := maxi(ceili(line[i].distance_to(line[i + 1])), 1)
 		for step in steps:
 			var at := line[i].lerp(line[i + 1], float(step) / steps)
-			var wide := half_width + 0.35 * _patch.get_noise_2d(at.x * 6.0, at.y * 6.0)
+			var wide := maxf(half_width + 0.35 * _patch.get_noise_2d(at.x * 6.0, at.y * 6.0), at_least)
 			var from := ((at - Vector2.ONE * (wide + ChunkPlan.PAD)) / ChunkPlan.SIZE).floor()
 			var to := ((at + Vector2.ONE * (wide + ChunkPlan.PAD)) / ChunkPlan.SIZE).floor()
 			for y in range(int(from.y), int(to.y) + 1):

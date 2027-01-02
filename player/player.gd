@@ -30,7 +30,9 @@ const DASH_SPEED := 330.0
 const DASH_TIME := 0.16
 const WAKE_TIME := 2.2
 ## How quickly it gets up to speed and changes direction.
-const AGILITY := 16.0
+const AGILITY := 45.0
+## It walks this much of the reach of its weapon up to an enemy, so the blow lands.
+const REACH_USED := 0.85
 const WORLD_MASK := 1
 ## How far a snare can be thrown, and how close to a creature the mouse has to be.
 const SNARE_REACH := 95.0
@@ -56,6 +58,8 @@ var home_bonus := 1.0
 var gathering := Gathering.new(self)
 var casting := Casting.new(self)
 var walking := Walking.new(self)
+var pointing := Pointing.new(self)
+var selection := Selection.new(self)
 ## Damage the ward can still take.
 var shield := 0
 var quests := QuestLog.new(self)
@@ -84,8 +88,6 @@ var _shield_left := 0.0
 var _since_hurt := 0.0
 var _rest := 0.0
 var _flash := 0.0
-## The held click started on a resource, so it does not attack.
-var _click_used := false
 
 
 func _ready() -> void:
@@ -93,6 +95,7 @@ func _ready() -> void:
 	add_child(gathering)
 	add_child(casting)
 	add_child(walking)
+	add_child(selection)
 	add_child(companions)
 	add_child(view)
 	_update_health()
@@ -109,6 +112,10 @@ func _physics_process(delta: float) -> void:
 		return
 	if Input.is_action_just_pressed("toggle_companions"):
 		companions.toggle()
+	var to_mouse := Stage.current.mouse_point() - global_position
+	_mouse = global_position + to_mouse
+	if Input.is_action_just_pressed("select") and not _is_over_button():
+		selection.select(pointing.anything_at(_mouse))
 	if gathering.is_active():
 		if Input.is_action_just_pressed("ui_cancel"):
 			gathering.cancel()
@@ -116,23 +123,11 @@ func _physics_process(delta: float) -> void:
 			gathering.work(delta)
 		return
 
-	var to_mouse := Stage.current.mouse_point() - global_position
-	_mouse = global_position + to_mouse
 	# A dash may go past the mouse, and does not turn around then.
 	if to_mouse.length() > 1.0 and _dash <= 0.0:
 		_aim = to_mouse.normalized()
 
-	gathering.hover(_mouse)
-	if Input.is_action_just_pressed("slot_left_click"):
-		# A click on a button of the screen is not a blow.
-		_click_used = _is_over_button() or _use_station_at(_mouse) or gathering.click(_mouse)
-		if gathering.is_active():
-			_aim = global_position.direction_to(gathering.target.global_position)
-			velocity = Vector2.ZERO
-			return
-	elif not Input.is_action_pressed("slot_left_click"):
-		_click_used = false
-
+	gathering.hover(pointing.resource_at(_mouse))
 	var wanted := walking.steer(delta, _mouse, _is_over_button())
 	if gathering.is_active():
 		_aim = global_position.direction_to(gathering.target.global_position)
@@ -146,12 +141,13 @@ func _physics_process(delta: float) -> void:
 
 	for i in ActionBarLayout.SLOTS.size():
 		var slot := ActionBarLayout.SLOTS[i]
+		# The weapon strikes what was right clicked, see walking.gd.
+		if slot.accepts == ActionBarLayout.Accepts.WEAPON:
+			continue
 		# Combat slots repeat while held. Food and potions are one per press.
 		var pressed: bool = Input.is_action_just_pressed(slot.action)
 		if slot.accepts == ActionBarLayout.Accepts.COMBAT:
 			pressed = Input.is_action_pressed(slot.action)
-		if slot.action == &"slot_left_click" and _click_used:
-			pressed = false
 		if pressed:
 			use_slot(i)
 
@@ -207,7 +203,10 @@ func roll_critical(damage: int) -> int:
 
 
 func use_slot(index: int) -> void:
-	var thing := state.bar[index]
+	_use(state.bar[index])
+
+
+func _use(thing: Usable) -> void:
 	if thing == null or cooldowns.has(thing.id):
 		return
 	var used := false
@@ -233,7 +232,7 @@ func _use_weapon(item: ItemData) -> bool:
 	_busy = item.cooldown
 	# A blow is made standing, unless the button to walk is held.
 	if not walking.is_held():
-		walking.stop()
+		walking.pause()
 	if item.shoots:
 		view.shoot(item, _aim)
 		casting.shoot(_aim, weapon_damage(item), item.reach, item.color.lightened(0.2), null, &"arrow" if item.move == &"shoot" else &"magic")
@@ -255,7 +254,7 @@ func whirlwind(ability: AbilityData) -> bool:
 
 
 func dash(direction: Vector2, seconds := DASH_TIME, pace := DASH_SPEED) -> void:
-	walking.stop()
+	walking.pause()
 	_dash = seconds
 	_dash_direction = direction
 	_dash_speed = pace
@@ -481,20 +480,42 @@ func take_damage(amount: int, attacker_level := 1) -> void:
 		died.emit()
 
 
-## Walks up to the shop or person at this point. False if there is none.
-func _use_station_at(point: Vector2) -> bool:
-	for found: Station in get_tree().get_nodes_in_group("stations"):
-		if found.is_at(point):
-			if gathering.enemy_is_close():
-				return false
-			if station == found:
-				station_used.emit(found)
-			else:
-				walking.visit(found)
-			return true
-	return false
+## What a right click at this point is meant for, or null to only walk there.
+func errand_at(point: Vector2) -> Node2D:
+	var found := pointing.foe_at(point)
+	if found != null:
+		if fighting_weapon() != null:
+			return found
+		said.emit("You need a weapon. Drag one to the RMB slot.")
+		return null
+	# Nobody shops or gathers in a fight.
+	if gathering.enemy_is_close():
+		return null
+	found = pointing.station_at(point)
+	if found == null:
+		found = pointing.resource_at(point)
+		if found != null and not gathering.can_gather(found):
+			return null
+	return found
 
+
+## The one in the slot of the right mouse button, or else the one that is worn.
+func fighting_weapon() -> ItemData:
+	return state.bar[0] if state.bar[0] is ItemData else state.weapon()
+
+
+func can_strike(foe: Node2D) -> bool:
+	return global_position.distance_to(foe.global_position) - foe.radius < fighting_weapon().reach * REACH_USED \
+			and not _wall_between(foe)
+
+
+## A blow or shot at this one, as soon as the weapon is ready.
+func strike(foe: Node2D) -> void:
+	var mouse_aim := _aim
+	_aim = global_position.direction_to(foe.global_position)
+	_use(fighting_weapon())
+	_aim = mouse_aim
 
 func _is_over_button() -> bool:
 	var over := get_viewport().gui_get_hovered_control()
-	return over is BaseButton or over is Minimap
+	return over is BaseButton or over is Minimap or over is SlotUI

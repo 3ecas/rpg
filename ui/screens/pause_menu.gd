@@ -35,6 +35,10 @@ func setup(player: Player) -> void:
 		save_pressed.emit()
 		get_tree().quit()))
 	column.add_child(HSeparator.new())
+	var settings := SettingsBox.new()
+	settings.setup()
+	column.add_child(settings)
+	column.add_child(HSeparator.new())
 	var look := PanelStyle.text("Look of the screen", 14, PanelStyle.TITLE_COLOR)
 	look.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(look)

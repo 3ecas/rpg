@@ -240,6 +240,9 @@ func _has_room(cell: Vector2i, at: Vector2, radius: float) -> bool:
 	for site in _sites:
 		if site.contains(cell):
 			return false
+	for stamp in _map.stamps_in(chunk):
+		if center_of(Vector2i.ZERO).distance_to(at - Vector2(stamp.x, stamp.y) * FlatTiles.SIZE) < stamp.z * FlatTiles.SIZE + radius:
+			return false
 	for mob in mobs:
 		if at.distance_to(mob[2]) < radius + mob[0].radius + 4.0:
 			return false

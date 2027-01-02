@@ -2,6 +2,9 @@ class_name Pillars
 extends StaticBody2D
 ## A broken ring of stones around a lair or ruin.
 
+## Free ground between a stone and a road.
+const ROAD_ROOM := 4.0
+
 var radius := 120.0
 var color := Color.GRAY
 
@@ -17,10 +20,12 @@ func setup(site: Site) -> void:
 	var count := roundi(radius / 11.0)
 	for i in count:
 		var angle := i * TAU / count
-		var is_way := site.gates.any(func(gate: float) -> bool: return absf(angle_difference(angle, gate)) < 40.0 / radius)
-		if not is_way and random.randf() > 0.25:
-			var at := Vector2.from_angle(angle) * radius * random.randf_range(0.93, 1.07)
-			_stones.append(Vector3(at.x, at.y, random.randf_range(5.0, 9.0)))
+		if random.randf() < 0.25:
+			continue
+		var at := Vector2.from_angle(angle) * radius * random.randf_range(0.93, 1.07)
+		var thick := random.randf_range(5.0, 9.0)
+		if site.road_gap(Vector2(site.cell) + at / FlatTiles.SIZE) * FlatTiles.SIZE > thick + ROAD_ROOM:
+			_stones.append(Vector3(at.x, at.y, thick))
 
 
 func _ready() -> void:

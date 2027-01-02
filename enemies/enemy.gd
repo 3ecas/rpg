@@ -147,21 +147,25 @@ func sight() -> float:
 
 
 ## Gray is easy, white is fair, orange and red are dangerous.
-func _color_label() -> void:
+func name_color() -> Color:
 	var ahead := level - player.experience.level
-	var color := Color.WHITE
 	if is_ally:
-		color = Color(0.6, 0.85, 1.0)
+		return Color(0.6, 0.85, 1.0)
+	if data.temper != EnemyRole.Temper.HOSTILE:
+		return Color(0.75, 0.95, 0.7)
+	if ahead >= 5:
+		return Color(1.0, 0.35, 0.3)
+	if ahead >= 3:
+		return Color(1.0, 0.7, 0.35)
+	if ahead <= -6:
+		return Color(0.65, 0.65, 0.68)
+	return Color.WHITE
+
+
+func _color_label() -> void:
+	if is_ally:
 		_bar.set_color(ALLY_COLOR)
-	elif data.temper != EnemyRole.Temper.HOSTILE:
-		color = Color(0.75, 0.95, 0.7)
-	elif ahead >= 5:
-		color = Color(1.0, 0.35, 0.3)
-	elif ahead >= 3:
-		color = Color(1.0, 0.7, 0.35)
-	elif ahead <= -6:
-		color = Color(0.65, 0.65, 0.68)
-	_label.add_theme_color_override("font_color", color)
+	_label.add_theme_color_override("font_color", name_color())
 
 
 func _physics_process(delta: float) -> void:

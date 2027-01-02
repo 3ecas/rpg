@@ -4,10 +4,10 @@ class_name ActionBarLayout
 ## "action" is the name in Project Settings > Input Map. Slots with the same
 ## "group" stand together, four to a row.
 
-enum Accepts { COMBAT, CONSUMABLE }
+enum Accepts { COMBAT, CONSUMABLE, WEAPON }
 
 const SLOTS: Array[Dictionary] = [
-	{"action": &"slot_left_click", "label": "LMB", "accepts": Accepts.COMBAT, "group": &"weapon"},
+	{"action": &"walk", "label": "RMB", "accepts": Accepts.WEAPON, "group": &"weapon"},
 	{"action": &"slot_q", "label": "Q", "accepts": Accepts.COMBAT, "group": &"abilities"},
 	{"action": &"slot_w", "label": "W", "accepts": Accepts.COMBAT, "group": &"abilities"},
 	{"action": &"slot_e", "label": "E", "accepts": Accepts.COMBAT, "group": &"abilities"},
@@ -30,7 +30,7 @@ static func accepts(index: int, thing: Usable) -> bool:
 	if thing is ItemData:
 		match thing.kind:
 			ItemData.Kind.WEAPON:
-				return SLOTS[index].accepts == Accepts.COMBAT
+				return SLOTS[index].accepts != Accepts.CONSUMABLE
 			ItemData.Kind.CONSUMABLE:
 				return SLOTS[index].accepts == Accepts.CONSUMABLE
 	return false

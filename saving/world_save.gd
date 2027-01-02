@@ -75,6 +75,14 @@ static func apply(world: World, data: Dictionary) -> void:
 				state.bar[slot] = Spells.find(bar[i][1])
 			else:
 				state.bar[slot] = Items.find(bar[i][1])
+	# The first slot once took abilities too.
+	if state.bar[0] is AbilityData:
+		var ability := state.bar[0]
+		state.bar[0] = null
+		for i in state.bar.size():
+			if state.bar[i] == null and ActionBarLayout.accepts(i, ability):
+				state.bar[i] = ability
+				break
 
 	for id: StringName in data.get("quests_done", []):
 		player.quests.done[id] = true

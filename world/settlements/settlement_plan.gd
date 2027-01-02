@@ -5,7 +5,10 @@ extends RefCounted
 
 const HOUSE_TRIES := {Site.Kind.VILLAGE: 500, Site.Kind.TOWN: 700, Site.Kind.CITY: 1700}
 const WALL_STEP := 3.0
-const GATE_WIDTH := 4.0
+## Room between a road and walls, houses and trees beside it, in tiles.
+const WALL_ROOM := 1.3
+const HOUSE_ROOM := 0.5
+const TREE_ROOM := 0.6
 const GARDEN_TRIES := {Site.Kind.VILLAGE: 130, Site.Kind.TOWN: 220, Site.Kind.CITY: 420}
 const GOODS := 6
 
@@ -26,22 +29,16 @@ var _random := RandomNumberGenerator.new()
 ## Of the outline that was made last.
 var _kind := &"long"
 var _street_points := PackedVector2Array()
-## How many of those belong to the roads that come in from outside.
-var _road_points := 0
 
 
 func _init(site: Site) -> void:
 	_site = site
 	_random.seed = hash(site.cell)
-	# The roads were added first, one per gate. Streets follow.
-	for number in site.streets.size():
-		var street := site.streets[number]
+	for street in site.streets:
 		for i in street.size() - 1:
 			var steps := maxi(ceili(street[i].distance_to(street[i + 1])), 1)
 			for step in steps:
 				_street_points.append(street[i].lerp(street[i + 1], float(step) / steps))
-		if number < site.gates.size():
-			_road_points = _street_points.size()
 	_place_spots()
 	_place_houses()
 	if site.kind != Site.Kind.VILLAGE:
@@ -65,10 +62,7 @@ func _place_spots() -> void:
 
 
 func _blocks_road(at: Vector2) -> bool:
-	for i in _road_points:
-		if _street_points[i].distance_squared_to(at) < 5.0:
-			return true
-	return false
+	return _site.road_gap(at) < 0.6
 
 
 func _place_houses() -> void:
@@ -86,7 +80,7 @@ func _place_houses() -> void:
 			continue
 		var street := _nearest_street(at)
 		var gap := street.distance_to(at)
-		if gap < reach + 1.0 or gap > reach + 5.0 or not _is_free(at, reach):
+		if gap < reach + 1.0 or gap > reach + 5.0 or not _is_free(at, reach) or _site.road_gap(at) < reach + HOUSE_ROOM:
 			continue
 		houses.append({
 			"at": at, "reach": reach, "turn": (street - at).angle() - PI / 2.0 + _random.randf_range(-0.12, 0.12),
@@ -138,15 +132,24 @@ func _place_walls() -> void:
 		var to := (i + 1) * TAU / steps
 		var a := center + Vector2.from_angle(from) * _site.edge(from)
 		var b := center + Vector2.from_angle(to) * _site.edge(to)
-		if _nearest_street((a + b) / 2.0).distance_to((a + b) / 2.0) > GATE_WIDTH:
+		if not _crosses_road(a, b):
 			walls.append(PackedVector2Array([a, b]))
+
+
+func _crosses_road(a: Vector2, b: Vector2) -> bool:
+	for road in _site.road_points:
+		var at := Vector2(road.x, road.y)
+		if Geometry2D.get_closest_point_to_segment(at, a, b).distance_to(at) < road.z + WALL_ROOM:
+			return true
+	return false
+
 
 func _place_gardens() -> void:
 	var center := Vector2(_site.cell)
 	for i in GARDEN_TRIES[_site.kind]:
 		var angle := _random.randf() * TAU
 		var at := center + Vector2.from_angle(angle) * _site.edge(angle) * sqrt(_random.randf()) * 0.92
-		if at.distance_to(center) < _site.plaza() + 3.5 or _nearest_street(at).distance_to(at) < 2.4:
+		if at.distance_to(center) < _site.plaza() + 3.5 or _nearest_street(at).distance_to(at) < 2.4 or _site.road_gap(at) < TREE_ROOM:
 			continue
 		if houses.any(func(house: Dictionary) -> bool: return house.at.distance_to(at) < house.reach + 1.1):
 			continue

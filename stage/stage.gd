@@ -7,10 +7,11 @@ extends Node3D
 const UNIT := 16.0
 ## Room around what the camera sees, in pixels, so nothing appears at the edge.
 const MARGIN := 56.0
-## What the camera sees around its middle, in pixels.
+## What the camera sees around its middle from the normal distance, in pixels.
 const SEEN := Rect2(-280, -230, 560, 360)
 const MOOD_SECONDS := 1.6
-## Further from the middle than this, in meters, nothing has to move.
+## Further from the middle than this, in meters, nothing has to move. It is more
+## when the camera is further away.
 const LIVELY := 19.0
 
 ## The stage of the running world.
@@ -117,11 +118,12 @@ func _process(delta: float) -> void:
 
 ## True for everything on the screen, and a bit around it.
 func shows(at: Vector2) -> bool:
-	return SEEN.grow(MARGIN).has_point(at - focus)
+	return Rect2(SEEN.position * camera.zoom, SEEN.size * camera.zoom).grow(MARGIN).has_point(at - focus)
 
 
 func is_lively(at: Vector2) -> bool:
-	return absf(at.x - focus.x) < LIVELY * UNIT and absf(at.y - focus.y) < LIVELY * UNIT
+	var far := LIVELY * UNIT * maxf(camera.zoom, 1.0)
+	return absf(at.x - focus.x) < far and absf(at.y - focus.y) < far
 
 
 ## The point of the plane under the mouse.

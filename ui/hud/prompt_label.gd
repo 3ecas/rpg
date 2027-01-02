@@ -7,13 +7,13 @@ var _player: Player
 
 func setup(player: Player) -> void:
 	_player = player
-	place(18, 492)
+	place_above_bar(18, 228)
 	player.station_changed.connect(_refresh)
 	_refresh()
 
 
 func _refresh() -> void:
-	text = "" if _player.station == null else "Click or press Space: %s" % _player.station.title
+	text = "" if _player.station == null else "Right click or press Space: %s" % _player.station.title
 
 
 func _process(_delta: float) -> void:

@@ -7,7 +7,7 @@
 script = ExtResource("2")
 id = &"weapon"
 title = "Something Cold and Heavy"
-text = "It is dark. Your head hurts. Something cold and heavy lies on the floor next to you. It is only a pickaxe, but nothing else down here is on your side. Pick it up, open your bag with Tab, and drag it to the left mouse button."
+text = "It is dark. Your head hurts. Something cold and heavy lies on the floor next to you. It is only a pickaxe, but nothing else down here is on your side. Pick it up, open your bag with Tab, and drag it to the slot of the right mouse button."
 goal = 6
 count = 1
 item_level = 1

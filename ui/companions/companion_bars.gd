@@ -6,9 +6,11 @@ const ROW := 30.0
 const WIDTH := 170.0
 
 var _companions: Companions
+var _target_panel: TargetPanel
 
 
-func setup(companions: Companions) -> void:
+func setup(companions: Companions, target_panel: TargetPanel) -> void:
+	_target_panel = target_panel
 	_companions = companions
 	position = Vector2(26, 92)
 	size = Vector2(WIDTH, ROW * 3.0)
@@ -17,6 +19,7 @@ func setup(companions: Companions) -> void:
 
 func _process(_delta: float) -> void:
 	visible = not get_tree().paused
+	position.y = _target_panel.bottom()
 	queue_redraw()
 
 

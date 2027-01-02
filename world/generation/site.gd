@@ -14,10 +14,13 @@ var region: RegionData
 var has_harbor := false
 ## Center, in tiles.
 var cell := Vector2i.ZERO
-## Main roads, streets and the plaza of a settlement, as points in tiles.
+## Where people walk in a settlement, as points in tiles.
 var streets: Array[PackedVector2Array] = []
-## The directions in which roads leave.
+## The directions in which roads leave, also those that only pass through.
 var gates: Array[float] = []
+## Every road on this site and just outside, about one point per tile. x and y
+## in tiles, z is half the width. Nothing may be built on them.
+var road_points := PackedVector3Array()
 
 
 func size() -> float:
@@ -30,6 +33,37 @@ func is_settlement() -> bool:
 
 func plaza() -> float:
 	return PLAZAS.get(kind, 0.0)
+
+
+## How far this point is from the side of the nearest road, in tiles. Below 0 is on it.
+func road_gap(point: Vector2) -> float:
+	var gap := INF
+	for road in road_points:
+		gap = minf(gap, Vector2(road.x, road.y).distance_to(point) - road.z)
+	return gap
+
+
+## Remembers a road that touches this site, wherever it comes from and goes to.
+func open_for(road: PackedVector2Array, half_width: float) -> void:
+	var inside := PackedVector2Array()
+	var was_in := false
+	for i in road.size() - 1:
+		var steps := maxi(ceili(road[i].distance_to(road[i + 1])), 1)
+		for step in steps + int(i == road.size() - 2):
+			var point := road[i].lerp(road[i + 1], float(step) / steps)
+			var deep := depth(point)
+			# A little further than the edge, so the wall leaves a gate for it.
+			if deep < 1.3:
+				inside.append(point)
+				road_points.append(Vector3(point.x, point.y, half_width))
+			elif not inside.is_empty():
+				streets.append(inside)
+				inside = PackedVector2Array()
+			if (deep < 1.0) != was_in and not (i == 0 and step == 0):
+				gates.append((point - Vector2(cell)).angle())
+			was_in = deep < 1.0
+	if not inside.is_empty():
+		streets.append(inside)
 
 
 func position() -> Vector2:

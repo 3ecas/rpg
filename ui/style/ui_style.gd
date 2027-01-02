@@ -3,7 +3,6 @@ class_name UiStyle
 ## scroll bar of the game gets its look here.
 
 const FOLDER := "res://data/ui_skins"
-const SETTINGS := "user://settings.cfg"
 const BUTTON_TEXT := Color(0.88, 0.82, 0.7)
 
 static var skin: UiSkin
@@ -23,9 +22,7 @@ static func skins() -> Array[UiSkin]:
 static func start() -> void:
 	if skin != null:
 		return
-	var settings := ConfigFile.new()
-	settings.load(SETTINGS)
-	var wanted: String = settings.get_value("ui", "skin", "")
+	var wanted: String = Settings.read("ui", "skin", "")
 	skin = skins()[0]
 	for each in skins():
 		if each.id == StringName(wanted):
@@ -38,10 +35,7 @@ static func choose(chosen: UiSkin) -> void:
 	skin = chosen
 	FrameBox.forget()
 	UiArt.build(skin)
-	var settings := ConfigFile.new()
-	settings.load(SETTINGS)
-	settings.set_value("ui", "skin", String(skin.id))
-	settings.save(SETTINGS)
+	Settings.store("ui", "skin", String(skin.id))
 
 
 ## A frame for a theme or a window. The kinds are in frame_box.gd.

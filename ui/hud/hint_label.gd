@@ -28,13 +28,12 @@ func _refresh() -> void:
 	elif not _has_weapon():
 		text = "Right click to walk, or hold it. There is a pickaxe on the floor."
 	elif weapon_slot < 0:
-		text = "Drag the pickaxe onto the slot of the left mouse button (LMB)." if _panel.visible \
+		text = "Drag the pickaxe onto the slot of the right mouse button (RMB)." if _panel.visible \
 				else "Press Tab to open your character panel."
 	elif _panel.visible:
 		text = "Press Tab to close the panel."
 	else:
-		text = "Hold %s to swing. Break the rubble to get out." \
-				% ("the left mouse button" if weapon_slot == 0 else ActionBarLayout.SLOTS[weapon_slot].label)
+		text = "Right click the rubble to break it and get out. Right click enemies to fight them."
 
 
 func _weapon_slot() -> int:

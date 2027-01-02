@@ -6,7 +6,7 @@ var _tween: Tween
 
 
 func setup() -> void:
-	place(18, 524)
+	place_above_bar(18, 196)
 	modulate.a = 0.0
 
 

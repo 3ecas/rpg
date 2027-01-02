@@ -7,6 +7,7 @@ const SCALE := 0.86
 const CLICK_ROOM := 3.0
 
 var title := ""
+var description := ""
 var action := ""
 var kind: StringName
 var region: RegionData
@@ -22,6 +23,7 @@ func setup(type: StationType, in_region: RegionData) -> void:
 	kind = type.id
 	region = in_region
 	title = type.title
+	description = type.description
 	_color = type.color
 	_burst = type.burst
 	_burst_at = type.burst_at

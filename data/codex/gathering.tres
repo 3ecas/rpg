@@ -7,4 +7,4 @@ script = ExtResource("1")
 id = &"gathering"
 title = "Gathering"
 order = 60
-text = "Click a tree, a rock or a plant with the left mouse button, and you walk there and start. Gathering takes about five seconds, and you can not move meanwhile. Getting hurt or pressing Esc stops it, and you can not start while an enemy is close.\n\nTrees need an axe and rocks need a pickaxe. Having one in your bag is enough. Better tools are faster. What you take grows back after ten minutes, while you are not looking."
+text = "Click a tree, a rock or a plant with the right mouse button, and you walk there and start. Gathering takes about five seconds, and you can not move meanwhile. Getting hurt or pressing Esc stops it, and you can not start while an enemy is close.\n\nTrees need an axe and rocks need a pickaxe. Having one in your bag is enough. Better tools are faster. What you take grows back after ten minutes, while you are not looking."

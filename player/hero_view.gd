@@ -7,9 +7,10 @@ extends Node
 const LOOKS_AT_BLOW := 0.5
 ## Blows are shown a bit faster than they were made, so they feel quick.
 const PACE := 1.35
-## How quickly the hero turns while walking, and toward a blow.
-const WALK_TURNS := 15.0
-const BLOW_TURNS := 42.0
+## How quickly the hero turns while walking, and toward a blow, in radians per
+## second. Half a turn is about 3.
+const WALK_TURNS := 40.0
+const BLOW_TURNS := 60.0
 const BUBBLE: Shader = preload("res://effects/bubble.gdshader")
 const RAGE_COLOR := Color(1.0, 0.55, 0.2)
 const WARD_COLOR := Color(0.75, 0.86, 1.0)

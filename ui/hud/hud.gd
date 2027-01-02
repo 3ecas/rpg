@@ -36,6 +36,7 @@ var _screens: Dictionary[StringName, Control] = {}
 func setup(player: Player, world: World) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	UiStyle.start()
+	Settings.apply_ui_size()
 	_player = player
 	var plate := PlayerPlate.new()
 	var minimap := Minimap.new()
@@ -46,6 +47,7 @@ func setup(player: Player, world: World) -> void:
 	var war_bar := WarBar.new()
 	var glow := DangerGlow.new()
 	var companion_bars := CompanionBars.new()
+	var target_panel := TargetPanel.new()
 	_hint = HintLabel.new()
 	_message = MessageLabel.new()
 	_announcement = Announcement.new()
@@ -61,12 +63,13 @@ func setup(player: Player, world: World) -> void:
 	_screens = {&"toggle_panel": panel, &"toggle_quests": journal, &"toggle_map": map_screen, &"toggle_codex": codex, &"ui_cancel": menu}
 	for screen: Control in _screens.values():
 		screen.visible = false
-	for part: Control in [glow, arrow, companion_bars, war_bar, minimap, plate, prompt, bottom, experience_bar, tracker, _hint, _announcement, _message,
+	for part: Control in [glow, arrow, companion_bars, war_bar, minimap, plate, target_panel, prompt, bottom, experience_bar, tracker, _hint, _announcement, _message,
 			_action_bar, buttons, panel, journal, map_screen, codex, menu, _fade]:
 		add_child(part)
 
 	glow.setup(player)
-	companion_bars.setup(player.companions)
+	target_panel.setup(player)
+	companion_bars.setup(player.companions, target_panel)
 	war_bar.setup(world.war)
 	plate.setup(player)
 	minimap.setup(player, world)
