@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="StoryChapter" format=3]
+
+[ext_resource type="Script" path="res://quests/story_chapter.gd" id="1"]
+[ext_resource type="Script" path="res://quests/story_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+id = &"imps"
+title = "Who Comes Running"
+text = "Do not touch anything. That is hot, that is hot, and that is my apprentice. The imps are lighting fires all around the city to see who comes running. Surprise them."
+target = &"ember_imp"
+count = 12
+reward = &"plate_hands"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+id = &"steel"
+title = "The Best You Will Ever Hold"
+text = "I have forged for both armies, and I will tell you what I told them: the hand is half of it, the steel is the other half, and the excuses are free. Take ember steel to my anvil. Show me a weapon that I would not be ashamed of."
+level_offset = 1
+goal = 6
+count = 1
+rarity = 1
+reward = &"plate_head"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+id = &"hounds"
+title = "The Floor Growls"
+text = "They only dig where the stone is cooling. All of their dens are in one long line, and the line has the shape of a wing. I need that line empty before I tell the city what it is standing on."
+level_offset = 2
+target = &"magma_hound"
+count = 12
+reward = &"ring_fury"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+id = &"gate"
+title = "The Banner over the Forge"
+text = "My ancestors left guards of black glass at the old forge. They let nobody pass but the smith and the Warden, and they have forgotten both of our faces. What I need lies behind them: the mold of a blade. You will see it again."
+text_light = "They arm the Night here. Today you may look away from that. Today it is everybody's floor."
+text_dark = "These forges are ours, and so is the mountain. Keep it from waking."
+level_offset = 3
+target = &"obsidian_sentinel"
+count = 9
+reward = &"talisman_might"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("2")
+id = &"roost"
+title = "Small for a Dragon"
+text = "The small ones are coming back to the roost. They only do that when the big one calls. Every drake that you bring down is one that will not be in the air when he gets up."
+level_offset = 4
+target = &"ash_drake"
+count = 10
+reward = &"bow"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("2")
+id = &"mail"
+title = "Six Against the Fire"
+text = "Head, chest, legs, hands, feet, and something in front of it all. Six pieces of armor from the east. If he breathes on you and you have five, we will find out which one was missing."
+level_offset = 4
+goal = 5
+count = 6
+reward = &"elixir_guard"
+reward_rarity = 2
+reward_count = 3
+
+[resource]
+script = ExtResource("1")
+region = &"cinderfell"
+teller = "Forgemaster Kael Emberly"
+teller_text = "Kael can tell what is wrong with a blade by its sound. Lately Kael says that the floor sounds wrong."
+farewell = "He is asleep for good now, and my forge is going to need another mountain. I know what you are carrying. My family made it. Twelve bars for one cage, and a blade to close it with. The bars do not fit any more, Warden, I have measured. Whatever you do up there, it cannot be the same thing again. {friend} holds the last wall before the crater, in {town}. Nobody is waiting behind it."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6")])

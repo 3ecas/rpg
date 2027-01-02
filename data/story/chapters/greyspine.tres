@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="StoryChapter" format=3]
+
+[ext_resource type="Script" path="res://quests/story_chapter.gd" id="1"]
+[ext_resource type="Script" path="res://quests/story_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+id = &"imps"
+title = "Loose Stairs"
+text = "Mind the step. No, I mean it, the imps have been at it. Clear the stairs to the Deep Gate, and I will tell you why it is barred on this side."
+target = &"stone_imp"
+count = 12
+reward = &"leather_hands"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+id = &"mithril"
+title = "From Far Below"
+text = "The stone here broke the picks of my grandfather and his grandfather. If you want anything out of the Greyspine, you need a pick that was made in it. And listen before you strike. If something strikes back in the same rhythm, leave."
+level_offset = 1
+goal = 7
+target = &"pickaxe"
+count = 1
+reward = &"ingot"
+reward_count = 6
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+id = &"runes"
+title = "Written to Stay Unread"
+text = "The runestones are warnings. The keepers have started to read them out, loudly, at night. It is a list of names. Twelve of them, and then yours, and then the word for \"door\"."
+level_offset = 2
+target = &"rune_keeper"
+count = 9
+reward = &"cloth_hands"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+id = &"wind"
+title = "Banners on the Ridge"
+text = "Both armies want the pass. If either of them gets it, they will march into my halls, and wake what is under them with their boots. Keep the ridge empty for one night."
+text_light = "The Night has climbed high this year. Send them down."
+text_dark = "The Dawn has climbed high this year. Send them down."
+level_offset = 3
+goal = 3
+count = 10
+reward = &"plate_chest"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("2")
+id = &"deep"
+title = "Things Without Sun"
+text = "They are coming up through the lower halls, and they carry things with them. Look at this. Out of a glass case, they say, from the room of the King. It is a breastplate, and it has your hand on it again. You left your clothes all over the world, Warden."
+level_offset = 3
+target = &"deep_dweller"
+count = 10
+reward = &"wardens_mantle"
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("2")
+id = &"wall"
+title = "Stand Like a Wall"
+text = "He calls himself King Undermount, and he was one of the twelve. He hits the way a mountain hits. Five pieces of armor from the holds, and that mantle may be one of them. My smiths will not sleep until you have them."
+level_offset = 4
+goal = 5
+count = 5
+reward = &"spear"
+reward_rarity = 2
+
+[resource]
+script = ExtResource("1")
+region = &"greyspine"
+teller = "Thane Brom Ironwood"
+teller_text = "The lord of Stonehold sleeps with one ear on the floor. He is too polite to ask you to leave, and too frightened to ask you to stay."
+farewell = "He kept your cloak in a glass case for a thousand years, next to a chair that he had built for you. He thought that you would come back and take his place. Nobody ever told him that you could not. Poor old fool. The door he guarded leads nowhere now. What was behind it is awake, and it is east of here, and up. {friend} in {town} buries people who knew you."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6")])

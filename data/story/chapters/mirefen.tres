@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="StoryChapter" format=3]
+
+[ext_resource type="Script" path="res://quests/story_chapter.gd" id="1"]
+[ext_resource type="Script" path="res://quests/story_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+id = &"leeches"
+title = "Blood in the Water"
+text = "Do not step off the planks. I have a boat and you have questions, and between us are some leeches. You do your part."
+text_light = "The Dawnguard say that this fen is theirs. Tell them to come and mop it."
+text_dark = "The Nightbound say that this fen is theirs. Funny. It never says so itself."
+target = &"giant_leech"
+count = 9
+reward = &"potion"
+reward_count = 3
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+id = &"remedy"
+title = "The Bitter Root"
+text = "Half of Fenwatch has the fever. Pick what grows here. It is ugly and it works. The alchemist can make more out of it than medicine, too. An elixir before a hard fight is worth more than a prayer after it."
+level_offset = 1
+goal = 1
+target = &"herb"
+count = 8
+reward = &"elixir_guard"
+reward_count = 2
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+id = &"husks"
+title = "The Ones Who Followed"
+text = "They followed a light into the water, and now they carry one. Every night they walk a bit closer to your bed. They stop outside the door and say \"Warden\". What is a Warden? No, do not tell me. I saw your face."
+level_offset = 2
+target = &"drowned_husk"
+count = 9
+reward = &"plate_hands"
+reward_rarity = 1
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+id = &"front"
+title = "No Banner in the Mud"
+text = "Two armies are marching through my reeds, and neither of them wipes its feet. Somewhere between their camps lies a thing I want you to have, and I cannot row there while they are shooting. Make some room."
+text_light = "Those are Nightbound patrols. You know what to do."
+text_dark = "Those are Dawnguard patrols. You know what to do."
+level_offset = 3
+goal = 3
+count = 6
+reward = &"plate_feet"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("2")
+id = &"oath"
+title = "A Hand in the Metal"
+text = "Row with me to the Drowned Fields. There was a village, and under the village there was a shrine, and in the shrine there is a shield that nobody could ever lift. There is the print of a hand in it. Put yours there."
+level_offset = 3
+goal = 9
+target = &"Drowned Fields"
+count = 1
+reward = &"wardens_oath"
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("2")
+id = &"thick"
+title = "Thick Skin"
+text = "It came up like a feather. So that is what a Warden is, somebody who stands in front. Then stand properly. Four pieces of good armor from the fen, all told. She will drop the whole lake on you."
+level_offset = 4
+goal = 5
+count = 4
+reward = &"talisman_vigor"
+reward_rarity = 1
+
+[resource]
+script = ExtResource("1")
+region = &"mirefen"
+teller = "Ferrywoman Oda Reed"
+teller_text = "She has rowed the black water since she was nine. She talks to it. She says that the trick is to let it finish its sentences."
+farewell = "The water is going down. First time in my life. Keep that shield, it knows your hand better than you do. And listen: the one who sings to you at night, the friendly one? I hear her too, in the water, and she is not singing to help. Go to {friend} in {town}. The trees there are older than the lie."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6")])

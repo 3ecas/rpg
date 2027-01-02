@@ -1,9 +1,11 @@
 class_name QuestTracker
 extends VBoxContainer
-## The first few quests at the right edge of the screen.
+## The quest that the arrow points to and a few others, at the right edge of the
+## screen.
 
-const SHOWN := 5
-const WIDTH := 290.0
+const SHOWN := 4
+const WIDTH := 300.0
+const STORY_COLOR := Color(1.0, 0.72, 0.35)
 
 var _player: Player
 
@@ -17,6 +19,7 @@ func setup(player: Player) -> void:
 	offset_top = 110
 	add_theme_constant_override("separation", 1)
 	player.quests.changed.connect(_refresh, CONNECT_DEFERRED)
+	player.experience.leveled_up.connect(_refresh.unbind(1), CONNECT_DEFERRED)
 	_refresh()
 
 
@@ -25,23 +28,24 @@ func _process(_delta: float) -> void:
 
 
 func _refresh() -> void:
-	for row in get_children():
-		remove_child(row)
-		row.queue_free()
-	for quest in _player.quests.quests().slice(0, SHOWN):
-		_add_line(quest.title, 14, PanelStyle.TITLE_COLOR)
-		if _player.quests.is_ready(quest) and quest.goal != Quest.Goal.TALK:
-			_add_line("Return to %s" % People.find(quest.receiver).site.title, 13, Color(0.6, 1.0, 0.6))
-		else:
-			_add_line(quest.describe_goal(_player.quests.progress(quest)), 13, Color.WHITE)
+	PanelStyle.clear(self)
+	var first := _player.quests.current()
+	if first != null:
+		_add_quest(first)
+	for quest in _player.quests.quests().filter(func(each: Quest) -> bool: return each != first).slice(0, SHOWN):
+		_add_quest(quest)
+
+
+func _add_quest(quest: Quest) -> void:
+	_add_line(quest.title, 14, STORY_COLOR if quest.is_story else PanelStyle.TITLE_COLOR)
+	_add_line(_player.quests.describe(quest), 13, PanelStyle.GOOD_COLOR if _player.quests.is_ready(quest) else Color.WHITE)
 
 
 func _add_line(message: String, font_size: int, color: Color) -> void:
-	var label := Label.new()
-	label.text = message
+	var label := PanelStyle.text(message, font_size, color)
+	label.custom_minimum_size.x = WIDTH
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	label.add_theme_font_size_override("font_size", font_size)
-	label.add_theme_color_override("font_color", color)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_color_override("font_outline_color", Color.BLACK)
 	label.add_theme_constant_override("outline_size", 5)
 	add_child(label)

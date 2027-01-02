@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="StoryChapter" format=3]
+
+[ext_resource type="Script" path="res://quests/story_chapter.gd" id="1"]
+[ext_resource type="Script" path="res://quests/story_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+id = &"scarabs"
+title = "Before the Tea Is Ready"
+text = "Come in, out of the sun. You are on my wall, did you know? Third picture from the left. I will show you, but the scarabs have eaten the stairs. Would you mind?"
+target = &"scarab"
+count = 12
+reward = &"cloth_legs"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+id = &"glass"
+title = "Desert Steel"
+text = "Sunsteel keeps the heat of noon in its edge. The mummies hate that. Nothing you have brought from the west will do. The forge in Qasira never goes out, so use it. A blade of uncommon quality, or you are wasting the trip."
+level_offset = 1
+goal = 6
+count = 1
+rarity = 1
+reward = &"leather_chest"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+id = &"mummies"
+title = "Short of One"
+text = "There is a procession at Mummy's Walk every night, with an empty place in the middle. They are walking behind somebody who is not there yet. Would you please go and tell them that you are busy?"
+level_offset = 2
+target = &"sand_mummy"
+count = 10
+reward = &"ring_fury"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+id = &"tombs"
+title = "The Wall Below"
+text = "They bowed to you, did they not? I was afraid of that. The rest of the picture is in the Sunken Tombs. Go and look at it for me. Look for a figure with twelve hands around it."
+level_offset = 3
+goal = 9
+target = &"Sunken Tombs"
+count = 1
+reward = &"essence"
+reward_count = 5
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("2")
+id = &"cult"
+title = "It Said Burn"
+text = "Twelve keepers, and one Warden who chose them. Pharos was the seventh. He was a good king, and you gave him a thing that no king should have to hold. The cult feeds him now. They have to stop first."
+level_offset = 4
+target = &"sun_cultist"
+count = 10
+reward = &"tome"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("2")
+id = &"heat"
+title = "Dressed for the Fire"
+text = "He has been burning for a thousand years, and he has learned to share it. Five pieces of desert armor. I will not write you onto the wall again. I have run out of wall."
+level_offset = 5
+goal = 5
+count = 5
+reward = &"elixir_might"
+reward_rarity = 1
+reward_count = 2
+
+[resource]
+script = ExtResource("1")
+region = &"sunscour"
+teller = "Vizier Samira Vale"
+teller_text = "She guards the library of Qasira, which is a tomb with good lighting. She reads walls for a living."
+farewell = "Seven. The last picture on my wall was covered with plaster, so I took it off. It shows you, closing a door. On the other side of the door is a woman made of stars, and she is screaming, and you are crying. I do not think that she was ever a gift to anybody. The dwarves built the door. Ask {friend} in {town} what it was for."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6")])

@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="StoryChapter" format=3]
+
+[ext_resource type="Script" path="res://quests/story_chapter.gd" id="1"]
+[ext_resource type="Script" path="res://quests/story_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+id = &"crabs"
+title = "Crabs on the Slipway"
+text = "You have the look of somebody who has never rowed. No matter. My slipway is full of crabs the size of dogs, and no ship goes in or out until they are gone. Do that, and you can ask me what you like."
+target = &"tide_crab"
+count = 10
+reward = &"dish_grill"
+reward_count = 3
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+id = &"feast"
+title = "Cook for the Crew"
+text = "First rule of the coast: never fight hungry. A proper feast makes you stronger for a good while, and there is a fire in every town to cook it on. Make two and keep them with you. Yes, you have to carry them yourself. I am not your mother."
+level_offset = 1
+goal = 8
+target = &"dish_feast"
+count = 2
+reward = &"talisman_might"
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+id = &"song"
+title = "The Song at Low Tide"
+text = "My night watch walked into the sea. All four of them, smiling. The acolytes at Siren Sands are learning a new song, and there is a name in it. I wrote down what I heard. It is the name you gave at my door."
+level_offset = 2
+target = &"siren_acolyte"
+count = 8
+reward = &"cloth_head"
+reward_rarity = 1
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+id = &"steel"
+title = "Salt Eats Cheap Steel"
+text = "Look at the edge of that thing. Salt eats cheap steel, and the dead do not bleed, so you have to cut deep. Get a weapon from this coast. The smith knows how to treat metal against the sea."
+level_offset = 3
+goal = 6
+count = 1
+reward = &"plate_chest"
+reward_rarity = 1
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("2")
+id = &"lanterns"
+title = "Somebody Else's Lanterns"
+text = "Raiders hang lanterns on the reef to draw ships onto the rocks. One of them sold a captain's chest last week, with dry papers inside. A dead captain's chest. Get me those papers, and do not be gentle about it."
+level_offset = 3
+target = &"reef_raider"
+count = 8
+reward = &"plate_legs"
+reward_rarity = 1
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("2")
+id = &"watch"
+title = "The Old Watch"
+text = "The papers are a log, but half of it is missing, and the last entry says where he anchors when the fog comes. Go out to Reefwatch and look for a ship that has no right to be there. And wear your armor. He had a long reach when he was alive."
+level_offset = 4
+goal = 9
+target = &"Reefwatch"
+count = 1
+reward = &"potion"
+reward_count = 3
+
+[resource]
+script = ExtResource("1")
+region = &"silverstrand"
+teller = "Harbormistress Nell Crane"
+teller_text = "She knows every ship that ever left Saltmere, and who was on it. She lost a brother to the bay and never took his name off the wall."
+farewell = "I read what was left of his log. Ten years ago? No. That ink is a thousand years old, and so was he. \"One passenger, asleep, under twelve seals. They paid me to forget the face. I have not.\" He drew it. It is you. I am sorry. There is a ferrywoman in {town}, {friend}. She takes people where the maps stop."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6")])

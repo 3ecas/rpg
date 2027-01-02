@@ -47,7 +47,7 @@ func _add_quest(quest: Quest, button_text: String, pressed: Callable) -> void:
 		button.pressed.connect(pressed)
 		header.add_child(button)
 	_list.add_child(header)
-	_list.add_child(_text(quest.text, 14, Color(0.9, 0.9, 0.93)))
+	_list.add_child(_text(quest.words(_player.faction), 14, Color(0.9, 0.9, 0.93)))
 	_list.add_child(_text(quest.describe_goal(_player.quests.progress(quest)), 14, Color(0.6, 0.85, 1.0)))
 	_list.add_child(_text(quest.describe_rewards(), 13, Color(0.75, 0.9, 0.7)))
 

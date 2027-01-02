@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="StoryChapter" format=3]
+
+[ext_resource type="Script" path="res://quests/story_chapter.gd" id="1"]
+[ext_resource type="Script" path="res://quests/story_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+id = &"bats"
+title = "The Leaves Are Bats"
+text = "Welcome to Duskmoor! May I take your measurements? Only a little joke. Well, half a joke. The road from the Batwing Thicket is closed, and I have customers waiting on the other side. They are patient, but it is the principle."
+target = &"gloam_bat"
+count = 12
+reward = &"leather_head"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+id = &"candle"
+title = "A Light of Your Own"
+text = "In this forest you bring your own light, or something brings one for you. Collect sighs. They hang where the dead have passed. A jeweler can set them, an alchemist can boil them, and a ghost will think twice about you if it smells them in your coat."
+level_offset = 1
+goal = 8
+target = &"essence"
+count = 8
+reward = &"talisman_precision"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+id = &"knights"
+title = "Until Death, and After"
+text = "The knights of her house swore to serve until death. Then the contract was extended. Release them, please. Be polite about it. They were very good customers."
+level_offset = 2
+target = &"bone_knight"
+count = 10
+reward = &"plate_legs"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+id = &"hush"
+title = "No Birds, No Wind"
+text = "There is a place where nothing makes a sound. The old families went there to read her letters aloud, so that nobody would hear. One of those letters is for you. I left it where it was. It is not my letter."
+level_offset = 3
+goal = 9
+target = &"The Hush"
+count = 1
+reward = &"elixir_haste"
+reward_rarity = 1
+reward_count = 2
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("2")
+id = &"sword"
+title = "Something to Bring"
+text = "\"You told me that it was only for a while.\" That is all it says? Oh dear. Well, one does not go to a ball with empty hands. Bring a weapon from this forest, a good one. She notices quality."
+level_offset = 3
+goal = 6
+count = 1
+rarity = 1
+reward = &"ring_warding"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("2")
+id = &"coven"
+title = "Three Kettles"
+text = "The coven cooks what keeps her young. Turn over the kettles, and the cooks with them. And then put on something nice. I have kept a place free for you. It is only a precaution."
+level_offset = 4
+target = &"coven_witch"
+count = 10
+reward = &"cloth_chest"
+reward_rarity = 2
+
+[resource]
+script = ExtResource("1")
+region = &"gloamwood"
+teller = "Lucan Nightingale"
+teller_text = "The undertaker of Duskmoor. He is always dressed for work, and he is the most cheerful person in the forest."
+farewell = "The music has stopped. Do you hear that? No, me neither, it is wonderful. She left you her dance card. Your name is on every line, for a thousand years. You did not only give her a shard. You promised to come back. The next one you gave a fire to keep. {friend} in {town}, in the far north. Dress warmly. I say that as a professional."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6")])

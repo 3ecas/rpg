@@ -10,7 +10,7 @@ signal new_game_requested(slot: int, hero_name: String)
 signal load_requested(slot: int)
 
 var panel: CharacterPanel
-var quest_panel: QuestPanel
+var journal: Journal
 var map_screen: MapScreen
 ## The open shop, crafting or quest giver window, or null.
 var window: StationWindow
@@ -47,16 +47,17 @@ func setup(player: Player, world: World) -> void:
 	_message = MessageLabel.new()
 	_announcement = Announcement.new()
 	panel = CharacterPanel.new()
-	quest_panel = QuestPanel.new()
+	journal = Journal.new()
+	var arrow := QuestArrow.new()
 	map_screen = MapScreen.new()
 	menu = PauseMenu.new()
 	_action_bar = ActionBar.new()
 	_fade = ScreenFade.new()
-	_screens = {&"toggle_panel": panel, &"toggle_quests": quest_panel, &"toggle_map": map_screen, &"ui_cancel": menu}
+	_screens = {&"toggle_panel": panel, &"toggle_quests": journal, &"toggle_map": map_screen, &"ui_cancel": menu}
 	for screen: Control in _screens.values():
 		screen.visible = false
-	for part: Control in [glow, companion_bars, war_bar, health_bar, coin_label, prompt, experience_bar, tracker, _hint, _announcement, _message,
-			_action_bar, panel, quest_panel, map_screen, menu, _fade]:
+	for part: Control in [glow, arrow, companion_bars, war_bar, health_bar, coin_label, prompt, experience_bar, tracker, _hint, _announcement, _message,
+			_action_bar, panel, journal, map_screen, menu, _fade]:
 		add_child(part)
 
 	glow.setup(player)
@@ -67,9 +68,10 @@ func setup(player: Player, world: World) -> void:
 	prompt.setup(player)
 	experience_bar.setup(player.experience)
 	tracker.setup(player)
+	arrow.setup(player, world)
 	panel.setup(player)
-	quest_panel.setup(player)
-	quest_panel.close_pressed.connect(close_screens)
+	journal.setup(player)
+	journal.close_pressed.connect(close_screens)
 	map_screen.setup(player, world.map, world.painter, world.discovered, world.war)
 	menu.setup(player)
 	menu.resume_pressed.connect(close_screens)
@@ -100,6 +102,8 @@ func show_title() -> void:
 
 ## Tells a part of the story, then calls what comes after it.
 func tell(title: String, pages: Array[String], last_button: String, after := Callable()) -> void:
+	if window != null:
+		close_window()
 	close_screens()
 	var screen := PagesScreen.new()
 	_cover_with(screen)

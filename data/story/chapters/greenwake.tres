@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="StoryChapter" format=3]
+
+[ext_resource type="Script" path="res://quests/story_chapter.gd" id="1"]
+[ext_resource type="Script" path="res://quests/story_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+id = &"slimes"
+title = "Start Small"
+text = "You came out of the cave? Sit down before you fall down. I have waited a long time for somebody to walk out of there, and I thought they would be taller. We need to know what your hands still remember. Start with the slimes by the water. They are slow, and so are you."
+target = &"green_slime"
+count = 6
+reward = &"potion"
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+id = &"firewood"
+title = "Firewood"
+text = "Good, you can stand. Now learn to live out here. There was an axe by the mouth of the cave, and every tree in the Vale will share with you if you ask with it. Bring me wood. Gear does not fall from the sky, it starts like this, with an armful of oak."
+goal = 1
+target = &"wood"
+count = 6
+reward = &"plate_feet"
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+id = &"blade"
+title = "A Real Blade"
+text = "You have been waving a pickaxe at things that want to eat you. Brave, and stupid. Buy a weapon from the weaponsmith, or bring ore to the blacksmith and forge one. What a smith makes is a step better than what a shop sells. Remember that, it will be true everywhere you go."
+level_offset = 1
+goal = 6
+count = 1
+reward = &"plate_legs"
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+id = &"coat"
+title = "Dressed for Trouble"
+text = "Now the rest of you. A blow that armor catches is a blow you can laugh about later. Put on something made in this valley, two pieces at least. Plate if you want to stand, leather if you want to strike, cloth if you hear the world humming and want to hum back."
+level_offset = 1
+goal = 5
+count = 2
+reward = &"plate_head"
+reward_rarity = 1
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("2")
+id = &"wolves"
+title = "Eyes at the Edge"
+text = "The wolves come closer every night, and they never used to. They do not look at the sheep. They look at the hills above your cave. Thin them out, one at a time. If three of them look at you, run. Running is a skill too."
+level_offset = 2
+target = &"vale_wolf"
+count = 8
+reward = &"plate_hands"
+reward_rarity = 1
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("2")
+id = &"page"
+title = "What the Goblins Took"
+text = "When your seal broke, something blew out of the cave with the dust. Paper. Old paper, with writing. The goblins carried it off to their hollow. Go and see where they live. Do not fight all of them. Just look."
+level_offset = 3
+goal = 9
+target = &"Goblin Hollow"
+count = 1
+reward = &"potion"
+
+[sub_resource type="Resource" id="step_7"]
+script = ExtResource("2")
+id = &"goblins"
+title = "A Page in a Dead Hand"
+text = "You saw the hollow? Then go back and be rude. One of them has the page on a string around its neck. I am told it says: \"If I wake, do not let me finish.\" I would like to be told wrong."
+level_offset = 3
+target = &"bramble_goblin"
+count = 8
+reward = &"shield"
+reward_rarity = 1
+
+[sub_resource type="Resource" id="step_8"]
+script = ExtResource("2")
+id = &"ready"
+title = "Before You Go Up"
+text = "It is no mistake, then. That is your handwriting, child. I had you sign for the soup. Something up in the old hills heard you wake, and it has a splinter of the star in its back. Do not go up there with empty pockets. Show me three potions, and I will tell you its name."
+level_offset = 4
+goal = 8
+target = &"potion"
+count = 3
+reward = &"talisman_vigor"
+
+[resource]
+script = ExtResource("1")
+region = &"greenwake"
+teller = "Maren Lanternhand"
+teller_text = "She has hung a lantern outside her door every night for sixty years. She says it is for travelers. She has never said which one."
+farewell = "The Vale is free, and you carry a shard of a fallen star. I can hear it from here, like a wet finger on a glass. Eleven more are out there, and something bad sits on every one of them. Go to {friend} in {town}. The council will not like you. Eat their bread anyway."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8")])

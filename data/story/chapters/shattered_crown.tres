@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="StoryChapter" format=3]
+
+[ext_resource type="Script" path="res://quests/story_chapter.gd" id="1"]
+[ext_resource type="Script" path="res://quests/story_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+id = &"zealots"
+title = "They Pray That It Is Hungry"
+text = "So you are what the noise is about. There are two armies on this wall, and they stopped asking each other's names years ago. Look over there. People kneel at the edge of the crater, and pray for it to open. I would like them to stop."
+target = &"crown_zealot"
+count = 12
+reward = &"potion"
+reward_count = 5
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+id = &"self"
+title = "Somebody Who Came This Far"
+text = "Everybody who got this far has a statue in the Hall of Champions. Some of them have come down. They are wearing what you are wearing. They had the shards too, Warden. Did you think that you were the first one she woke up?"
+target = &"fallen_champion"
+count = 10
+reward = &"plate_chest"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+id = &"iron"
+title = "All of It"
+text = "They all had one thing in common. They were in a hurry. You will not be. Six pieces of armor out of the crater's own metal, all of them good. Take your time. She has waited for a thousand years, and she can wait for a pair of boots."
+goal = 5
+count = 6
+reward = &"talisman_vigor"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+id = &"sky"
+title = "There Used to Be More Stars"
+text = "She eats the light to keep herself awake. Every devourer on that ridge has a piece of sky in it. Open them. We could use a little light for what comes next."
+level_offset = 1
+target = &"star_devourer"
+count = 8
+reward = &"elixir_might"
+reward_rarity = 2
+reward_count = 3
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("2")
+id = &"light"
+title = "The Blade That Closed the Star"
+text = "Kael's people sent this up the mountain in a wet blanket, cast from the old mold. It is the blade that you closed the star with. Walk to the edge of The Crater and hold it up. If it lights, you are who I think you are. If it does not, run."
+level_offset = 1
+goal = 9
+target = &"The Crater"
+count = 1
+reward = &"first_light"
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("2")
+id = &"last"
+title = "The Last Supper"
+text = "It lit. Then listen, because I will only say this once. You made a cage, because you were afraid. She called, because she was alone. And both of you have been lying about it since. I do not know how it ought to end. Eat something first. Cook two proper meals, and sit down with us. Both sides of the table."
+level_offset = 1
+goal = 8
+target = &"dish_feast"
+count = 2
+reward = &"elixir_guard"
+reward_rarity = 2
+reward_count = 3
+
+[resource]
+script = ExtResource("1")
+region = &"shattered_crown"
+teller = "Sister Venn"
+teller_text = "She was of the Light and her brother was of the Dark, and they have held this wall together for thirty years. He died in spring. She still sets two plates."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6")])

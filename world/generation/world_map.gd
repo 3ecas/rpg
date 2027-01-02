@@ -23,6 +23,9 @@ var roads: Array[PackedVector2Array] = []
 var neighbors: Dictionary[RegionData, Array] = {}
 ## The middle of each area as it turned out, in tiles, for names on the map.
 var middles := PackedVector2Array()
+## The spot closest to that middle which is really part of the area. The middle
+## of a bent area can lie outside of it.
+var hearts := PackedVector2Array()
 
 var _random := RandomNumberGenerator.new()
 var _centers := PackedVector2Array()
@@ -269,6 +272,19 @@ func _take_samples() -> void:
 				counts[int(found.x)] += 1
 	for i in areas.size():
 		middles[i] = middles[i] / counts[i] if counts[i] > 0 else _unbend(Vector2(regions[areas[i].region.tier].center))
+	hearts = middles.duplicate()
+	var closest := PackedFloat32Array()
+	closest.resize(areas.size())
+	closest.fill(INF)
+	for y in grid.y:
+		for x in grid.x:
+			var found: Vector2 = _samples[y][x]
+			if Ground.is_open(int(found.y)):
+				var at := Vector2(BOUNDS.position + Vector2i(x, y) * ROAD_STEP)
+				var away := at.distance_squared_to(middles[int(found.x)])
+				if away < closest[int(found.x)]:
+					closest[int(found.x)] = away
+					hearts[int(found.x)] = at
 
 ## True close to a river, so that the map can draw thin ones without gaps.
 func is_by_river(x: float, y: float, region: RegionData) -> bool:

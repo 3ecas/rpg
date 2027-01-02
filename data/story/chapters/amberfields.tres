@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="StoryChapter" format=3]
+
+[ext_resource type="Script" path="res://quests/story_chapter.gd" id="1"]
+[ext_resource type="Script" path="res://quests/story_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+id = &"locusts"
+title = "The Dust in the Wheat"
+text = "Maren writes that you are useful. We shall see. Half of the harvest is dust, and what is left is being eaten while we talk. Begin with the locusts. A city that is hungry makes poor decisions, and this one makes poor decisions on a full stomach."
+text_light = "You have sworn to the Light, so I may speak openly. The council is afraid."
+text_dark = "You wear the colors of the Night, and I ought to call the guard. But the guard is hungry too, and you are here."
+target = &"crop_locust"
+count = 10
+reward = &"cloth"
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+id = &"tin"
+title = "Tools of the Trade"
+text = "You cannot free a field with a tool made for a cave. Ore, wood and stone give themselves up sooner to a proper tool, and the further you travel, the harder the ground gets. Get yourself a pickaxe that was made here in the Amberfields. I will have the city pay for some ore."
+level_offset = 1
+goal = 7
+target = &"pickaxe"
+count = 1
+reward = &"ore"
+reward_count = 6
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+id = &"scarecrows"
+title = "Count the Scarecrows"
+text = "There are three hundred and eleven scarecrows at Strawman's Rest. I had them counted. This morning there were three hundred and nineteen. Please correct the number."
+level_offset = 2
+target = &"straw_fiend"
+count = 8
+reward = &"leather_chest"
+reward_rarity = 1
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+id = &"pet"
+title = "A Friend with Teeth"
+text = "Nobody walks these roads alone, and nobody here is willing to walk them with you. So find somebody less careful. Weaken a beast, throw a snare over it, and it is yours. It will learn as you learn. I have read about it. I would not do it myself."
+level_offset = 2
+goal = 10
+count = 1
+reward = &"snare"
+reward_count = 3
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("2")
+id = &"armor"
+title = "The City Inspects"
+text = "You will meet the thing in the fields soon, and it hits like a mill wheel. Three pieces of armor from this region, please, before I send you. I have to write a letter for everyone who does not come back, and my hand is tired."
+level_offset = 3
+goal = 5
+count = 3
+reward = &"ring_fury"
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("2")
+id = &"mills"
+title = "The Mill That Stood Up"
+text = "One of the mills on the heights stood up last night and walked to the city gate. It did not attack. It knocked. It was asking for the Reeve. Stop the mills, and then we will talk about the man they are looking for."
+level_offset = 4
+target = &"millstone_golem"
+count = 5
+reward = &"greatsword"
+reward_rarity = 1
+
+[resource]
+script = ExtResource("1")
+region = &"amberfields"
+teller = "Steward Aldous Fairwind"
+teller_text = "He runs the golden city for a council that argues. He counts everything twice and trusts the second number."
+farewell = "Two shards. I have had the Reeve's old tally book opened. On the last page is a payment, in gold, for \"one sealed room in Greenwake\". It is signed with your name. I do not know what you are, but I want you far from my granaries. Take this to {friend} in {town}. Somebody must have carried you there, and everything that was ever carried went through that harbor."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6")])

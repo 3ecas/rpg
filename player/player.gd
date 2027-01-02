@@ -3,6 +3,9 @@ extends CharacterBody2D
 
 signal health_changed
 signal died
+## Comes again and again while the player is in an area or settlement.
+@warning_ignore("unused_signal")
+signal arrived(place: StringName)
 signal said(text: String)
 signal station_changed
 signal faction_changed

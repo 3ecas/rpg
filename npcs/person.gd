@@ -5,6 +5,7 @@ extends RefCounted
 var id: StringName
 var display_name := ""
 var role := ""
+var description := ""
 var site: Site
 var color := Color.WHITE
 var quests: Array[Quest] = []

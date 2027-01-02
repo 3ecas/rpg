@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="StoryChapter" format=3]
+
+[ext_resource type="Script" path="res://quests/story_chapter.gd" id="1"]
+[ext_resource type="Script" path="res://quests/story_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+id = &"rats"
+title = "Bread, Boots, Ambition"
+text = "You are the one with the shards. I expected somebody cleaner. I have a closed mine, two armies at the gate and rats that have learned to open doors. Pick whichever you like. No, pick the rats."
+target = &"gulch_rat"
+count = 10
+reward = &"dish_pie"
+reward_count = 3
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+id = &"silver"
+title = "Honest Work"
+text = "Nobody goes down into my tunnels who has never swung a pick in them. Dig some of our silver. You will learn how this rock breaks. That will matter when it is falling on you."
+level_offset = 1
+goal = 1
+target = &"ore"
+count = 10
+reward = &"ring_warding"
+reward_rarity = 1
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+id = &"gate"
+title = "Both Sides of the Gate"
+text = "They fight over my silver, and then they buy it from me, and then they use it on each other. I have stopped laughing about it. Clear the road so my carts can leave."
+text_light = "The Nightbound hold the eastern road today. Be quick about it."
+text_dark = "The Dawnguard hold the western road today. Be quick about it."
+level_offset = 2
+goal = 3
+count = 8
+reward = &"plate_legs"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+id = &"raiders"
+title = "At the Raider's Table"
+text = "The raiders sold my husband the map to the deep shaft. Ask them who drew it. Ask hard."
+level_offset = 3
+target = &"redscar_raider"
+count = 9
+reward = &"waraxe"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("2")
+id = &"shell"
+title = "Nothing Stops a Rockfall"
+text = "They say a woman drew it, in starlight, on the inside of their chief's eyelids. Fine. I have heard worse excuses. Gorrak throws boulders like other people throw dice. You go nowhere without four pieces of Redscar armor on your back."
+level_offset = 3
+goal = 5
+count = 4
+reward = &"talisman_might"
+reward_rarity = 1
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("2")
+id = &"guard"
+title = "Something to Drink"
+text = "I packed him a lunch every day for eleven years, and the one day I did not, he went down that shaft. So do me the favor. Two elixirs that take the edge off a blow. Show me. Then go and bring him home, one way or the other."
+level_offset = 4
+goal = 8
+target = &"elixir_guard"
+count = 2
+reward = &"hammer"
+reward_rarity = 2
+
+[resource]
+script = ExtResource("1")
+region = &"redscar"
+teller = "Hesta Ironwood"
+teller_text = "She was married to the foreman. She has run the mine since he went down, and since he came back up."
+farewell = "I am going to bury him, and then I am going to open the mine again, because people have to eat. He talked to me, at the end, in his own voice. He said: \"She told me that I was strong.\" She. You know who he means, do you not? Cross into the desert. {friend} in {town} keeps pictures of your whole sad business on a wall."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6")])

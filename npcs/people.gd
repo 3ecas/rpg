@@ -27,6 +27,12 @@ static func build(map: WorldMap) -> void:
 					person.display_name = "%s%s %s" % [NAMES.starts[random.randi() % NAMES.starts.size()],
 							NAMES.ends[random.randi() % NAMES.ends.size()], NAMES.surnames[random.randi() % NAMES.surnames.size()]]
 				used[person.display_name] = true
+				var quirk := NAMES.quirks[absi(hash(person.id)) % NAMES.quirks.size()]
+				person.description = "%s %s" % [NAMES.role_texts.get(person.role, ""), quirk]
+				var chapter := StoryChapter.of(region.id) if number == 0 else null
+				if chapter != null:
+					person.display_name = chapter.teller
+					person.description = chapter.teller_text
 				_all[person.id] = person
 				number += 1
 

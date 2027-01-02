@@ -71,7 +71,7 @@ func _ready() -> void:
 	# The first snares, to find out what they do.
 	_add_gift("snares", Items.tiered(&"snare", 0), 3, Vector2i(4, 2))
 
-	player.quests.finished.connect(func(_quest: Quest) -> void: save())
+	player.quests.finished.connect(_on_quest_finished)
 	player.experience.leveled_up.connect(func(_level: int) -> void: save.call_deferred())
 	hud.save_requested.connect(save)
 	hud.title_requested.connect(func() -> void:
@@ -97,6 +97,7 @@ func start_new(slot: int, hero_name: String) -> void:
 	SaveGame.slot = slot
 	player.hero_name = hero_name
 	hud.start_play(true)
+	player.quests.start_own()
 	save()
 
 
@@ -108,7 +109,15 @@ func continue_game(slot: int) -> void:
 		is_in_cave = false
 		move_player(respawn_point())
 	hud.start_play(false)
+	player.quests.start_own()
 	_update_place()
+
+
+func _on_quest_finished(quest: Quest) -> void:
+	save()
+	if quest == StoryWriter.last():
+		var book := StoryBook.get_book()
+		hud.tell.call_deferred(book.ending_title, book.ending_dark if player.faction == &"dark" else book.ending_light, "Back to the world")
 
 
 ## Saving never happens while dead, so nobody wakes up in a lost fight.
@@ -176,9 +185,13 @@ func _update_place() -> void:
 			_enter_settlement(here)
 	if is_in_cave:
 		return
+	player.arrived.emit(Quest.OUTSIDE)
+	if here != null:
+		player.arrived.emit(StringName(here.title))
 	if player.faction == &"":
 		hud.choose_side()
 	_update_area(map.area_at(cell))
+	player.arrived.emit(StringName(area.title))
 	var holds := player.faction != &"" and war.holder_of(region) == player.faction
 	player.home_bonus = 1.0 + (Scaling.BALANCE.home_bonus if holds else 0.0)
 

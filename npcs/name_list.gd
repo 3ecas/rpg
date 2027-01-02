@@ -7,6 +7,10 @@ extends Resource
 @export var ends: Array[String] = []
 @export var surnames: Array[String] = []
 @export var roles: Array[String] = []
+## What each role does, for the encyclopedia.
+@export var role_texts: Dictionary[String, String] = {}
+## Something about the person. Everyone gets one of these.
+@export var quirks: Array[String] = []
 
 @export_group("How many in each")
 @export var in_village := 3

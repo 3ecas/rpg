@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="StoryChapter" format=3]
+
+[ext_resource type="Script" path="res://quests/story_chapter.gd" id="1"]
+[ext_resource type="Script" path="res://quests/story_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+id = &"wolves"
+title = "Three Days Behind"
+text = "Shut the door! Sit, thaw, eat. The wolves have followed you for three days. I know, because I have watched you for three days. It is a long winter, and there is not much else to look at. Go and send them home."
+target = &"snow_wolf"
+count = 12
+reward = &"hide"
+reward_count = 6
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+id = &"wood"
+title = "It Burns Blue"
+text = "The fire must not go out. I mean that more than you think. We are fifteen logs short of morning. The frostpine is hard, so bring a proper axe to it."
+level_offset = 1
+goal = 1
+target = &"wood"
+count = 15
+reward = &"elixir_might"
+reward_rarity = 1
+reward_count = 2
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+id = &"dead"
+title = "Still Marching"
+text = "There is an army under the snow, and it has started to walk. They were his, and before that, they were yours. They stood around you while you closed the door, and they did not run. Let them rest. They have earned it twice."
+level_offset = 2
+target = &"frozen_dead"
+count = 12
+reward = &"greatsword"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+id = &"furs"
+title = "Twelve Layers, No Buttons"
+text = "The cold up there is not weather. It is a person, and he hates you. Five pieces of northern armor at least. I have lost better fighters than you to a bad pair of boots."
+level_offset = 3
+goal = 5
+count = 5
+reward = &"plate_feet"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("2")
+id = &"lake"
+title = "Who Fell Through"
+text = "Go out to Wraithlake, and look down through the ice. She shows herself there, my mother told me. She will smile at you. She will say thank you. When you come back, tell me what for."
+level_offset = 4
+goal = 9
+target = &"Wraithlake"
+count = 1
+reward = &"talisman_swiftness"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("2")
+id = &"giants"
+title = "Bread for Giants"
+text = "She thanked you for carrying them? All of them, all this way? Then hear me, Warden. Ten locks, and you are bringing her the keys. But if you leave them, this winter never ends. So you go on, and you think of something better on the way. Clear the giants from the pass. He is behind them."
+level_offset = 4
+target = &"frost_giant"
+count = 8
+reward = &"spear"
+reward_rarity = 2
+
+[resource]
+script = ExtResource("1")
+region = &"frostreach"
+teller = "Yrsa Firekeeper"
+teller_text = "She has not let the great fire of Winterhall go out in forty years. Her mother kept it before her, and nobody remembers who lit it."
+farewell = "The sun is up. Look at it! My own children have never seen it this high. I have something to confess. There is a name on the stone below our fire, and we have always called it the name of a god. It is yours. You lit it, on the night the star fell, so that somebody would still be warm when you were gone. Ten of them are free. The last keeper is under the forges of the east. {friend} in {town} has felt it move."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6")])

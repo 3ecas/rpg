@@ -93,6 +93,8 @@ static func _check_factions() -> void:
 
 static func _check_quests() -> void:
 	_check_ids("res://data/quests/tasks")
+	for region in Regions.mainland():
+		_check_chapter(region, StoryChapter.of(region.id))
 	for task: QuestTemplate in Content.load_all("res://data/quests/tasks"):
 		for id in task.regions:
 			_need(Regions.find(id) != null, task, "there is no region \"%s\"" % id)
@@ -100,6 +102,24 @@ static func _check_quests() -> void:
 		var is_used := Regions.all().any(func(region: RegionData) -> bool:
 			return QuestBook.find(StringName("%s_%s" % [task.id, region.id])) != null)
 		_need(is_used, task, "nothing in its regions is called \"%s\"" % task.target)
+
+
+static func _check_chapter(region: RegionData, chapter: StoryChapter) -> void:
+	_need(chapter != null, region, "there is no chapter for it in data/story/chapters")
+	if chapter == null:
+		return
+	for step in chapter.steps:
+		var name := "the step \"%s\"" % step.id
+		match step.goal:
+			Quest.Goal.KILL:
+				_need(Creatures.find(step.target) != null, chapter, "%s hunts \"%s\", which does not exist" % [name, step.target])
+			Quest.Goal.COLLECT, Quest.Goal.CARRY:
+				_need(Items.find_type(step.target) != null, chapter, "%s needs \"%s\", which does not exist" % [name, step.target])
+			Quest.Goal.EXPLORE:
+				_need((region.areas + region.settlements).any(func(place: Resource) -> bool: return place.title == String(step.target)),
+						chapter, "%s goes to \"%s\", which is not in the region" % [name, step.target])
+		_need(step.reward == &"" or Items.find_type(step.reward) != null or Legendaries.find(step.reward) != null, chapter,
+				"%s gives \"%s\", which does not exist" % [name, step.reward])
 
 
 static func _check_ids(folder: String) -> void:

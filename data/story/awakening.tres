@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="StoryChapter" format=3]
+
+[ext_resource type="Script" path="res://quests/story_chapter.gd" id="1"]
+[ext_resource type="Script" path="res://quests/story_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+id = &"weapon"
+title = "Something Cold and Heavy"
+text = "It is dark. Your head hurts. Something cold and heavy lies on the floor next to you. It is only a pickaxe, but nothing else down here is on your side. Pick it up, open your bag with Tab, and drag it to the left mouse button."
+goal = 6
+count = 1
+item_level = 1
+goal_text = "Take the pickaxe and hold it in your hand"
+experience = 0.05
+coins = 0.0
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+id = &"outside"
+title = "Out of the Dark"
+text = "Somebody closed this cave from the outside. Break the rubble, and keep away from the bones, because some of them get up. One thing down here is still on guard, and it has just noticed that you are awake."
+goal = 9
+target = &"outside"
+count = 1
+goal_text = "Find the way out of the cave"
+experience = 0.15
+coins = 0.0
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+id = &"lantern"
+title = "A Lantern in the Valley"
+text = "Fresh air. Far away in the valley, somebody has hung a lantern outside their door. Follow the road to Hearthhollow. Take the axe that lies here, it will be useful. And stay on the road, because everything out here bites, and you do not have a coat."
+goal = 2
+count = 1
+experience = 0.2
+coins = 2.0
+
+[resource]
+script = ExtResource("1")
+region = &"greenwake"
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])

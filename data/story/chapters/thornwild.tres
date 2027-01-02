@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="StoryChapter" format=3]
+
+[ext_resource type="Script" path="res://quests/story_chapter.gd" id="1"]
+[ext_resource type="Script" path="res://quests/story_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+id = &"spiders"
+title = "The Larder Below"
+text = "Walk softly. The trees know you. They will not say how, and they never refuse me. While I ask again, go to the Widow's Web. Some of our people hang there, and some of them are still alive."
+target = &"giant_spider"
+count = 8
+reward = &"cloth_chest"
+reward_rarity = 1
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+id = &"bark"
+title = "What the Axe Is For"
+text = "Ironbark laughs at a soft axe. Carry one that was made in this forest. Cut what is fallen, cut what is sick, and never cut for fun. You would be surprised what is listening."
+level_offset = 1
+goal = 7
+target = &"axe"
+count = 1
+reward = &"plank"
+reward_count = 6
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+id = &"poachers"
+title = "The Wrong Kind of Hunter"
+text = "The poachers have stopped taking deer. They are taking splinters, out of old trees, and somebody in the dark pays them in gold. They never saw a face. They only heard a voice, and it was kind."
+level_offset = 2
+target = &"poacher"
+count = 9
+reward = &"leather_feet"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+id = &"stones"
+title = "One Stone More"
+text = "There is a ring of standing stones, and every spring it has one more. Go and stand in the middle of it. Do not be afraid of what you see. It is only what you were."
+level_offset = 3
+goal = 9
+target = &"Druid Stones"
+count = 1
+reward = &"elixir_might"
+reward_count = 2
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("2")
+id = &"druids"
+title = "Those Who Gave Their Names"
+text = "You saw twelve people standing around a light, did you not? And yourself in the middle, giving each of them something to carry. Not everybody kept it well. Some of my order want the forest to have you, because of what you made it swallow. I have begged them. Now it is your turn."
+level_offset = 4
+target = &"wild_druid"
+count = 8
+reward = &"staff"
+reward_rarity = 2
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("2")
+id = &"bow"
+title = "Made by Your Own Hands"
+text = "Elderthorn can feel every blade that was ever forged against it. Bring one it has never met. Forge it yourself, or find one better than what the shops sell. An uncommon weapon at least. Then go, before I change my mind."
+level_offset = 5
+goal = 6
+count = 1
+rarity = 1
+reward = &"plate_head"
+reward_rarity = 2
+
+[resource]
+script = ExtResource("1")
+region = &"thornwild"
+teller = "Speaker Ilvane"
+teller_text = "A druid who speaks for the trees, and is tired of what they have to say."
+farewell = "It is done, and the forest is quiet, and I do not like the quiet. Elderthorn said something while it fell. It said: \"You asked me to hold this.\" You planted it, Warden. You gave it the shard to keep, and we have just killed it for keeping its word. Go to {friend} in {town}. Ask yourself on the way who wants these shards brought together."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6")])

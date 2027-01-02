@@ -8,3 +8,17 @@ starts = Array[String](["Al", "Bren", "Cor", "Da", "El", "Fen", "Gar", "Hal", "I
 ends = Array[String](["a", "an", "den", "dra", "el", "en", "gar", "ia", "ick", "in", "is", "la", "mir", "na", "o", "ra", "ric", "sa", "ven", "wyn"])
 surnames = Array[String](["Ashdown", "Barrow", "Crane", "Dunmore", "Emberly", "Fairwind", "Greaves", "Holloway", "Ironwood", "Kestrel", "Lark", "Marsh", "Nightingale", "Oakes", "Pike", "Quarry", "Reed", "Stone", "Thatcher", "Vale", "Whitlock", "Yarrow"])
 roles = Array[String](["Guard", "Hunter", "Farmer", "Scholar", "Innkeeper", "Traveler", "Healer", "Miner", "Fisher", "Bard"])
+role_texts = Dictionary[String, String]({
+"Bard": "Knows a song about everybody, and will soon know one about you.",
+"Elder": "Remembers how things were before the war, and speaks for everybody here.",
+"Farmer": "Gets up before the sun and has dirt under every fingernail.",
+"Fisher": "Mends nets, watches the water and says little.",
+"Guard": "Stands at the gate in all weather, and has seen who does not come back.",
+"Healer": "Sews up travelers and tells them to be more careful. They never are.",
+"Hunter": "Knows which tracks to follow, and which ones to walk away from.",
+"Innkeeper": "Has a bed, a soup and an opinion for every guest.",
+"Miner": "Has spent half a life underground and still squints at the sun.",
+"Scholar": "Collects old words about the star, and argues with all of them.",
+"Traveler": "Has been everywhere on foot and is only here until tomorrow. It has been six years."
+})
+quirks = Array[String](["Talks to a cat that nobody else has seen.", "Lost a brother in the war and never says on which side.", "Is afraid of owls.", "Keeps a packed bag under the bed.", "Owes money to half of the village.", "Makes the worst tea in the region, and serves it to everybody.", "Has a wooden finger and three stories about it.", "Was a soldier once. Was not good at it.", "Whistles when something is wrong.", "Collects buttons.", "Dreams about the star every night and has stopped telling people.", "Has never been wrong about the weather.", "Sends a letter every week and never gets one back.", "Has the loudest laugh in town.", "Counts travelers as they leave, and again when they return.", "Grew up in a place that is not on the map any more.", "Can sleep standing up.", "Would like to see the sea just once.", "Paints small boats on everything.", "Won a golden spoon at a fair and will show it to you.", "Once shook hands with a ghost, and says that it was polite.", "Is saving for a house with two windows."])

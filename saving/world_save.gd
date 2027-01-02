@@ -25,6 +25,7 @@ static func collect(world: World) -> Dictionary:
 		"bar": state.bar.map(_pack_shortcut),
 		"quests_active": Dictionary(player.quests.active),
 		"quests_done": player.quests.done.keys(),
+		"tracked": player.quests.tracked,
 		"companions": player.companions.all.map(func(each: Companion) -> Dictionary: return {"id": each.data.id, "elite": each.is_elite,
 				"level": each.experience.level, "points": each.experience.points, "health": each.health, "rest": each.rest_left, "chosen": each.is_chosen}),
 		"discovered": world.discovered.keys(),
@@ -76,6 +77,7 @@ static func apply(world: World, data: Dictionary) -> void:
 	for id: StringName in data.get("quests_active", {}):
 		if QuestBook.find(id) != null:
 			player.quests.active[id] = data.quests_active[id]
+	player.quests.tracked = data.get("tracked", &"")
 	for cell: Vector2i in data.get("discovered", []):
 		world.discovered[cell] = true
 	for site: Site in world.war.holders:

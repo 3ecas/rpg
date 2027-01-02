@@ -139,11 +139,18 @@ func _draw_site(site: Site, zoomed: bool) -> void:
 
 ## "?" where a quest can be handed in, "!" at the lair of a boss to defeat.
 func _draw_quests() -> void:
-	for quest in _player.quests.quests():
-		if _player.quests.is_ready(quest):
-			_write(_on_screen(People.find(quest.receiver).site.cell) - Vector2(0, 12), "?", 24, Color(1.0, 0.9, 0.2))
-		elif quest.is_story and quest.goal == Quest.Goal.KILL:
-			_write(_on_screen(_map.lair_of(quest.region).cell) - Vector2(0, 12), "!", 24, Color(1.0, 0.9, 0.2))
+	var followed := _player.quests.current()
+	var shown := _player.quests.quests()
+	if followed != null and followed not in shown:
+		shown.append(followed)
+	for quest in shown:
+		var place := QuestPlaces.of(quest, _player, _map, _war)
+		if place == QuestPlaces.NOWHERE:
+			continue
+		var at := _on_screen(place) - Vector2(0, 12)
+		if quest == followed:
+			draw_arc(at + Vector2(0, 2), 15.0, 0.0, TAU, 24, Color(1.0, 0.8, 0.3), 3.0)
+		_write(at, "?" if _player.quests.is_ready(quest) else "!", 24, Color(1.0, 0.9, 0.2) if quest.is_story else Color(0.6, 0.9, 1.0))
 
 
 func _write(at: Vector2, text: String, font_size: int, color: Color) -> void:
