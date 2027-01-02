@@ -6,6 +6,8 @@ extends Usable
 enum Effect { DASH, BLINK, WHIRLWIND, BOLT, NOVA, BLAST, RAIN, CHAIN, HEAL, WARD, EMPOWER }
 
 @export var effect := Effect.DASH
+## Name of its picture in shared/ability_glyphs.gd.
+@export var glyph: StringName
 ## Learned at this level.
 @export var unlock_level := 1
 ## Damage compared to one blow of a sword of the same level. For healing and

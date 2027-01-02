@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_o2cak")
+glyph = &"hollow"
 effect = 5
 unlock_level = 58
 power = 13.0

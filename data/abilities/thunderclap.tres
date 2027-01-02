@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_xi8jt")
+glyph = &"nova"
 effect = 4
 unlock_level = 37
 power = 3.6

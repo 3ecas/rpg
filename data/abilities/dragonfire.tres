@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_46k1u")
+glyph = &"flames"
 effect = 3
 unlock_level = 52
 power = 1.5

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_xy2xp")
+glyph = &"mend"
 effect = 8
 unlock_level = 3
 power = 0.25

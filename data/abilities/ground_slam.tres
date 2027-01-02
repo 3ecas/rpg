@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_inru7")
+glyph = &"slam"
 effect = 4
 unlock_level = 7
 power = 1.9

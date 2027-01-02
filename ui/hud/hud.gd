@@ -14,6 +14,7 @@ var journal: Journal
 var map_screen: MapScreen
 var codex: CodexScreen
 var buttons: MenuButtons
+var bottom: BottomBar
 ## The open shop, crafting or quest giver window, or null.
 var window: StationWindow
 var menu: PauseMenu
@@ -34,11 +35,11 @@ var _screens: Dictionary[StringName, Control] = {}
 
 func setup(player: Player, world: World) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	# The cards bring their own frame.
-	ThemeDB.get_default_theme().set_stylebox("panel", "TooltipPanel", StyleBoxEmpty.new())
+	UiStyle.start()
 	_player = player
-	var health_bar := HealthBar.new()
-	var coin_label := CoinLabel.new()
+	var plate := PlayerPlate.new()
+	var minimap := Minimap.new()
+	bottom = BottomBar.new()
 	var prompt := PromptLabel.new()
 	var experience_bar := ExperienceBar.new()
 	var tracker := QuestTracker.new()
@@ -60,15 +61,17 @@ func setup(player: Player, world: World) -> void:
 	_screens = {&"toggle_panel": panel, &"toggle_quests": journal, &"toggle_map": map_screen, &"toggle_codex": codex, &"ui_cancel": menu}
 	for screen: Control in _screens.values():
 		screen.visible = false
-	for part: Control in [glow, arrow, companion_bars, war_bar, health_bar, coin_label, prompt, experience_bar, tracker, _hint, _announcement, _message,
+	for part: Control in [glow, arrow, companion_bars, war_bar, minimap, plate, prompt, bottom, experience_bar, tracker, _hint, _announcement, _message,
 			_action_bar, buttons, panel, journal, map_screen, codex, menu, _fade]:
 		add_child(part)
 
 	glow.setup(player)
 	companion_bars.setup(player.companions)
 	war_bar.setup(world.war)
-	health_bar.setup(player)
-	coin_label.setup(player.state)
+	plate.setup(player)
+	minimap.setup(player, world)
+	minimap.pressed.connect(_press.bind(&"toggle_map"))
+	bottom.setup(player)
 	prompt.setup(player)
 	experience_bar.setup(player.experience)
 	tracker.setup(player)
@@ -80,11 +83,10 @@ func setup(player: Player, world: World) -> void:
 	codex.setup(player, world)
 	codex.close_pressed.connect(close_screens)
 	buttons.setup()
-	buttons.pressed.connect(func(action: StringName) -> void:
-		if not _dead and not _choosing and cover == null and window == null:
-			_show_screen(_screens[action]))
+	buttons.pressed.connect(_press)
 	menu.setup(player)
 	menu.resume_pressed.connect(close_screens)
+	menu.skin_chosen.connect(_restyle)
 	menu.save_pressed.connect(func() -> void:
 		save_requested.emit()
 		close_screens()
@@ -182,6 +184,19 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			_show_screen(_screens[action] if _screens[action] != open else null)
 			return
+
+
+## A button on the screen does the same as its key.
+func _press(action: StringName) -> void:
+	if not _dead and not _choosing and cover == null and window == null:
+		_show_screen(_screens[action])
+
+
+func _restyle(skin: UiSkin) -> void:
+	UiStyle.choose(skin)
+	bottom.restyle()
+	buttons.restyle()
+	propagate_call("queue_redraw")
 
 
 func _open_screen() -> Control:

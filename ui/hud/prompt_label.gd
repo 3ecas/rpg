@@ -7,7 +7,7 @@ var _player: Player
 
 func setup(player: Player) -> void:
 	_player = player
-	place(18, 548)
+	place(18, 530)
 	player.station_changed.connect(_refresh)
 	_refresh()
 

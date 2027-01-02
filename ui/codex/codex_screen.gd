@@ -5,7 +5,7 @@ extends PanelContainer
 
 signal close_pressed
 
-const HEIGHT := 530.0
+const HEIGHT := 524.0
 const SECTION_WIDTH := 190.0
 const LIST_WIDTH := 290.0
 const UNKNOWN_COLOR := Color(0.58, 0.58, 0.64)
@@ -30,7 +30,7 @@ var _page_scroll: ScrollContainer
 func setup(player: Player, world: World) -> void:
 	_player = player
 	_world = world
-	add_theme_stylebox_override("panel", PanelStyle.create())
+	PanelStyle.dress(self)
 	set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	offset_left = 0
 	offset_right = 0

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_tldhc")
+glyph = &"venom"
 effect = 3
 unlock_level = 22
 power = 0.35

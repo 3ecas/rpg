@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_gj0de")
+glyph = &"skull"
 effect = 3
 unlock_level = 40
 power = 1.2

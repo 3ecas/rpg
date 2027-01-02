@@ -23,12 +23,12 @@ var _details: VBoxContainer
 
 func setup(player: Player) -> void:
 	_player = player
-	add_theme_stylebox_override("panel", PanelStyle.create())
+	PanelStyle.dress(self)
 	set_anchors_preset(Control.PRESET_CENTER_TOP)
 	grow_horizontal = Control.GROW_DIRECTION_BOTH
 	offset_left = 0
 	offset_right = 0
-	offset_top = 84
+	offset_top = 62
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 10)
 	add_child(column)

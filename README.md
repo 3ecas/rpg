@@ -25,7 +25,7 @@ Keys: WASD move, LMB RMB Q E fight, 1 to 4 food, potions and snares, G call your
 | `world/war/` | The two sides, who holds which outpost, attacks and garrisons |
 | `world/streaming/` | Loads the world around the player, and remembers what is gathered or defeated |
 | `world/regions/`, `world/settlements/`, `world/harvest/`, `world/objects/`, `world/dungeon/` | The parts of the world |
-| `ui/` | `hud/`, `map/`, `war/`, `companions/`, `quests/` (the journal), `codex/`, `item_card/`, `action_bar/`, `character_panel/`, `slot/`, `windows/` and `screens/` |
+| `ui/` | `style/` (skins, generated textures and the theme of every window), `hud/`, `map/`, `war/`, `companions/`, `quests/` (the journal), `codex/`, `item_card/`, `action_bar/`, `character_panel/`, `slot/`, `windows/` and `screens/` |
 | `shared/` | Small pieces used by several folders, such as the loader and the checker for `data/` |
 
 The story: 12 chapters, one for each region on the mainland, from waking up at level 1 to the crater at level 60. Steps ask for armor, weapons, tools and food before the hard fights. An arrow shows where to go. Islands have bosses and tasks of their own.

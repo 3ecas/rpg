@@ -10,7 +10,7 @@ var _finished := false
 func setup(state: CharacterState, panel: CharacterPanel) -> void:
 	_state = state
 	_panel = panel
-	place(20, 24)
+	place(20, 10)
 	state.changed.connect(_refresh)
 	panel.visibility_changed.connect(_refresh)
 	_refresh()

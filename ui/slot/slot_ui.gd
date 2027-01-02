@@ -95,18 +95,21 @@ func _notification(what: int) -> void:
 
 func _draw() -> void:
 	var box := Rect2(Vector2.ZERO, size)
-	draw_rect(box, Color(0.11, 0.11, 0.15, 0.95))
+	draw_texture_rect(UiArt.texture(&"slot"), box, false)
+	if thing() is ItemData and thing().rarity > 0:
+		draw_texture_rect(UiArt.texture(&"glow"), box.grow(-4), false, Color(Rarity.of(thing().rarity).color, 0.5))
 	# Too strong for the player.
 	if place == CharacterState.Place.BAG and thing() is ItemData and thing().is_gear() and thing().level > player.experience.level:
 		draw_rect(box, Color(0.6, 0.1, 0.1, 0.3))
-	var border := Color(0.36, 0.36, 0.44)
+	var border := Color.TRANSPARENT
 	if thing() is ItemData and thing().rarity > 0:
 		border = Rarity.of(thing().rarity).color.darkened(0.15)
 	if _can_receive:
 		border = Color(0.45, 0.9, 0.5)
 	elif _hovered:
 		border = Color(0.95, 0.85, 0.5)
-	draw_rect(box.grow(-1), border, false, 2.0)
+	if border.a > 0.0:
+		draw_rect(box.grow(-3), border, false, 2.0)
 
 	var font := get_theme_default_font()
 	var here := thing()
@@ -117,8 +120,8 @@ func _draw() -> void:
 	else:
 		_draw_thing(here, font)
 	if key_label != "":
-		draw_string_outline(font, Vector2(5, 15), key_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 4, Color.BLACK)
-		draw_string(font, Vector2(5, 15), key_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.9, 0.9, 0.95))
+		draw_string_outline(font, Vector2(6, 16), key_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color.BLACK)
+		draw_string(font, Vector2(6, 16), key_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UiStyle.BUTTON_TEXT)
 
 
 func _draw_thing(here: Usable, font: Font) -> void:

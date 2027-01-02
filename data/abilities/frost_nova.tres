@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_lvsp5")
+glyph = &"snow"
 effect = 4
 unlock_level = 25
 power = 2.0

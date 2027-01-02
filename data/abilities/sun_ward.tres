@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_j723p")
+glyph = &"sun"
 effect = 9
 unlock_level = 43
 power = 0.6

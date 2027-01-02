@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_rpc71")
+glyph = &"lance"
 effect = 3
 unlock_level = 28
 power = 2.4

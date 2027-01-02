@@ -16,6 +16,7 @@ func setup(companions: Companions) -> void:
 
 
 func _process(_delta: float) -> void:
+	visible = not get_tree().paused
 	queue_redraw()
 
 

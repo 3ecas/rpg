@@ -14,11 +14,9 @@ var _player: Player
 ## lies in, or -1.
 static func as_tooltip(thing: Usable, player: Player, place := -1) -> Control:
 	var frame := PanelContainer.new()
-	var style := PanelStyle.create()
-	style.set_content_margin_all(12)
+	frame.add_theme_stylebox_override("panel", PanelStyle.create(16.0))
 	if thing is ItemData and thing.rarity > 0:
-		style.border_color = Rarity.of(thing.rarity).color
-	frame.add_theme_stylebox_override("panel", style)
+		PanelStyle.outline(frame, Rarity.of(thing.rarity).color)
 	frame.add_child(create(thing, player, place))
 	return frame
 

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_bojvo")
+glyph = &"star"
 effect = 6
 unlock_level = 55
 power = 2.6

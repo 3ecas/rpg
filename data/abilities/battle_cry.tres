@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_7coou")
+glyph = &"cry"
 effect = 10
 unlock_level = 20
 power = 0.3

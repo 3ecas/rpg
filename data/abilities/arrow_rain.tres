@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_4ie5i")
+glyph = &"arrows"
 effect = 6
 unlock_level = 31
 power = 1.1

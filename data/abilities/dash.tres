@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_a16il")
+glyph = &"dash"
 id = &"dash"
 display_name = "Dash"
 description = "Leap in the direction you move. Nothing can hit you meanwhile."

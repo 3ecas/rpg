@@ -19,6 +19,9 @@ static func find_problems() -> Array[String]:
 	_check_factions()
 	_check_quests()
 	_check_ids(Spells.FOLDER)
+	_check_ids(UiStyle.FOLDER)
+	for ability in Spells.all():
+		_need(ability.icon != null or AbilityGlyphs.ALL.has(ability.glyph), ability, "there is no glyph \"%s\" and no icon" % ability.glyph)
 	_check_ids("res://data/stations")
 	_check_codex()
 	return _problems

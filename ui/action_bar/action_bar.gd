@@ -26,7 +26,7 @@ func setup(player: Player) -> void:
 	offset_left = 0
 	offset_right = 0
 	offset_bottom = -30
-	offset_top = -30
+	offset_top = offset_bottom
 
 
 ## While the panel is closed, clicks over the bar must still reach the game.

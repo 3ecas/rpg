@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_owagr")
+glyph = &"knives"
 effect = 3
 unlock_level = 13
 power = 0.75

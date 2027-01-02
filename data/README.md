@@ -61,6 +61,9 @@ Everything you add or tweak lives in this folder, one file per thing. Click a fi
 - Roles: fighter, fast, tank, caster, swarm, calm, shy, boss, captain
 - Boss attacks: slam, nova, volley, charge, summon
 - Placeholder patterns for items: the names in `shared/placeholder_art.gd`. Set `Icon` to use real art instead
+- Look of the UI: copy a file in `ui_skins/`, give it a new `id` and name, and change its colors. It appears in the Esc menu on its own
+- Pictures on abilities: the names in `shared/ability_glyphs.gd`, set as `Glyph` in the ability file
+- Shapes of the frames, orbs and ornaments: `ui/style/ui_art.gd`
 
 ## Still in code
 

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_rxe2u")
+glyph = &"shard"
 effect = 3
 unlock_level = 5
 power = 0.7

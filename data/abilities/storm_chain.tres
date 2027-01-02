@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_7f7nt")
+glyph = &"bolt"
 effect = 7
 unlock_level = 46
 power = 2.3

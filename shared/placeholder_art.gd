@@ -1,10 +1,16 @@
 class_name PlaceholderArt
-## Items are 8x8 pixel icons. Abilities are plain shapes.
+## Items are 8x8 patterns, which pixel_forge.gd turns into shaded 16x16 icons.
+## Abilities get a glowing tile with a picture from ability_glyphs.gd.
 ## In the item patterns, "#" is the item colour, "o" is wood brown,
 ## "-" is a darker shade and "." is empty.
 ## To use real art, set the `icon` texture on the item or ability instead.
 
 const WOOD := Color(0.5, 0.33, 0.18)
+const HASH := 35
+const LETTER_O := 111
+const MINUS := 45
+## Shown when there is no such pattern.
+const UNKNOWN := ["..####..", ".##..##.", ".....##.", "....##..", "...##...", "...##...", "........", "...##..."]
 
 const PATTERNS := {
 	&"pickaxe": ["..####..", ".##oo##.", "##.oo.##", "#..oo..#", "...oo...", "...oo...", "...oo...", "...oo..."],
@@ -51,71 +57,42 @@ const PATTERNS := {
 }
 
 
+static var _textures: Dictionary[Usable, ImageTexture] = {}
+
+
 static func draw(canvas: CanvasItem, thing: Usable, rect: Rect2, tint := Color.WHITE) -> void:
 	if thing.icon != null:
 		canvas.draw_texture_rect(thing.icon, rect, false, tint)
 		return
-	if thing is AbilityData:
-		_draw_ability(canvas, thing, rect, thing.color * tint)
-		return
-	var rows: Array = PATTERNS.get(thing.shape, [])
-	if rows.is_empty():
-		canvas.draw_rect(rect, thing.color * tint)
-		return
-	var cell := rect.size / 8.0
-	for y in rows.size():
-		for x in rows[y].length():
-			var color: Color
-			match rows[y][x]:
-				"#":
-					color = thing.color
-				"o":
-					color = WOOD
-				"-":
-					color = thing.color.darkened(0.4)
-				_:
-					continue
-			canvas.draw_rect(Rect2(rect.position + Vector2(x, y) * cell, cell), color * tint)
+	# The outline lies outside of the rect, one pixel of the picture wide.
+	canvas.draw_texture_rect(texture_of(thing), rect.grow(rect.size.x / 16.0), false, tint)
 
 
-static func _draw_ability(canvas: CanvasItem, ability: AbilityData, rect: Rect2, color: Color) -> void:
-	var center := rect.get_center()
-	var r := rect.size.x / 2.0
-	match ability.effect:
-		AbilityData.Effect.DASH:
-			canvas.draw_colored_polygon(PackedVector2Array([
-					center + Vector2(r, 0), center + Vector2(-r, r), center + Vector2(-r, -r)]), color)
-		AbilityData.Effect.BLINK:
-			canvas.draw_circle(center + Vector2(-r, r) * 0.5, r * 0.3, Color(color, 0.5))
-			canvas.draw_circle(center + Vector2(r, -r) * 0.4, r * 0.45, color)
-		AbilityData.Effect.WHIRLWIND:
-			canvas.draw_arc(center, r - 3.0, 0.0, TAU, 32, color, 5.0)
-		AbilityData.Effect.BOLT:
-			var shown := mini(ability.count, 5)
-			for i in shown:
-				var way := Vector2.from_angle((i - (shown - 1) / 2.0) * 0.4)
-				var tip := center - Vector2(r * 0.8, 0) + way * r * 1.7
-				canvas.draw_line(center - Vector2(r * 0.8, 0), tip, color, 2.0)
-				canvas.draw_circle(tip, r * 0.2, color)
-		AbilityData.Effect.NOVA:
-			canvas.draw_circle(center, r * 0.35, color)
-			canvas.draw_arc(center, r * 0.65, 0.0, TAU, 32, color, 2.0)
-			canvas.draw_arc(center, r * 0.95, 0.0, TAU, 32, Color(color, 0.6), 2.0)
-		AbilityData.Effect.RAIN:
-			for offset: Vector2 in [Vector2(-0.6, -0.5), Vector2(0.1, -0.7), Vector2(0.6, -0.1), Vector2(-0.2, 0.1), Vector2(-0.6, 0.6), Vector2(0.4, 0.6)]:
-				canvas.draw_circle(center + offset * r, r * 0.22, color)
-		AbilityData.Effect.CHAIN:
-			canvas.draw_polyline(PackedVector2Array([center + Vector2(0.3, -1) * r, center + Vector2(-0.4, 0.1) * r,
-					center + Vector2(0.3, -0.1) * r, center + Vector2(-0.3, 1) * r]), color, 3.0)
-		AbilityData.Effect.HEAL:
-			canvas.draw_rect(Rect2(center - Vector2(r, r * 0.3), Vector2(r * 2.0, r * 0.6)), color)
-			canvas.draw_rect(Rect2(center - Vector2(r * 0.3, r), Vector2(r * 0.6, r * 2.0)), color)
-		AbilityData.Effect.WARD:
-			canvas.draw_colored_polygon(PackedVector2Array([center + Vector2(-0.8, -0.9) * r, center + Vector2(0.8, -0.9) * r,
-					center + Vector2(0.8, 0.1) * r, center + Vector2(0, 1) * r, center + Vector2(-0.8, 0.1) * r]), color)
-		AbilityData.Effect.EMPOWER:
-			canvas.draw_colored_polygon(PackedVector2Array([center + Vector2(0, -1) * r, center + Vector2(0.9, 0.1) * r,
-					center + Vector2(0.35, 0.1) * r, center + Vector2(0.35, 1) * r, center + Vector2(-0.35, 1) * r,
-					center + Vector2(-0.35, 0.1) * r, center + Vector2(-0.9, 0.1) * r]), color)
-		_:
-			canvas.draw_circle(center, r, color)
+## The pictures are made once, the first time something needs them.
+static func texture_of(thing: Usable) -> ImageTexture:
+	if not _textures.has(thing):
+		_textures[thing] = ImageTexture.create_from_image(_paint_ability(thing) if thing is AbilityData else _paint_item(thing))
+	return _textures[thing]
+
+
+static func _paint_item(item: ItemData) -> Image:
+	var cells := PixelForge.smooth(PixelForge.from_rows(PATTERNS.get(item.shape, UNKNOWN)))
+	var colors: Dictionary[int, Color] = {HASH: item.color, LETTER_O: WOOD, MINUS: item.color.darkened(0.35)}
+	return PixelForge.paint(cells, colors, item.color.darkened(0.82))
+
+
+## A glowing tile with a bright picture on it.
+static func _paint_ability(ability: AbilityData) -> Image:
+	var cells := PixelForge.smooth(PixelForge.from_rows(AbilityGlyphs.ALL.get(ability.glyph, UNKNOWN)))
+	var bright := ability.color.lerp(Color.WHITE, 0.55)
+	var glyph := PixelForge.paint(cells, {HASH: bright, MINUS: ability.color}, ability.color.darkened(0.75))
+	var tile := Image.create_empty(20, 20, false, Image.FORMAT_RGBA8)
+	for y in 20:
+		for x in 20:
+			var from := Vector2(x - 9.5, y - 9.5)
+			var glow := clampf(1.0 - from.length() / 14.0, 0.0, 1.0)
+			# A few wisps that turn around the middle.
+			glow *= 0.75 + 0.25 * sin(from.angle() * 3.0 + from.length() * 0.7)
+			tile.set_pixel(x, y, Color(0.04, 0.03, 0.05).lerp(ability.color, glow * 0.62))
+	tile.blend_rect(glyph, Rect2i(0, 0, 18, 18), Vector2i(1, 1))
+	return tile

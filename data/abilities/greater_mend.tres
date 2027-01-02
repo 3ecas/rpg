@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_klkwg")
+glyph = &"heart"
 effect = 8
 unlock_level = 34
 power = 0.5

@@ -16,7 +16,7 @@ func setup(player: Player) -> void:
 	set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	offset_left = -WIDTH - 20.0
 	offset_right = -20.0
-	offset_top = 110
+	offset_top = 212
 	add_theme_constant_override("separation", 1)
 	player.quests.changed.connect(_refresh, CONNECT_DEFERRED)
 	player.experience.leveled_up.connect(_refresh.unbind(1), CONNECT_DEFERRED)

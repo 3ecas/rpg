@@ -116,7 +116,7 @@ func _physics_process(delta: float) -> void:
 	gathering.hover(_mouse)
 	if Input.is_action_just_pressed("slot_left_click"):
 		# A click on a button of the screen is not a blow.
-		_click_used = get_viewport().gui_get_hovered_control() is BaseButton or gathering.click(_mouse)
+		_click_used = _is_over_button() or gathering.click(_mouse)
 		if gathering.is_active():
 			_aim = global_position.direction_to(gathering.target.global_position)
 			velocity = Vector2.ZERO
@@ -462,3 +462,8 @@ func _draw() -> void:
 		draw_set_transform(Vector2.from_angle(angle) * 12.0, angle + PI / 2.0)
 		PlaceholderArt.draw(self, weapon, Rect2(-5, -5, 10, 10))
 		draw_set_transform(Vector2.ZERO)
+
+
+func _is_over_button() -> bool:
+	var over := get_viewport().gui_get_hovered_control()
+	return over is BaseButton or over is Minimap

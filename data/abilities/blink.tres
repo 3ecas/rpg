@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_7ru0f")
+glyph = &"blink"
 effect = 1
 unlock_level = 15
 distance = 130.0

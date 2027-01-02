@@ -18,8 +18,11 @@ var _naming := SaveGame.NONE
 func setup() -> void:
 	color = Color(0.04, 0.04, 0.08)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	UiStyle.start()
+	add_child(StarSky.new())
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.offset_top = 150
 	add_child(center)
 	var column := VBoxContainer.new()
 	column.custom_minimum_size.x = WIDTH

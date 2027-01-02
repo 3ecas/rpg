@@ -27,10 +27,8 @@ func setup() -> void:
 
 func _create_card(faction: Faction) -> PanelContainer:
 	var card := PanelContainer.new()
-	var style := PanelStyle.create()
-	style.border_color = faction.color
-	style.set_content_margin_all(22)
-	card.add_theme_stylebox_override("panel", style)
+	PanelStyle.dress(card)
+	PanelStyle.outline(card, faction.color.darkened(0.2), 17.0)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 12)
 	card.add_child(column)

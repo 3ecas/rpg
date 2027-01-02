@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_x0b8x")
+glyph = &"ward"
 effect = 9
 unlock_level = 9
 power = 0.3

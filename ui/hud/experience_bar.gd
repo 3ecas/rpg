@@ -1,38 +1,34 @@
 class_name ExperienceBar
-extends ProgressBar
-## Thin bar along the bottom of the screen.
+extends Control
+## The thin bar below the action bar, with a mark at every tenth.
 
-const HEIGHT := 18.0
+const WIDTH := 512.0
+const HEIGHT := 16.0
 
 var _experience: Experience
-var _text: Label
 
 
 func setup(experience: Experience) -> void:
 	_experience = experience
-	show_percentage = false
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var back := StyleBoxFlat.new()
-	back.bg_color = Color(0.09, 0.08, 0.13, 0.95)
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color(0.5, 0.33, 0.85)
-	add_theme_stylebox_override("background", back)
-	add_theme_stylebox_override("fill", fill)
-
-	_text = Label.new()
-	_text.add_theme_font_size_override("font_size", 12)
-	_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	add_child(_text)
-	_text.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	offset_top = -HEIGHT
-	experience.changed.connect(_refresh)
-	_refresh()
+	set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	offset_left = -WIDTH / 2.0
+	offset_right = WIDTH / 2.0
+	offset_bottom = -9.0
+	offset_top = offset_bottom - HEIGHT
+	experience.changed.connect(queue_redraw)
 
 
-func _refresh() -> void:
-	max_value = _experience.needed()
-	value = _experience.points
-	_text.text = "Level %d     %d / %d XP" % [_experience.level, _experience.points, _experience.needed()]
+func _draw() -> void:
+	draw_style_box(UiStyle.box(&"inset", 4), Rect2(Vector2.ZERO, size))
+	var inside := Rect2(Vector2(2, 2), size - Vector2(4, 4))
+	var share := clampf(float(_experience.points) / _experience.needed(), 0.0, 1.0)
+	var filled := Rect2(inside.position, Vector2(inside.size.x * share, inside.size.y))
+	draw_rect(filled, UiStyle.skin.level_bright.darkened(0.35))
+	draw_rect(Rect2(filled.position, Vector2(filled.size.x, 4)), UiStyle.skin.level_bright)
+	for i in range(1, 10):
+		draw_rect(Rect2(inside.position.x + inside.size.x * i / 10.0, 2, 2, inside.size.y), Color(0, 0, 0, 0.5))
+	var font := get_theme_default_font()
+	var text := "%d / %d XP" % [_experience.points, _experience.needed()]
+	draw_string_outline(font, Vector2(0, 12), text, HORIZONTAL_ALIGNMENT_CENTER, size.x, 12, 5, Color.BLACK)
+	draw_string(font, Vector2(0, 12), text, HORIZONTAL_ALIGNMENT_CENTER, size.x, 12)

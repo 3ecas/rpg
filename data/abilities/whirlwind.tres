@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_gvhb7")
+glyph = &"whirl"
 effect = 2
 power = 1.3
 radius = 34.0

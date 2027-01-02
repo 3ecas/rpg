@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_26x84")
+glyph = &"meteor"
 effect = 5
 unlock_level = 18
 power = 4.2

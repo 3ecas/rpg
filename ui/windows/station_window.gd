@@ -8,19 +8,19 @@ const LIST_HEIGHT := 370.0
 
 var _player: Player
 var _station: Station
-var _coins: Label
+var _coins: CoinPlate
 var _lists: HBoxContainer
 
 
 func setup(player: Player, station: Station) -> void:
 	_player = player
 	_station = station
-	add_theme_stylebox_override("panel", PanelStyle.create())
+	PanelStyle.dress(self)
 	set_anchors_preset(Control.PRESET_CENTER_TOP)
 	grow_horizontal = Control.GROW_DIRECTION_BOTH
 	offset_left = 0
 	offset_right = 0
-	offset_top = 84
+	offset_top = 70
 
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 12)
@@ -34,7 +34,7 @@ func setup(player: Player, station: Station) -> void:
 	title.add_theme_font_size_override("font_size", 20)
 	title.add_theme_color_override("font_color", PanelStyle.TITLE_COLOR)
 	header.add_child(title)
-	_coins = Label.new()
+	_coins = CoinPlate.new()
 	header.add_child(_coins)
 	var close := Button.new()
 	close.text = "Close (F)"
@@ -62,7 +62,7 @@ func _fill() -> void:
 
 
 func _refresh() -> void:
-	_coins.text = "Coins %d" % _player.state.coins
+	_coins.show_amount(_player.state.coins)
 	_fill()
 
 
