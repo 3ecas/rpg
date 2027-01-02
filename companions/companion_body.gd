@@ -6,7 +6,7 @@ extends CharacterBody2D
 const FOLLOW_DISTANCE := 26.0
 ## Further than this it forgets the fight and comes back.
 const LEAVE_DISTANCE := 150.0
-## Further than this, or when it is stuck, it jumps to the player.
+## Further than this, or when it finds no way, it jumps to the player.
 const JUMP_DISTANCE := 260.0
 const STUCK_SECONDS := 1.2
 const SEARCH_PAUSE := 0.3
@@ -28,6 +28,7 @@ var _windup := 0.0
 var _cooldown := 0.0
 var _flash := 0.0
 var _stuck := 0.0
+var _walker: PathWalker
 var _quiet := 0.0
 var _healing := 0.0
 var _label: WorldLabel
@@ -52,6 +53,7 @@ func _ready() -> void:
 	circle.radius = minf(radius, 6.0)
 	var shape := CollisionShape2D.new()
 	shape.shape = circle
+	_walker = PathWalker.new(self, circle.radius)
 	add_child(shape)
 	figure = CreatureFigure.create(companion.data, radius)
 	figure.follow(self)
@@ -80,6 +82,7 @@ func jump_to_player() -> void:
 	_foe = null
 	_windup = 0.0
 	_stuck = 0.0
+	_walker.stop()
 
 
 func _physics_process(delta: float) -> void:
@@ -99,7 +102,7 @@ func _physics_process(delta: float) -> void:
 		goal = _place_near_player()
 	if goal != Vector2.INF:
 		var away := position.distance_to(goal)
-		velocity = position.direction_to(goal) * minf(_pace(), away / delta)
+		velocity = _walker.toward(goal, delta, _foe.radius if is_instance_valid(_foe) else 0.0) * minf(_pace(), away / delta)
 		move_and_slide()
 		_stuck = _stuck + delta if away > 12.0 and get_position_delta().length() < _pace() * delta * 0.25 else 0.0
 	else:

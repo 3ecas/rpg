@@ -17,7 +17,7 @@ var ground := PackedByteArray()
 var areas := PackedByteArray()
 ## [HarvestData, position, radius]
 var resources: Array = []
-## [EnemyData, level, position, is elite, region]
+## [EnemyData, level, position, is elite, region, Camp or null]
 var mobs: Array = []
 ## Soldiers on the roads: [position, level, region, both sides at once]
 var squads: Array = []
@@ -136,34 +136,37 @@ func _plan_sites() -> void:
 			continue
 		var region := site.region
 		if site.kind == Site.Kind.LAIR:
-			mobs.append([region.boss, region.levels.y, site.position(), false, region])
+			mobs.append([region.boss, region.levels.y, site.position(), false, region, null])
 		elif site.kind == Site.Kind.RUIN:
 			chests.append([site.position(), region.tier])
 			for i in 3:
 				var at := site.position() + Vector2.from_angle(i * TAU / 3.0 + _random.randf()) * 48.0
-				mobs.append([_pick_mob(area_at(site.cell)), mini(_map.level_at(site.cell, region) + 1, region.levels.y), at, i == 0, region])
+				mobs.append([_pick_mob(area_at(site.cell)), mini(_map.level_at(site.cell, region) + 1, region.levels.y), at, i == 0, region, null])
 
 
+## Every camp is filled by the chunk its middle is in.
 func _plan_mobs() -> void:
-	for i in 5:
-		_plan_group(false)
-	for i in 2:
-		_plan_group(true)
+	for camp: Camp in _map.camps.in_chunk(chunk):
+		var region := camp.area.region
+		var level := _map.level_at(Vector2i(camp.center), region)
+		var wanted := _random.randi_range(camp.mob.group.x, camp.mob.group.y) + _random.randi_range(1, 2)
+		for i in wanted * 4:
+			# The first one in the middle, so that no camp is empty.
+			var away := Vector2.ZERO if i == 0 else Vector2.from_angle(_random.randf() * TAU) * sqrt(_random.randf()) * camp.radius * 0.85
+			var cell := Vector2i((camp.center + away).round())
+			if wanted == 0 or not _is_inside(cell) or not Ground.is_open(ground_at(cell)) or _is_taken(center_of(cell), camp.mob.radius):
+				continue
+			wanted -= 1
+			mobs.append([camp.mob, clampi(level + _random.randi_range(-1, 0), region.levels.x, region.levels.y), center_of(cell),
+					not camp.is_animal and _random.randf() < Scaling.BALANCE.elite_chance, region, camp])
 
 
-func _plan_group(is_animals: bool) -> void:
-	var middle := origin() + Vector2i(_random.randi_range(2, SIZE - 3), _random.randi_range(2, SIZE - 3))
-	if not _is_quiet(middle):
-		return
-	var area := area_at(middle)
-	var region := area.region
-	var data: EnemyData = region.animals[_random.randi() % region.animals.size()] if is_animals else _pick_mob(area)
-	var level := _map.level_at(middle, region)
-	for i in _random.randi_range(data.group.x, data.group.y):
-		var cell := middle + Vector2i(_random.randi_range(-3, 3), _random.randi_range(-3, 3))
-		if _is_inside(cell) and Ground.is_open(ground_at(cell)):
-			mobs.append([data, clampi(level + _random.randi_range(-1, 0), region.levels.x, region.levels.y), center_of(cell),
-					not is_animals and _random.randf() < Scaling.BALANCE.elite_chance, region])
+## Two in one spot would push each other away forever.
+func _is_taken(at: Vector2, radius: float) -> bool:
+	for mob in mobs:
+		if at.distance_to(mob[2]) < radius * 1.4 + mob[0].radius * 1.4 + 2.0:
+			return true
+	return false
 
 
 ## Patrols walk the roads, and where no side rules they run into each other.
@@ -184,30 +187,16 @@ func _plan_squads() -> void:
 		squads.append([center_of(cell), _map.level_at(cell, region), region, region.faction == &"" and _random.randf() < 0.6])
 
 
-## Half of them are the creature this area is known for.
+## For ruins: half of them are the creature this area is known for.
 func _pick_mob(area: AreaPlace) -> EnemyData:
 	var favorite := area.mob_data()
 	if favorite != null and _random.randf() < 0.5:
 		return favorite
-	var region := area.region
-	return region.mobs[_random.randi() % region.mobs.size()]
+	return area.residents[_random.randi() % area.residents.size()] if not area.residents.is_empty() else area.region.mobs[0]
 
 
 func _is_inside(cell: Vector2i) -> bool:
 	return Rect2i(origin(), Vector2i(SIZE, SIZE)).has_point(cell)
-
-
-## Open ground, away from roads and sites.
-func _is_quiet(cell: Vector2i) -> bool:
-	if not Ground.is_open(ground_at(cell)):
-		return false
-	for site in _sites:
-		if Vector2(site.cell).distance_to(cell) < site.size() * 1.1 + QUIET:
-			return false
-	for stamp in _map.stamps_in(chunk):
-		if Vector2(stamp.x, stamp.y).distance_squared_to(cell) < 25.0:
-			return false
-	return true
 
 
 func _plan_resources() -> void:

@@ -13,6 +13,8 @@ const CHEST_KEYS := 2000
 const SOLDIER_KEYS := 3000
 const SOLDIER_SECONDS := 150.0
 const SQUAD_SIZE := 3
+## How far patrols walk up and down, in pixels.
+const PATROL_REACH := 80.0
 
 var plan: ChunkPlan
 
@@ -89,6 +91,8 @@ func _spawn_mob(i: int) -> void:
 	var row: Array = plan.mobs[i]
 	var enemy := Enemy.create(row[0], row[1], row[2], _player, row[4])
 	enemy.is_elite = row[3]
+	if row[5] != null:
+		enemy.live_in(row[5].position(), row[5].radius * FlatTiles.SIZE)
 	enemy.died.connect(func() -> void:
 		var seconds := BOSS_RESPAWN_SECONDS if enemy.data.is_boss else RESPAWN_SECONDS
 		_ledger.mark(_key(MOB_KEYS + i), seconds)
@@ -110,6 +114,7 @@ func _send_squad(i: int) -> void:
 			continue
 		var at: Vector2 = row[0] + Vector2.from_angle(number * TAU / SQUAD_SIZE) * 13.0 + Vector2(side * 80.0 - (sides.size() - 1) * 40.0, 0)
 		var soldier := _war.recruit(sides[side], number + chunk_number(), row[1], at, row[2])
+		soldier.live_in(at, PATROL_REACH)
 		soldier.died.connect(func() -> void: _ledger.mark(key, SOLDIER_SECONDS))
 		add_child(soldier)
 

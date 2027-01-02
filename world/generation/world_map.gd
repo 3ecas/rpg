@@ -32,6 +32,11 @@ var middles := PackedVector2Array()
 ## of a bent area can lie outside of it.
 var hearts := PackedVector2Array()
 
+## How far each area reaches from there, in tiles.
+var reaches := PackedFloat32Array()
+## Where creatures live.
+var camps: Camps
+
 var _random := RandomNumberGenerator.new()
 var _centers := PackedVector2Array()
 var _scales := PackedVector2Array()
@@ -80,6 +85,7 @@ func _init() -> void:
 	_place_lairs_and_ruins()
 	_place_outposts()
 	_build_roads()
+	camps = Camps.new(self)
 
 
 static func _noise(number: int, frequency: float, octaves: int) -> FastNoiseLite:
@@ -276,6 +282,8 @@ func _take_samples() -> void:
 				middles[int(found.x)] += Vector2(BOUNDS.position + Vector2i(x, y) * ROAD_STEP)
 				counts[int(found.x)] += 1
 	for i in areas.size():
+		# As if the area was round, and a bit less, because it is not.
+		reaches.append(maxf(sqrt(counts[i] / PI) * ROAD_STEP * 0.85, 16.0))
 		middles[i] = middles[i] / counts[i] if counts[i] > 0 else _unbend(Vector2(regions[areas[i].region.tier].center))
 	hearts = middles.duplicate()
 	var closest := PackedFloat32Array()
@@ -290,6 +298,13 @@ func _take_samples() -> void:
 				if away < closest[int(found.x)]:
 					closest[int(found.x)] = away
 					hearts[int(found.x)] = at
+
+## Quick to ask, and true far from any coast.
+func is_open_sea(tile: Vector2) -> bool:
+	var corner := Vector2i(((tile - Vector2(BOUNDS.position)) / ROAD_STEP).floor()).clamp(Vector2i.ZERO, _grid - Vector2i(2, 2))
+	var at := corner.y * _grid.x + corner.x
+	return maxf(maxf(_heights[at], _heights[at + 1]), maxf(_heights[at + _grid.x], _heights[at + _grid.x + 1])) < -0.3
+
 
 ## True close to a river, so that the map can draw thin ones without gaps.
 func is_by_river(x: float, y: float, region: RegionData) -> bool:

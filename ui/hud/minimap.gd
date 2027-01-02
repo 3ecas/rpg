@@ -60,6 +60,7 @@ func _draw() -> void:
 	var here := _player.position / FlatTiles.SIZE
 	if not _world.painter.is_ready():
 		draw_circle(middle, RADIUS, UiStyle.skin.slot)
+	_draw_quest_areas(middle, here)
 	for site in _world.map.sites:
 		var away := (Vector2(site.cell) - here) / REACH
 		if away.length() > 0.9:
@@ -79,6 +80,31 @@ func _draw() -> void:
 	draw_circle(middle, 3.5, Color(0.45, 0.75, 1.0))
 	var ring := UiArt.texture(&"map_ring")
 	draw_texture(ring, middle - ring.get_size() / 2.0)
+
+
+## Circles around where the quests go on, cut off at the edge of the map.
+func _draw_quest_areas(middle: Vector2, here: Vector2) -> void:
+	var followed := _player.quests.current()
+	var edge := _circle(middle, RADIUS - 2.0)
+	for quest: Quest in _player.quests.quests():
+		var color := QuestPlaces.FOLLOWED_COLOR if quest == followed else QuestPlaces.AREA_COLOR
+		for area in QuestPlaces.areas(quest, _player, _world.map, _world.war):
+			var away := Vector2(area.x, area.y) - here
+			if away.length() > REACH + area.z:
+				continue
+			for shape in Geometry2D.intersect_polygons(_circle(middle + away / REACH * RADIUS, maxf(area.z / REACH * RADIUS, 4.0)), edge):
+				if Geometry2D.triangulate_polygon(shape).is_empty():
+					continue
+				draw_colored_polygon(shape, Color(color, 0.25))
+				shape.append(shape[0])
+				draw_polyline(shape, Color(color, 0.95), 1.5, true)
+
+
+static func _circle(middle: Vector2, radius: float) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	for i in 32:
+		points.append(middle + Vector2.from_angle(i * TAU / 32.0) * radius)
+	return points
 
 
 ## Stays at the edge while the goal is further away.

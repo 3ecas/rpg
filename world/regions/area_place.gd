@@ -22,6 +22,8 @@ var trees := 0.0
 var rocks := 0.0
 var cliffs := 0.0
 var lakes := 0.0
+## The creatures that live here, the most common one first. Filled in by camps.gd.
+var residents: Array[EnemyData] = []
 var _tier := 0
 
 

@@ -110,7 +110,7 @@ func _show_creature(entry: CodexEntry, data: EnemyData) -> void:
 		if data.is_boss:
 			treasures.append("item:%s" % Items.unique(home.tier).id)
 		_add_links("Legendary", treasures)
-		_add_links("Seen most in", home.areas.filter(func(area: AreaPlace) -> bool: return area.mob == data.id).map(_area_key))
+		_add_links("Seen most in", home.areas.filter(func(area: AreaPlace) -> bool: return data in area.residents).map(_area_key))
 		_add_links("Region", ["region:%s" % home.id])
 	if data.faction != &"":
 		_add_links("Fights for", ["faction:%s" % data.faction])
@@ -151,8 +151,7 @@ func _show_area(area: AreaPlace) -> void:
 	_add_title(area.title)
 	_add("%s in %s" % [CodexWords.get_words().lands[area.land], region.display_name], PanelStyle.DIM_COLOR)
 	_add(area.description)
-	if area.mob != &"":
-		_add_links("Mostly home to", ["creature:%s" % area.mob])
+	_add_links("Home to", area.residents.map(func(mob: EnemyData) -> String: return "creature:%s" % mob.id))
 	_add_links("Region", ["region:%s" % region.id])
 
 

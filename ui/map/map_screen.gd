@@ -4,14 +4,20 @@ extends Control
 
 const MAX_ZOOM := 9.0
 const ZOOM_STEP := 1.25
+## The first time, it opens this close to the hero.
+const FIRST_ZOOM := 3.5
 
 var _player: Player
 var _map: WorldMap
 var _painter: MapPainter
 var _discovered: Dictionary
 var _war: War
-## Screen pixels per tile, and the tile in the middle of the screen.
-var _scale := 0.25
+## How close it is: 1 shows the whole world.
+var _zoomed := FIRST_ZOOM
+## Screen pixels per tile.
+var _scale: float:
+	get: return _fit() * _zoomed
+## The tile in the middle of the screen.
 var _middle := Vector2.ZERO
 ## The land itself, below everything that is written on it.
 var _land := Control.new()
@@ -36,13 +42,41 @@ func setup(player: Player, map: WorldMap, painter: MapPainter, discovered: Dicti
 	sea.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(sea)
 	add_child(_land)
-	visibility_changed.connect(_show_everything)
-	_show_everything()
+	visibility_changed.connect(_remember)
 
 
-func _show_everything() -> void:
-	_scale = _fit()
-	_middle = Vector2(WorldMap.BOUNDS.get_center())
+## It opens the way it was left, also in the next game. Only when the hero was
+## on it and has walked off it since, it follows them.
+func _remember() -> void:
+	if not visible:
+		Settings.map_view = [_zoomed, _middle, _shows_hero()]
+		return
+	var view := Settings.map_view
+	if view.size() < 3:
+		_center_on_hero()
+		return
+	_zoomed = clampf(view[0], 1.0, MAX_ZOOM)
+	_middle = view[1]
+	if view[2] and not _shows_hero():
+		_center_on_hero()
+
+
+func _hero() -> Vector2:
+	return _player.global_position / FlatTiles.SIZE
+
+
+func _shows_hero() -> bool:
+	return Rect2(Vector2.ZERO, size).has_point(_on_screen(_hero()))
+
+
+func _center_on_hero() -> void:
+	_middle = _hero()
+
+
+func _input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed("interact"):
+		accept_event()
+		_center_on_hero()
 
 
 func _process(_delta: float) -> void:
@@ -62,13 +96,19 @@ func _gui_input(event: InputEvent) -> void:
 			_zoom(event.position, 1.0 / ZOOM_STEP)
 	elif event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
 		_middle -= event.relative / _scale
+		_stay_in_world()
 
 
 ## Zooms while the place under the mouse stays where it is.
 func _zoom(at: Vector2, factor: float) -> void:
 	var before := _middle + (at - size / 2.0) / _scale
-	_scale = clampf(_scale * factor, _fit(), _fit() * MAX_ZOOM)
+	_zoomed = clampf(_zoomed * factor, 1.0, MAX_ZOOM)
 	_middle = before - (at - size / 2.0) / _scale
+	_stay_in_world()
+
+
+func _stay_in_world() -> void:
+	_middle = _middle.clamp(WorldMap.BOUNDS.position, WorldMap.BOUNDS.end)
 
 
 func _on_screen(tile: Vector2) -> Vector2:
@@ -96,6 +136,7 @@ func _draw() -> void:
 			line.append(_on_screen(point))
 		draw_polyline(line, Color(0.9, 0.8, 0.55, 0.75), maxf(1.0, _scale * 2.5))
 
+	_draw_quest_areas()
 	var zoomed := _scale > _fit() * 1.5
 	for region in _map.regions:
 		# Higher when zoomed in, to leave room for the names of towns.
@@ -113,12 +154,12 @@ func _draw() -> void:
 		_draw_site(site, zoomed)
 	_draw_quests()
 
-	var you := _on_screen(_player.global_position / FlatTiles.SIZE)
+	var you := _on_screen(_hero())
 	draw_circle(you, 7.0, Color.BLACK)
 	draw_circle(you, 5.0, Color(0.35, 0.65, 1.0))
 	_write(Vector2(size.x / 2.0, 34), "World map", 24, PanelStyle.TITLE_COLOR)
 	_write(Vector2(size.x / 2.0, 58), "Light %d     Darkness %d     Flags are outposts" % [_war.count(&"light"), _war.count(&"dark")], 14, Color.WHITE)
-	_write(Vector2(size.x / 2.0, size.y - 18), "Wheel: zoom     Drag: move     M: close", 14, Color.WHITE)
+	_write(Vector2(size.x / 2.0, size.y - 18), "Wheel: zoom     Drag: move     Space: back to you     M: close", 14, Color.WHITE)
 
 
 func _danger_color(region: RegionData) -> Color:
@@ -154,7 +195,21 @@ func _draw_site(site: Site, zoomed: bool) -> void:
 		_write(at, site.title, 12, Color.WHITE)
 
 
-## "?" where a quest can be handed in, "!" at the lair of a boss to defeat.
+## Circles around where the quests go on, and below them the names of what is there.
+func _draw_quest_areas() -> void:
+	var followed := _player.quests.current()
+	for quest: Quest in _player.quests.quests():
+		var color := QuestPlaces.FOLLOWED_COLOR if quest == followed else QuestPlaces.AREA_COLOR
+		for circle in QuestPlaces.areas(quest, _player, _map, _war):
+			var at := _on_screen(Vector2(circle.x, circle.y))
+			var r := maxf(circle.z * _scale, 7.0)
+			draw_circle(at, r, Color(color, 0.2))
+			draw_arc(at, r, 0.0, TAU, 48, Color(color, 0.9), 2.0, true)
+			if quest == followed and r > 26.0:
+				_write(at + Vector2(0, r + 9), quest.target_name, 12, color.lightened(0.4))
+
+
+## "?" where a quest can be handed in, "!" where it goes on.
 func _draw_quests() -> void:
 	var followed := _player.quests.current()
 	var shown := _player.quests.quests()

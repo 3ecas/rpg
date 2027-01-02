@@ -8,8 +8,17 @@ signal died
 ## Further away than this, an enemy with nothing to do rests.
 const REST_DISTANCE := 420.0
 const SOLDIER_REST_DISTANCE := 560.0
-## It gives up the chase this far from home and walks back.
-const LEASH := 400.0
+## It gives up the chase this far outside of where it lives and walks back.
+const LEASH := 210.0
+## How long it still knows where its prey is after losing sight of it.
+const MEMORY_SECONDS := 2.5
+## Gives up when it got stuck this often on the way to somebody further away than this.
+const TRIES := 6
+const TOO_FAR := 60.0
+## Without a camp: how far from its place it wanders.
+const REACH := 28.0
+const BOSS_REACH := 50.0
+const GUARD_REACH := 18.0
 ## Seconds between two looks around for soldiers of the other side.
 const SEARCH_PAUSE := 0.35
 const WINDUP := 0.4
@@ -44,8 +53,13 @@ var health := 1
 var max_health := 1
 var damage := 1
 
-var _home := Vector2.ZERO
 var _going_home := false
+var _memory := 0.0
+var _walker: PathWalker
+var _wandering: Wandering
+## Where it lives when somebody said so, and how far that reaches.
+var _place := Vector2.INF
+var _reach := 0.0
 var _last_seen := Vector2.INF
 var _windup := 0.0
 var _cooldown := 0.0
@@ -83,7 +97,6 @@ static func create(from: EnemyData, at_level: int, at: Vector2, by: Player, live
 
 
 func _ready() -> void:
-	_home = position
 	var strength := Scaling.BALANCE.elite_strength if is_elite else 1.0
 	radius = data.radius * (1.35 if is_elite else 1.0)
 	max_health = maxi(roundi(Scaling.mob_health(level) * data.health * strength), 1)
@@ -92,6 +105,10 @@ func _ready() -> void:
 	var circle := CircleShape2D.new()
 	circle.radius = radius
 	$CollisionShape2D.shape = circle
+	_walker = PathWalker.new(self, radius)
+	_wandering = Wandering.new(self, _walker)
+	_wandering.home = _place if _place != Vector2.INF else global_position
+	_wandering.reach = _reach if _reach > 0.0 else BOSS_REACH if data.is_boss else GUARD_REACH if is_soldier() else REACH
 	var title := "%s%s  Lv %d" % ["Elite " if is_elite else "", data.display_name, level]
 	figure = CreatureFigure.create(data, radius)
 	figure.follow(self)
@@ -134,7 +151,16 @@ func _take_side() -> void:
 
 ## Lets a soldier walk to a place and guard it.
 func send_to(post: Vector2) -> void:
-	_home = post
+	live_in(post, GUARD_REACH)
+
+
+## It wanders around here, and comes back here after a hunt.
+func live_in(middle: Vector2, reach: float) -> void:
+	_place = middle
+	_reach = reach
+	if _wandering != null:
+		_wandering.home = middle
+		_wandering.reach = reach
 
 
 func can_be_attacked() -> bool:
@@ -192,14 +218,20 @@ func _physics_process(delta: float) -> void:
 	if is_soldier():
 		_look_for_foes(delta)
 	if _going_home:
-		_walk_home()
+		_walk_home(delta)
 	elif _has_target():
 		_think(delta)
 	elif _last_seen != Vector2.INF:
 		_give_up()
-	elif is_soldier() and global_position.distance_to(_home) > 24.0:
-		velocity += global_position.direction_to(_home) * _pace()
+	else:
+		_idle(delta)
 	move_and_slide()
+
+
+## Nobody to fight: it walks around where it lives. Soldiers hurry to their post.
+func _idle(delta: float) -> void:
+	var hurries := is_soldier() and not _wandering.is_home()
+	velocity += _wandering.stroll(delta) * _pace() * (1.0 if hurries else Wandering.PACE)
 
 
 ## What is seen of all this.
@@ -267,18 +299,23 @@ func _pace() -> float:
 	return data.speed * (SLOWED if _slow > 0.0 else 1.0)
 
 
+## Fights its target, or walks around while there is nothing to see.
 func _think(delta: float) -> void:
 	var offset := target.global_position - global_position
 	var sees := sight()
 	if data.temper == EnemyRole.Temper.SHY:
 		if offset.length() < sees or _provoked:
-			velocity -= offset.normalized() * _pace()
+			_wandering.stop()
+			velocity += _walker.toward(_way_out(offset), delta) * _pace()
 			if offset.length() > sees * 2.0:
 				_provoked = false
+		else:
+			_idle(delta)
 		return
 	if data.temper == EnemyRole.Temper.CALM and not _provoked:
+		_idle(delta)
 		return
-	if global_position.distance_to(_home) > LEASH:
+	if global_position.distance_to(_wandering.home) > LEASH + _wandering.reach:
 		_give_up()
 		return
 	if _boss != null and _boss.is_busy(delta):
@@ -289,7 +326,13 @@ func _think(delta: float) -> void:
 			_attack(offset)
 		return
 
+	_memory -= delta
+	if _last_seen != Vector2.INF and _memory > 0.0:
+		_last_seen = target.global_position
 	if offset.length() < sees and _can_see_target():
+		if _last_seen == Vector2.INF:
+			_wandering.stop()
+		_memory = MEMORY_SECONDS
 		_last_seen = target.global_position
 		if data.shoots and offset.length() < data.sight * 0.75:
 			if _cooldown <= 0.0:
@@ -301,12 +344,25 @@ func _think(delta: float) -> void:
 			if _cooldown <= 0.0:
 				_start_attack(&"attack")
 			return
-	if _last_seen != Vector2.INF:
-		if global_position.distance_to(_last_seen) < 4.0:
-			_last_seen = Vector2.INF
-			_going_home = true
-		else:
-			velocity += global_position.direction_to(_last_seen) * _pace()
+	if _last_seen == Vector2.INF:
+		_idle(delta)
+	elif global_position.distance_to(_last_seen) < 4.0 or (_walker.is_stuck(TRIES) and offset.length() > TOO_FAR):
+		_give_up()
+	else:
+		velocity += _walker.toward(_last_seen, delta, radius) * _pace()
+
+
+## Where to run from somebody at this offset: away, but rather along a wall
+## than into it, and not further and further from home.
+func _way_out(offset: Vector2) -> Vector2:
+	var away := -offset.normalized()
+	if not _wandering.is_home():
+		away = (away + global_position.direction_to(_wandering.home) * 0.6).normalized()
+	for turn: float in [0.0, 0.7, -0.7, 1.4, -1.4]:
+		var spot := global_position + away.rotated(turn) * 40.0
+		if _walker.can_walk_straight(spot):
+			return spot
+	return global_position + away * 40.0
 
 
 func _start_attack(action: StringName) -> void:
@@ -351,15 +407,17 @@ func _give_up() -> void:
 	_provoked = false
 	_windup = 0.0
 	_going_home = true
+	_walker.stop()
 
 
-func _walk_home() -> void:
+func _walk_home(delta: float) -> void:
 	# Healing on the way back means a fight cannot be won by running in circles.
 	@warning_ignore("integer_division")
 	health = mini(health + maxi(max_health / 60, 1), max_health)
-	velocity += global_position.direction_to(_home) * data.speed * 1.5
-	if global_position.distance_to(_home) < 6.0 or is_on_wall():
+	velocity += _walker.toward(_wandering.home, delta) * data.speed * 1.5
+	if global_position.distance_to(_wandering.home) < maxf(_wandering.reach * 0.6, 8.0) or _walker.is_stuck(TRIES):
 		_going_home = false
+		_walker.stop()
 
 
 ## True while it is after the player.

@@ -27,6 +27,8 @@ Keys: right click to walk, fight, gather, talk and shop, left click to select an
 | `npcs/` | The people of the settlements |
 | `world/` | `world.tscn`, the main scene and the only level scene |
 | `world/generation/` | The functions that shape coasts, rivers, woods, roads and what stands where |
+| `world/spawning/` | Camps: which creature lives where. How many, how big and how far apart is at the top of `camps.gd` |
+| `navigation/` | Path finding and wandering, for the player, creatures, soldiers and companions |
 | `world/war/` | The two sides, who holds which outpost, attacks and garrisons |
 | `world/streaming/` | Loads the world around the player, and remembers what is gathered or defeated |
 | `world/regions/`, `world/settlements/`, `world/harvest/`, `world/objects/`, `world/dungeon/` | The parts of the world |

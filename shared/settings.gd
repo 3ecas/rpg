@@ -18,6 +18,11 @@ static var ui_size: float:
 	set(value):
 		store("ui", "size", snappedf(clampf(value, UI_SMALLEST, UI_BIGGEST), 0.01))
 		apply_ui_size()
+## The world map as it was left: how close, the tile in the middle, and if the
+## hero could be seen on it.
+static var map_view: Array:
+	get: return read("map", "view", [])
+	set(value): store("map", "view", value)
 static var camera_distance: float:
 	get: return clampf(read("camera", "distance", 1.0), CAMERA_CLOSEST, CAMERA_FURTHEST)
 	set(value): store("camera", "distance", snappedf(clampf(value, CAMERA_CLOSEST, CAMERA_FURTHEST), 0.01))
