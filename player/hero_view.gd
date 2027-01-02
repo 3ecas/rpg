@@ -11,6 +11,12 @@ const PACE := 1.35
 ## second. Half a turn is about 3.
 const WALK_TURNS := 40.0
 const BLOW_TURNS := 60.0
+## When the blow of the movement "leap" lands, in seconds.
+const LEAP_LANDS := 0.433
+## Above 1 the highest point of a leap comes later, so it falls faster than it rises.
+const LEAP_HANGS := 1.25
+## Meters per second back to the ground when a leap is cut short.
+const DROPS := 30.0
 const BUBBLE: Shader = preload("res://effects/bubble.gdshader")
 const RAGE_COLOR := Color(1.0, 0.55, 0.2)
 const WARD_COLOR := Color(0.75, 0.86, 1.0)
@@ -28,6 +34,9 @@ var _haste: CPUParticles3D
 var _bubble: MeshInstance3D
 var _struck := 0.0
 var _next_cheer := 0
+var _leap_seconds := 0.0
+var _leap_height := 0.0
+var _leapt := 0.0
 
 
 func _init(player: Player) -> void:
@@ -72,10 +81,31 @@ func _process(delta: float) -> void:
 			figure.face(_look)
 		elif _player.velocity.length_squared() > 60.0:
 			figure.face(_player.velocity)
+	_rise(delta)
 	figure.flash(Color(1.0, 0.25, 0.2, 0.55) if _player.is_hurt() else Color.TRANSPARENT)
 	_show_rage(_player.is_empowered())
 	_show_haste(_player.is_hasty())
 	_show_bubble(_player.shield > 0)
+
+
+## Into the air and down again in this many seconds.
+func leap(seconds: float, height: float) -> void:
+	_leap_seconds = seconds
+	_leap_height = height
+	_leapt = 0.0
+	Effects.burst(&"dust", _player.global_position, 0.1, Color(0.75, 0.68, 0.56), 1.3)
+
+
+func _rise(delta: float) -> void:
+	if _leap_seconds > 0.0 and _player.is_dashing():
+		_leapt = minf(_leapt + delta, _leap_seconds)
+		figure.lift = sin(pow(_leapt / _leap_seconds, LEAP_HANGS) * PI) * _leap_height
+	else:
+		_leap_seconds = 0.0
+		figure.lift = move_toward(figure.lift, 0.0, DROPS * delta)
+	# The circle stays on the ground, to show where the hero is.
+	if _ring != null:
+		_ring.position.y = GroundMark.HEIGHT - figure.lift
 
 
 func _look_at(direction: Vector2) -> void:
@@ -129,7 +159,8 @@ func shoot(weapon: ItemData, aim: Vector2) -> void:
 func cast(ability: AbilityData, aim: Vector2) -> void:
 	_look_at(aim)
 	var is_whole := ability.move in [&"roll", &"leap", &"slam", &"spin"]
-	figure.act(ability.move, 1.5 if ability.move == &"roll" else PACE, is_whole)
+	var pace := 1.5 if ability.move == &"roll" else LEAP_LANDS / Casting.LEAP_SECONDS if ability.move == &"leap" else PACE
+	figure.act(ability.move, pace, is_whole)
 	var at := _player.global_position
 	if ability.move in [&"cast", &"raise"]:
 		Effects.burst(&"gather_in", at, 1.0, ability.color)

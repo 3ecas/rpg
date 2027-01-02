@@ -2,7 +2,9 @@ class_name Casting
 extends Node
 ## Carries out the abilities. The numbers are in data/abilities/.
 
-const LEAP_SECONDS := 0.42
+const LEAP_SECONDS := 0.55
+## How high a leap goes in meters: on the spot, and over its full distance.
+const LEAP_HEIGHT := Vector2(1.8, 2.8)
 const RUSH_SPEED := 420.0
 
 var _player: Player
@@ -65,7 +67,9 @@ func _carry_out(ability: AbilityData, aim: Vector2, mouse: Vector2) -> bool:
 			Effects.shake(_player.global_position, 0.25)
 		AbilityData.Effect.LEAP:
 			var way := mouse - _player.global_position
-			_player.dash(way.normalized(), LEAP_SECONDS, minf(way.length(), ability.distance) / LEAP_SECONDS)
+			var far := minf(way.length(), ability.distance)
+			_player.dash(way.normalized(), LEAP_SECONDS, far / LEAP_SECONDS)
+			_player.view.leap(LEAP_SECONDS, lerpf(LEAP_HEIGHT.x, LEAP_HEIGHT.y, far / ability.distance))
 			_charge(ability, damage, true)
 		AbilityData.Effect.RUSH:
 			_player.dash(aim, ability.distance / RUSH_SPEED, RUSH_SPEED)

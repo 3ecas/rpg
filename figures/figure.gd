@@ -13,6 +13,8 @@ const FADE_SECONDS := 0.7
 ## Meters from the ground to the top of the head.
 var tall := 1.5
 var animation: AnimationPlayer
+## Meters above the ground, for a jump.
+var lift := 0.0
 ## How quickly it turns to where it looks, in radians per second.
 var turns := TURNS
 
@@ -45,7 +47,7 @@ func follow(walker: Node2D) -> void:
 func move_along(delta: float) -> void:
 	var goal := _walker.global_position
 	_at = goal if _at.distance_to(goal) > JUMP else _at.lerp(goal, 1.0 - exp(-FOLLOWS * delta))
-	position = Stage.place(_at)
+	position = Stage.place(_at, lift)
 	_model.rotation.y = rotate_toward(_model.rotation.y, _yaw, turns * delta)
 
 

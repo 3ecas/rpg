@@ -22,7 +22,7 @@ func _physics_process(delta: float) -> void:
 	_puff -= delta
 	if _puff <= 0.0:
 		_puff = 0.04
-		Effects.burst(&"dust" if not lands else &"step", global_position, 0.2, ability.color.lightened(0.3), 0.6)
+		Effects.burst(&"dust" if not lands else &"step", global_position, 0.2 + player.figure.lift, ability.color.lightened(0.3), 0.6)
 	if lands:
 		return
 	for target: Node2D in get_tree().get_nodes_in_group("hittable"):
