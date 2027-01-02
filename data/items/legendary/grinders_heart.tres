@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"grinders_heart"
+display_name = "Grinder's Heart"
+text = "The axle stone of a mill. Hit it, and it turns."
+type = &"hammer"
+region = &"amberfields"
+power = &"thorns"
+power_value = 25
+source = 1
+creature = &"millstone_golem"

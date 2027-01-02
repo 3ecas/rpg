@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_ikicx")
 id = &"hide"
+description = "Skin of a beast, ready to be made into leather."
 material = &"hide"
 shape = &"hide"
 price = 0.2

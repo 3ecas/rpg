@@ -9,6 +9,7 @@ slot = 5
 weight = ExtResource("2_pavg7")
 share = 0.22
 id = &"plate_legs"
+description = "They make stairs hard and wolves easy."
 name_ending = "Greaves"
 material = &"metal"
 shape = &"trousers"

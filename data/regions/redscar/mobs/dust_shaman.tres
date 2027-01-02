@@ -7,6 +7,7 @@
 script = ExtResource("2_a80m7")
 id = &"dust_shaman"
 display_name = "Dust Shaman"
+description = "Talks to the wind. Lately the wind answers."
 role = ExtResource("1_k5xiy")
 order = 30
 shape = 5

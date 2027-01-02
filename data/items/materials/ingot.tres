@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_2ark6")
 id = &"ingot"
+description = "Smelted and poured. Every blade begins like this."
 name_ending = "Ingot"
 material = &"metal"
 shape = &"ingot"

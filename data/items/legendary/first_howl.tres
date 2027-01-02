@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"first_howl"
+display_name = "First Howl"
+text = "The tooth of the wolf that taught the others. Beasts remember it."
+type = &"dagger"
+region = &"greenwake"
+power = &"pack"
+power_value = 25
+source = 1
+creature = &"vale_wolf"

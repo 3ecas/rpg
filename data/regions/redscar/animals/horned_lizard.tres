@@ -7,6 +7,7 @@
 script = ExtResource("2_pt6pk")
 id = &"horned_lizard"
 display_name = "Horned Lizard"
+description = "Looks dangerous. Would rather nap."
 role = ExtResource("1_4xcs1")
 shape = 3
 color = Color(0.7882353, 0.627451, 0.3529412, 1)

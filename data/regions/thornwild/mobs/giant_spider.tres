@@ -7,6 +7,7 @@
 script = ExtResource("2_xmy76")
 id = &"giant_spider"
 display_name = "Giant Spider"
+description = "Hangs its web between the oldest trees and its larder below."
 role = ExtResource("1_k6b7j")
 order = 30
 shape = 4

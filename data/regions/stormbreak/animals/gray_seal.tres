@@ -7,6 +7,7 @@
 script = ExtResource("2_fbvi7")
 id = &"gray_seal"
 display_name = "Gray Seal"
+description = "Watches the war from the rocks and barks at both sides."
 role = ExtResource("1_0ok3j")
 order = 10
 color = Color(0.5411765, 0.57254905, 0.6039216, 1)

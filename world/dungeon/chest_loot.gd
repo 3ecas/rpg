@@ -20,10 +20,18 @@ const CHESTS := {
 }
 
 
+## Chance of a ruin to hold the legendary of its region.
+const RUIN_LEGENDARY := 0.15
+
+
 ## For the chests in old ruins.
 static func for_tier(tier: int) -> Array:
-	return [
+	var loot := [
 		[Loot.gear(tier, maxi(Rarity.roll(2.0), Rarity.UNCOMMON)), 1],
 		[Items.tiered(&"gem", tier), randi_range(1, 3)],
 		[Items.tiered(&"potion", tier), 2],
 	]
+	for legendary in Legendaries.in_ruins(Regions.all()[tier].id):
+		if randf() < RUIN_LEGENDARY:
+			loot.append([Items.find(legendary.id), 1])
+	return loot

@@ -8,6 +8,7 @@ script = ExtResource("1_gvxhm")
 weight = ExtResource("2_bl3b6")
 share = 0.3
 id = &"cloth_chest"
+description = "Robes sewn with quiet words. They help a spell along, but they do not stop an axe."
 name_ending = "Robe"
 material = &"cloth"
 shape = &"vest"

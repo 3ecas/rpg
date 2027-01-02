@@ -8,6 +8,7 @@ slot = 8
 armor = 0.08
 health = 12.0
 id = &"ring_warding"
+description = "A thin band that has turned aside more than one blade."
 name_ending = "Ring of Warding"
 material = &"gem"
 shape = &"ring"

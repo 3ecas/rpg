@@ -7,6 +7,7 @@
 script = ExtResource("2_7phtw")
 id = &"shadow_elk"
 display_name = "Shadow Elk"
+description = "The herd walks at dusk. In the morning there are no tracks."
 role = ExtResource("1_r8fr7")
 order = 10
 shape = 2

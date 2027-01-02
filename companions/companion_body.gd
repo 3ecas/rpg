@@ -139,7 +139,7 @@ func _fight(delta: float) -> Vector2:
 			if shoots:
 				_shoot(offset.normalized())
 			elif offset.length() < reach + 8.0:
-				_foe.take_companion_hit(companion.damage(), self)
+				_foe.take_companion_hit(_strength(), self)
 		return Vector2.INF
 	if offset.length() > reach:
 		return position + offset
@@ -152,13 +152,18 @@ func _shoot(direction: Vector2) -> void:
 	var shot := Projectile.new()
 	shot.direction = direction
 	shot.speed = 150.0
-	shot.damage = companion.damage()
+	shot.damage = _strength()
 	shot.color = companion.data.color.lightened(0.3)
 	shot.shooter_level = companion.experience.level
 	shot.victim = _foe
 	shot.companion = self
 	shot.position = position
 	get_parent().add_child(shot)
+
+
+## Its damage, with the help of what the player wears.
+func _strength() -> int:
+	return roundi(companion.damage() * (1.0 + _player.powers.total(&"pack") / 100.0))
 
 
 func take_damage(amount: int, _attacker_level: int) -> void:

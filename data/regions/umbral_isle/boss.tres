@@ -7,6 +7,7 @@
 script = ExtResource("2_8yuvg")
 id = &"hollow_regent"
 display_name = "The Hollow Regent"
+description = "He sits on a throne that was meant for the star. Every second shadow on the isle is one of his ears."
 role = ExtResource("1_dd7u6")
 shape = 5
 color = Color(0.627451, 0.3137255, 1, 1)

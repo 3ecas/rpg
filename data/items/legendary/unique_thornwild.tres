@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"unique_thornwild"
+display_name = "Heartwood Longbow"
+text = "Cut from the heart of Elderthorn. It bends by itself when wolves are near."
+type = &"bow"
+region = &"thornwild"
+power = &"pack"
+power_value = 30
+source = 0

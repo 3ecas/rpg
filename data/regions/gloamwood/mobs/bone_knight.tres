@@ -7,6 +7,7 @@
 script = ExtResource("2_52rhi")
 id = &"bone_knight"
 display_name = "Bone Knight"
+description = "Swore to serve the house until death, and then the house asked for more."
 role = ExtResource("1_7jj5o")
 order = 40
 shape = 2

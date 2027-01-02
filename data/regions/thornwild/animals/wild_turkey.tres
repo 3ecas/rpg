@@ -7,6 +7,7 @@
 script = ExtResource("2_ir4h7")
 id = &"wild_turkey"
 display_name = "Wild Turkey"
+description = "Loud, slow and delicious. It suspects the last part."
 role = ExtResource("1_e88dy")
 order = 20
 color = Color(0.41568628, 0.2901961, 0.22745098, 1)

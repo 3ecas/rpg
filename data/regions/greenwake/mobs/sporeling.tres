@@ -7,6 +7,7 @@
 script = ExtResource("2_v1gdd")
 id = &"sporeling"
 display_name = "Sporeling"
+description = "A mushroom that got up and left. Its cough is worse than its bite."
 role = ExtResource("1_o3wm4")
 order = 30
 color = Color(0.9137255, 0.7882353, 0.5764706, 1)

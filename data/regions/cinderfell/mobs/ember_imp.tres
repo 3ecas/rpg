@@ -7,6 +7,7 @@
 script = ExtResource("2_tnpbv")
 id = &"ember_imp"
 display_name = "Ember Imp"
+description = "Sets fires to see who comes running."
 role = ExtResource("1_jxo70")
 order = 10
 shape = 1

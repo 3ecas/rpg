@@ -14,6 +14,7 @@ static func report() -> void:
 static func find_problems() -> Array[String]:
 	_problems = []
 	_check_items()
+	_check_legendaries()
 	_check_regions()
 	_check_factions()
 	_check_quests()
@@ -25,6 +26,7 @@ static func find_problems() -> Array[String]:
 static func _check_items() -> void:
 	_check_ids(Items.FOLDER)
 	for type in Items.types():
+		_need(type.description != "", type, "the description is empty")
 		_need(type.icon != null or PlaceholderArt.PATTERNS.has(type.shape), type, "there is no pattern \"%s\" and no icon" % type.shape)
 		for shop in type.sold_at:
 			var station := StationTypes.find(shop)
@@ -42,6 +44,15 @@ static func _check_items() -> void:
 						"a name or color is missing for the material \"%s\"" % type.material)
 
 
+static func _check_legendaries() -> void:
+	_check_ids(Legendaries.FOLDER)
+	for each: Legendary in Legendaries.all().values():
+		_need(Items.find(each.id) != null, each, "there is no \"%s\" in a region \"%s\"" % [each.type, each.region])
+		_need(GearPower.all().has(each.power), each, "there is no power \"%s\"" % each.power)
+		if each.source == Legendary.Source.CREATURE:
+			_need(Creatures.find(each.creature) != null, each, "there is no creature \"%s\"" % each.creature)
+
+
 static func _check_regions() -> void:
 	var ids: Dictionary[StringName, Resource] = {}
 	for region in Regions.all():
@@ -54,12 +65,15 @@ static func _check_regions() -> void:
 		_need(not region.settlements.is_empty(), region, "there are no settlements")
 		_need(not region.mobs.is_empty(), region, "the folder mobs is empty")
 		_need(not region.animals.is_empty(), region, "the folder animals is empty")
-		var treasure := Items.find_type(region.treasure_type)
-		_need(treasure != null and treasure.is_loot(), region, "there is no gear \"%s\" for the treasure" % region.treasure_type)
+		_need(Items.unique(region.tier) != null, region, "there is no legendary \"unique_%s\" for the boss" % region.id)
+		_need(region.description != "", region, "the description is empty")
+		for place: Resource in region.settlements + region.areas:
+			_need(place.description != "", region, "%s has no description" % place.title)
 		for creature: EnemyData in region.mobs + region.animals + [region.boss]:
 			_need(not ids.has(creature.id), creature, "the id \"%s\" is used twice" % creature.id)
 			ids[creature.id] = creature
 			_need(creature.role != null, creature, "the role is empty")
+			_need(creature.description != "", creature, "the description is empty")
 			for material in creature.loot:
 				_need(Items.find_type(material) != null, creature, "there is no item type \"%s\" to drop" % material)
 			for attack in creature.attacks:

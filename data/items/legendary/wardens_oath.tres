@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wardens_oath"
+display_name = "Warden's Oath"
+text = "It was waiting for you, with your own hand pressed into the metal."
+type = &"shield"
+region = &"mirefen"
+power = &"second_wind"
+power_value = 120
+source = 2

@@ -7,6 +7,7 @@
 script = ExtResource("1_ir1n8")
 id = &"smith"
 title = "Blacksmith"
+description = "Melts ore and forges weapons and plate. What a smith makes is one step better than what a shop sells."
 color = Color(0.9, 0.9, 0.95, 1)
 action = "Forge"
 order = 30

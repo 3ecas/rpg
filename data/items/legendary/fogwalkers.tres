@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fogwalkers"
+display_name = "Fogwalkers"
+text = "They leave no prints in the fen. They leave cold ones everywhere else."
+type = &"leather_feet"
+region = &"mirefen"
+power = &"frost"
+power_value = 1
+source = 1
+creature = &"bog_lurker"

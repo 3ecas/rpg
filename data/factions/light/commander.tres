@@ -7,6 +7,7 @@
 script = ExtResource("2_3ifef")
 id = &"high_marshal"
 display_name = "High Marshal"
+description = "Has never lost an outpost without getting it back."
 role = ExtResource("1_dmwxb")
 shape = 5
 color = Color(0.9019608, 0.7647059, 0.42352942, 1)

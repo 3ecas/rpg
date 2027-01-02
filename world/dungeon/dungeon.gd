@@ -19,7 +19,11 @@ const WALL_COLOR := Color(0.42, 0.4, 0.48)
 ## Where the player wakes up, and comes back after dying in here.
 var entrance := Vector2.ZERO
 
+## The tiles whose object was taken, opened, broken or defeated.
+var used: Dictionary[Vector2i, bool] = {}
+
 var _rows: PackedStringArray
+var _things: Dictionary[Vector2i, Node2D] = {}
 var _gate: Block
 
 
@@ -72,6 +76,30 @@ func floor_mask() -> PackedByteArray:
 	return mask
 
 
+## Brings back a saved cave: what was used up before is gone.
+func restore(cells: Array) -> void:
+	for cell: Vector2i in cells:
+		used[cell] = true
+		var thing: Node2D = _things.get(cell)
+		if thing is Chest:
+			thing.items = []
+			thing.queue_redraw()
+		elif thing is Block and not thing.is_gate:
+			rubble_broken.emit()
+			thing.queue_free()
+		elif thing != null:
+			thing.queue_free()
+			if thing is Enemy:
+				_gate.queue_free()
+		_things.erase(cell)
+
+
+func _note(at: Vector2, node: Node2D, done: Signal) -> void:
+	var cell := local_to_map(at)
+	_things[cell] = node
+	done.connect(func() -> void: used[cell] = true)
+
+
 func _spawn(symbol: String, at: Vector2, player: Player) -> void:
 	match symbol:
 		"P":
@@ -89,12 +117,14 @@ func _spawn(symbol: String, at: Vector2, player: Player) -> void:
 			_add_enemy(SKELETON, 2, at, player)
 		"B":
 			var guardian := _add_enemy(GUARDIAN, 3, at, player)
+			_note(at, guardian, guardian.died)
 			guardian.died.connect(func() -> void:
 				_gate.open()
 				gate_opened.emit())
 		"R":
 			var rubble := Block.new()
 			rubble.broken.connect(rubble_broken.emit)
+			_note(at, rubble, rubble.broken)
 			_add(rubble, at)
 		"G":
 			_gate = Block.new()
@@ -103,6 +133,7 @@ func _spawn(symbol: String, at: Vector2, player: Player) -> void:
 		"1", "2", "3":
 			var chest := Chest.new()
 			chest.items = ChestLoot.CHESTS[symbol].duplicate()
+			_note(at, chest, chest.emptied)
 			_add(chest, at)
 
 
@@ -114,6 +145,7 @@ func _add(node: Node2D, at: Vector2) -> void:
 func _add_pickup(item: ItemData, at: Vector2) -> void:
 	var pickup := Pickup.new()
 	pickup.item = item
+	_note(at, pickup, pickup.taken)
 	_add(pickup, at)
 
 

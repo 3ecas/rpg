@@ -7,6 +7,7 @@
 script = ExtResource("2_kjm5t")
 id = &"shore_snapper"
 display_name = "Shore Snapper"
+description = "Buried to the eyes in wet sand, waiting for a foot."
 role = ExtResource("1_7nvvp")
 order = 40
 shape = 3

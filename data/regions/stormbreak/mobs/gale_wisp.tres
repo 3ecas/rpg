@@ -7,6 +7,7 @@
 script = ExtResource("2_s13w7")
 id = &"gale_wisp"
 display_name = "Gale Wisp"
+description = "A piece of the storm that got loose."
 role = ExtResource("1_4td3y")
 shape = 5
 color = Color(0.7882353, 0.9019608, 1, 1)

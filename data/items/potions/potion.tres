@@ -6,6 +6,7 @@
 script = ExtResource("1_m2u3w")
 heal = 0.55
 id = &"potion"
+description = "The red one. Keep a few of them in reach, and drink before you need it."
 name_ending = "Healing Draught"
 material = &"herb"
 own_color = Color(0.9, 0.22, 0.28, 1)

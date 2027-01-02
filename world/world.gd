@@ -7,6 +7,7 @@ extends Node2D
 ## Seconds in a new area before its name shows, so a border does not flicker.
 const AREA_CHECKS := 5
 const SETTLEMENT_DISTANCE := 700.0
+const SAVE_SECONDS := 30.0
 const AXE := preload("res://data/items/starting/axe.tres")
 
 var map: WorldMap
@@ -22,6 +23,10 @@ var _places: Dictionary[Site, Node2D] = {}
 ## Settlements the player has been to, by their tile.
 var discovered: Dictionary[Vector2i, bool] = {}
 
+## Things that lie around for a new player, until they are taken.
+var gifts: Dictionary[String, Pickup] = {}
+
+var _save_wait := SAVE_SECONDS
 var _check := 0
 var _checks_in_area := 0
 
@@ -54,30 +59,78 @@ func _ready() -> void:
 	player.died.connect(hud.show_death)
 	hud.respawn_requested.connect(func() -> void:
 		hud.say(player.pay_for_death())
-		move_player(respawn_point(), true))
+		move_player(respawn_point(), true)
+		save())
 	player.travel_requested.connect(func(to: Site) -> void: move_player(entrance_of(to)))
 	war.said.connect(hud.say)
 	war.captured.connect(_on_outpost_captured)
 	if OS.is_debug_build():
 		DeveloperTools.add_to(self)
 
-	var axe := Pickup.new()
-	axe.item = AXE
-	axe.position = ChunkPlan.center_of(WorldMap.CAVE_MOUTH + Vector2i(2, -3))
-	add_child(axe)
+	_add_gift("axe", AXE, 1, Vector2i(2, -3))
 	# The first snares, to find out what they do.
-	var snares := Pickup.new()
-	snares.item = Items.tiered(&"snare", 0)
-	snares.count = 3
-	snares.position = ChunkPlan.center_of(WorldMap.CAVE_MOUTH + Vector2i(4, 2))
-	add_child(snares)
+	_add_gift("snares", Items.tiered(&"snare", 0), 3, Vector2i(4, 2))
+
+	player.quests.finished.connect(func(_quest: Quest) -> void: save())
+	player.experience.leveled_up.connect(func(_level: int) -> void: save.call_deferred())
+	hud.save_requested.connect(save)
+	hud.title_requested.connect(func() -> void:
+		save()
+		SaveGame.slot = SaveGame.NONE
+		get_tree().paused = false
+		get_tree().reload_current_scene())
+	hud.new_game_requested.connect(start_new)
+	hud.load_requested.connect(continue_game)
+	hud.show_title()
+
+
+func _add_gift(id: String, item: ItemData, count: int, away: Vector2i) -> void:
+	var pickup := Pickup.new()
+	pickup.item = item
+	pickup.count = count
+	pickup.position = ChunkPlan.center_of(WorldMap.CAVE_MOUTH + away)
+	gifts[id] = pickup
+	add_child(pickup)
+
+
+func start_new(slot: int, hero_name: String) -> void:
+	SaveGame.slot = slot
+	player.hero_name = hero_name
+	hud.start_play(true)
+	save()
+
+
+func continue_game(slot: int) -> void:
+	SaveGame.slot = slot
+	WorldSave.apply(self, SaveGame.read(slot))
+	# The land can change with a new version of the game.
+	if not streamer.is_open_at(player.position):
+		is_in_cave = false
+		move_player(respawn_point())
+	hud.start_play(false)
+	_update_place()
+
+
+## Saving never happens while dead, so nobody wakes up in a lost fight.
+func save() -> void:
+	_save_wait = SAVE_SECONDS
+	if player.health > 0:
+		SaveGame.write(WorldSave.collect(self))
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready():
+		save()
 
 
 func _exit_tree() -> void:
 	painter.finish()
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	_save_wait -= delta
+	if _save_wait <= 0.0:
+		save()
 	_check -= 1
 	if _check <= 0:
 		_check = 10

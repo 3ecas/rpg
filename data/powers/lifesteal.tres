@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="GearPower" format=3]
+
+[ext_resource type="Script" path="res://items/gear_power.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"lifesteal"
+display_name = "Bloodthirst"
+text = "Your blows heal you for {value}% of their damage."

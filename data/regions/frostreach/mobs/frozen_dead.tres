@@ -7,6 +7,7 @@
 script = ExtResource("2_4swjf")
 id = &"frozen_dead"
 display_name = "Frozen Dead"
+description = "An army lost in one night. They are still marching."
 role = ExtResource("1_464cf")
 order = 50
 shape = 1

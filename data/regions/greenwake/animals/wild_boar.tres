@@ -7,6 +7,7 @@
 script = ExtResource("2_isebm")
 id = &"wild_boar"
 display_name = "Wild Boar"
+description = "Minds its own business until you make it yours."
 role = ExtResource("1_efhrn")
 order = 20
 shape = 2

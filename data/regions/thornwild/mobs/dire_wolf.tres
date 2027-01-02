@@ -7,6 +7,7 @@
 script = ExtResource("2_aqn3y")
 id = &"dire_wolf"
 display_name = "Dire Wolf"
+description = "The forest's own hunters. They do not howl before they come."
 role = ExtResource("1_ftsid")
 order = 60
 shape = 3

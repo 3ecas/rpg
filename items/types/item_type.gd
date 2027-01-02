@@ -36,6 +36,9 @@ func build(region: RegionData) -> ItemData:
 	item.id = StringName("%s_%s" % [id, region.id])
 	item.display_name = region.item_names.get(id, (region.material_name(material) + " " + name_ending).strip_edges())
 	item.description = description
+	item.lore = region.material_texts.get(material, "")
+	item.type = id
+	item.region = region.id
 	item.shape = shape
 	item.icon = icon
 	item.color = region.material_color(material) if own_color.a == 0.0 else own_color

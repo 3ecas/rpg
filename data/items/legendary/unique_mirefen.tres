@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"unique_mirefen"
+display_name = "Murkmother's Crook"
+text = "It hums the song of the fen. Your feet grow heavy when you listen."
+type = &"staff"
+region = &"mirefen"
+power = &"frost"
+power_value = 1.5
+source = 0

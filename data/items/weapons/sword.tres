@@ -8,6 +8,7 @@ reach = 27.0
 arc_degrees = 110.0
 cooldown = 0.36
 id = &"sword"
+description = "Quick enough and strong enough, for nearly everything."
 name_ending = "Longsword"
 material = &"metal"
 shape = &"sword"

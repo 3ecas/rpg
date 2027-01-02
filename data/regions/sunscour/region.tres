@@ -7,6 +7,7 @@
 [sub_resource type="Resource" id="Resource_6gy1n"]
 script = ExtResource("1_bjvcn")
 title = "Sea of Glass"
+description = "Lightning and a dragon made it, or so they say. Walk on it at night."
 land = 5
 place = Vector2(0.01, 0.07)
 mob = &"glass_scorpion"
@@ -14,6 +15,7 @@ mob = &"glass_scorpion"
 [sub_resource type="Resource" id="Resource_23kda"]
 script = ExtResource("1_bjvcn")
 title = "Sunken Tombs"
+description = "Only the tops of the doors are still to be seen."
 land = 4
 place = Vector2(0.65, 0.02)
 mob = &"tomb_guardian"
@@ -21,6 +23,7 @@ mob = &"tomb_guardian"
 [sub_resource type="Resource" id="Resource_1kr2i"]
 script = ExtResource("1_bjvcn")
 title = "Mummy's Walk"
+description = "A procession goes along here every night, and it is always short of one."
 land = 5
 place = Vector2(0.099999994, 0.66999996)
 mob = &"sand_mummy"
@@ -28,6 +31,7 @@ mob = &"sand_mummy"
 [sub_resource type="Resource" id="Resource_amvlf"]
 script = ExtResource("1_bjvcn")
 title = "Green Mirage"
+description = "It looks like a garden. Sometimes it is one."
 land = 3
 place = Vector2(-0.59999996, 0.26)
 mob = &"sun_cultist"
@@ -35,6 +39,7 @@ mob = &"sun_cultist"
 [sub_resource type="Resource" id="Resource_56nrd"]
 script = ExtResource("1_bjvcn")
 title = "Scarab Dunes"
+description = "The dunes rustle."
 land = 5
 place = Vector2(-0.44, -0.42)
 mob = &"scarab"
@@ -42,12 +47,14 @@ mob = &"scarab"
 [sub_resource type="Resource" id="Resource_m4ip4"]
 script = ExtResource("1_bjvcn")
 title = "Stalker's Reach"
+description = "Count your footprints. There should be one row."
 place = Vector2(0.25, -0.55)
 mob = &"dune_stalker"
 
 [sub_resource type="Resource" id="Resource_pcso2"]
 script = ExtResource("2_bjvcn")
 title = "Qasira"
+description = "The jewel of the desert, with a hundred fountains. The water is rationed, but nobody would ever turn one off."
 size = 2
 place = Vector2(-0.12, 0)
 has_harbor = true
@@ -55,17 +62,20 @@ has_harbor = true
 [sub_resource type="Resource" id="Resource_cpnpx"]
 script = ExtResource("2_bjvcn")
 title = "Mirage Wells"
+description = "The wells are real. The village around them was not always there."
 place = Vector2(0.45, -0.3)
 
 [sub_resource type="Resource" id="Resource_g1ihj"]
 script = ExtResource("2_bjvcn")
 title = "Bonepost"
+description = "A trading post with a fence of ribs. It keeps out most things."
 place = Vector2(0.35, 0.45)
 
 [resource]
 script = ExtResource("1_ujmo8")
 id = &"sunscour"
 display_name = "The Sunscour"
+description = "A desert that used to be a kingdom. At noon the glass in the sand gets hot enough to melt, and the wind uncovers a little more of the old tombs every year."
 levels = Vector2i(32, 38)
 faction = &"dark"
 center = Vector2i(1480, 790)
@@ -98,6 +108,18 @@ material_names = Dictionary[StringName, String]({
 &"stone": "Glasstone",
 &"wood": "Date Palm"
 })
+material_texts = Dictionary[StringName, String]({
+&"wood": "Somebody's great grandfather planted every one of them.",
+&"stone": "The desert baked it until you could see through it.",
+&"metal": "It is bright even at night, as if it remembered noon.",
+&"gem": "A bit of the sun that cooled down.",
+&"herb": "It looks dead for ten years and blooms for a day.",
+&"fruit": "Three of them and a little water will get you to the next well.",
+&"meat": "An honor, if it is offered to you. Chew for a long time.",
+&"hide": "Stiff as a board until you wear it.",
+&"cloth": "So thin that you can read a letter through it.",
+&"essence": "Warm, bright and a little angry."
+})
 material_colors = Dictionary[StringName, Color]({
 &"cloth": Color(0.9607843, 0.9019608, 0.98039216, 1),
 &"essence": Color(1, 0.8901961, 0.41568628, 1),
@@ -117,5 +139,3 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The King Who Would Not Burn"
 story_text = "Our grandmothers buried Pharos under a mile of sand, because fire would not take him. The wind has dug him out again. The seventh shard burns in his crown, and every day is hotter than the last."
-treasure_name = "Scepter of the Unburnt"
-treasure_type = &"staff"

@@ -7,6 +7,7 @@
 script = ExtResource("2_ehy3e")
 id = &"fen_crawler"
 display_name = "Fen Crawler"
+description = "Too many legs, and it knows how to use them."
 role = ExtResource("1_3hldv")
 order = 30
 shape = 3

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"greenhand"
+display_name = "Greenhand"
+text = "It asks the tree first. Most say yes."
+type = &"axe"
+region = &"thornwild"
+power = &"harvest"
+power_value = 45
+source = 3

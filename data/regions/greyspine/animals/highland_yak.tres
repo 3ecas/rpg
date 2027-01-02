@@ -7,6 +7,7 @@
 script = ExtResource("2_w70tg")
 id = &"highland_yak"
 display_name = "Highland Yak"
+description = "Warm, woolly and impossible to move."
 role = ExtResource("1_4mr5j")
 order = 20
 shape = 2

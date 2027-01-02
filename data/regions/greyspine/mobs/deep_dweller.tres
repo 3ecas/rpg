@@ -7,6 +7,7 @@
 script = ExtResource("2_x0unl")
 id = &"deep_dweller"
 display_name = "Deep Dweller"
+description = "It has never seen the sun and blames you for bringing some."
 role = ExtResource("1_3ntpj")
 order = 50
 shape = 1

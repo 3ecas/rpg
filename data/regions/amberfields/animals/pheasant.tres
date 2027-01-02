@@ -7,6 +7,7 @@
 script = ExtResource("2_fpyqy")
 id = &"pheasant"
 display_name = "Pheasant"
+description = "Too proud to fly until it is nearly too late."
 role = ExtResource("1_78rr6")
 order = 10
 shape = 1

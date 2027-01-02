@@ -17,6 +17,11 @@ const TOOL_NAMES := {Tool.NONE: "hands", Tool.AXE: "axe", Tool.PICKAXE: "pickaxe
 ## Level the player needs before wearing or using it.
 @export var level := 1
 @export_range(0, 4) var rarity := 0
+## A line about what it is made of or where it was.
+@export_multiline var lore := ""
+## The power of a legendary, and how strong it is. See data/powers/.
+@export var power: StringName
+@export var power_value := 0.0
 
 @export_group("Weapon")
 @export var damage := 0
@@ -54,6 +59,11 @@ const TOOL_NAMES := {Tool.NONE: "hands", Tool.AXE: "axe", Tool.PICKAXE: "pickaxe
 ## Chance to catch a creature that is almost beaten. Zero for other items.
 @export_range(0.0, 1.0, 0.01) var catch_power := 0.0
 @export var catch_level := 0
+
+
+## The item type and region it was made from. Empty for single items.
+var type: StringName
+var region: StringName
 
 
 func sell_price() -> int:
@@ -107,4 +117,6 @@ func tooltip() -> String:
 		lines.append(description)
 	if facts() != "":
 		lines.append_array(Array(facts().split("   ")))
+	if power != &"":
+		lines.append(GearPower.describe(power, power_value))
 	return "\n".join(lines)

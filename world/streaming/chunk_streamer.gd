@@ -47,6 +47,12 @@ func load_around(point: Vector2) -> void:
 	_unload_far(middle)
 
 
+## False in water and inside rock.
+func is_open_at(point: Vector2) -> bool:
+	var plan := ChunkPlan.new(_map, _cave, chunk_at(point))
+	return not Ground.is_solid(plan.ground_at(Vector2i((point / FlatTiles.SIZE).floor())))
+
+
 func _physics_process(delta: float) -> void:
 	ledger.now += delta
 	var middle := chunk_at(_player.global_position)

@@ -7,6 +7,7 @@
 script = ExtResource("1_oa5p4")
 id = &"armor"
 title = "Armorer"
+description = "Sells armor in three weights: plate to endure, leather to strike well, cloth for magic."
 color = Color(0.85, 0.5, 0.9, 1)
 is_shop = true
 action = ""

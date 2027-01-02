@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_4ivt2")
 id = &"meat"
+description = "Raw meat. Take it to a fire first."
 material = &"meat"
 shape = &"raw_meat"
 price = 0.14

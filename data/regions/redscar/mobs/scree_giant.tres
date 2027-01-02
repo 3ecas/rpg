@@ -7,6 +7,7 @@
 script = ExtResource("2_nxc0f")
 id = &"scree_giant"
 display_name = "Scree Giant"
+description = "A landslide with a grudge."
 role = ExtResource("1_th3aj")
 order = 50
 shape = 2

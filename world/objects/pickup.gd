@@ -2,6 +2,8 @@ class_name Pickup
 extends Trigger
 ## An item on the floor.
 
+signal taken
+
 var item: ItemData
 var count := 1
 ## Seconds until it disappears. Zero means never.
@@ -23,6 +25,7 @@ func touched(player: Player) -> void:
 	if left < count:
 		player.said.emit("Picked up %s." % item.display_name)
 	if left == 0:
+		taken.emit()
 		queue_free()
 	else:
 		count = left

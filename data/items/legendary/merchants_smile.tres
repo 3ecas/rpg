@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"merchants_smile"
+display_name = "Merchant's Smile"
+text = "He wore it for every deal he ever made, and the gravedigger still paid him."
+type = &"ring_warding"
+region = &"sunscour"
+power = &"greed"
+power_value = 50
+source = 3

@@ -7,6 +7,7 @@
 script = ExtResource("2_g507o")
 id = &"gorrak_the_scar"
 display_name = "Gorrak the Scar"
+description = "He was foreman of the deepest mine. The shard was in the last wall he ever broke, and it made him strong enough to break everything else."
 role = ExtResource("1_53y5c")
 shape = 2
 color = Color(0.6039216, 0.18431373, 0.13333334, 1)

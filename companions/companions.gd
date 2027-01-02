@@ -61,6 +61,18 @@ func add(enemy: Enemy) -> void:
 	changed.emit()
 
 
+## One from a saved game.
+func restore(kind: EnemyData, saved: Dictionary) -> void:
+	var companion := Companion.new(kind, saved.level, saved.elite)
+	companion.experience.points = saved.points
+	companion.experience.leveled_up.connect(_on_leveled_up.bind(companion))
+	companion.health = mini(saved.health, companion.max_health())
+	companion.rest_left = saved.rest
+	companion.is_chosen = saved.chosen
+	all.append(companion)
+	_update_bodies()
+
+
 ## Takes one along or leaves it behind. Returns false if there is no place.
 func choose(companion: Companion, along: bool, at := Vector2.INF) -> bool:
 	if along and not companion.is_chosen and chosen().size() >= places():

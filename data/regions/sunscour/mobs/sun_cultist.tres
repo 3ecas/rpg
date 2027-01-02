@@ -7,6 +7,7 @@
 script = ExtResource("2_4ihsw")
 id = &"sun_cultist"
 display_name = "Sun Cultist"
+description = "Stared at the sun until it spoke. It said burn."
 role = ExtResource("1_7rt33")
 order = 20
 shape = 5

@@ -7,6 +7,7 @@
 [sub_resource type="Resource" id="Resource_qvij3"]
 script = ExtResource("1_yaej7")
 title = "Ogre Shoulders"
+description = "Two round peaks. From far away they seem to shrug."
 land = 4
 place = Vector2(-0.01, 0.07)
 mob = &"hill_ogre"
@@ -14,6 +15,7 @@ mob = &"hill_ogre"
 [sub_resource type="Resource" id="Resource_pwsou"]
 script = ExtResource("1_yaej7")
 title = "Griffin Crown"
+description = "The highest nests in the world. What they drop, you may keep."
 land = 4
 place = Vector2(0.59999996, 0.24)
 mob = &"peak_griffin"
@@ -21,12 +23,14 @@ mob = &"peak_griffin"
 [sub_resource type="Resource" id="Resource_w3v63"]
 script = ExtResource("1_yaej7")
 title = "Trollbridge"
+description = "The bridge is free. Leaving it costs extra."
 place = Vector2(-0.14, 0.65999997)
 mob = &"ridge_troll"
 
 [sub_resource type="Resource" id="Resource_cpqwi"]
 script = ExtResource("1_yaej7")
 title = "Deep Gate"
+description = "A gate as tall as a tower, barred on this side."
 land = 4
 place = Vector2(-0.65, 0.04)
 mob = &"deep_dweller"
@@ -34,6 +38,7 @@ mob = &"deep_dweller"
 [sub_resource type="Resource" id="Resource_8fa72"]
 script = ExtResource("1_yaej7")
 title = "Runestone Vale"
+description = "The stones are warnings. Nobody can read them any more, so people carve their names on them."
 land = 2
 place = Vector2(-0.26999998, -0.55)
 mob = &"rune_keeper"
@@ -41,6 +46,7 @@ mob = &"rune_keeper"
 [sub_resource type="Resource" id="Resource_qtmux"]
 script = ExtResource("1_yaej7")
 title = "Impfall"
+description = "Loose stones and loud giggling."
 land = 4
 place = Vector2(0.42999998, -0.42999998)
 mob = &"stone_imp"
@@ -48,17 +54,20 @@ mob = &"stone_imp"
 [sub_resource type="Resource" id="Resource_r1dn8"]
 script = ExtResource("2_yaej7")
 title = "Stonehold"
+description = "The greatest of the holds. Put your ear to the floor and you can hear hammers that are not theirs."
 size = 2
 place = Vector2(0, 0.3)
 
 [sub_resource type="Resource" id="Resource_wrfib"]
 script = ExtResource("2_yaej7")
 title = "Eagle's Perch"
+description = "They breed message birds here and know everything a day early."
 place = Vector2(-0.42, -0.3)
 
 [sub_resource type="Resource" id="Resource_uqmwj"]
 script = ExtResource("2_yaej7")
 title = "Deepdelve"
+description = "The mine that is no longer worked. They did not run out of silver."
 size = 1
 place = Vector2(0.45, -0.2)
 
@@ -66,6 +75,7 @@ place = Vector2(0.45, -0.2)
 script = ExtResource("1_wtvwc")
 id = &"greyspine"
 display_name = "Greyspine Mountains"
+description = "The roof of the world. The holds were carved with their gates facing inward, and the people who live there do not like to be asked why."
 levels = Vector2i(38, 43)
 outposts = 4
 center = Vector2i(740, -470)
@@ -98,6 +108,18 @@ material_names = Dictionary[StringName, String]({
 &"stone": "Granite",
 &"wood": "Stonepine"
 })
+material_texts = Dictionary[StringName, String]({
+&"wood": "Its roots can split a mountain, and they are in no hurry.",
+&"stone": "The bones of the world.",
+&"metal": "It comes from so far down that it has never been warm.",
+&"gem": "The holds give one to each child, so they remember the sky.",
+&"herb": "It grows on the north side of everything.",
+&"fruit": "Pale, soft and better than it looks.",
+&"meat": "Cook it for a day. You have time, you are snowed in.",
+&"hide": "Smells of yak, sleeps like a feather bed.",
+&"cloth": "Waterproof, windproof, compliment proof.",
+&"essence": "It is heavier than it should be, and it is always cold."
+})
 material_colors = Dictionary[StringName, Color]({
 &"cloth": Color(0.8784314, 0.8627451, 0.8156863, 1),
 &"essence": Color(0.65882355, 0.72156864, 0.8156863, 1),
@@ -117,5 +139,3 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The King Below"
 story_text = "The holds were built to keep something in, not out. King Undermount dug too deep and found the eighth shard, and he has ruled the dark ever since. Hear the hammers? He is digging up. Meet him."
-treasure_name = "Undermount's Bulwark"
-treasure_type = &"shield"

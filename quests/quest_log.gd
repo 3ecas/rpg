@@ -4,6 +4,7 @@ extends RefCounted
 
 signal changed
 signal said(text: String)
+signal finished(quest: Quest)
 
 const MAX_ACTIVE := 20
 
@@ -80,6 +81,7 @@ func finish(quest: Quest) -> void:
 	said.emit("Quest complete: %s" % quest.title)
 	_player.gain_experience(quest.experience)
 	changed.emit()
+	finished.emit(quest)
 
 
 func _on_killed(data: EnemyData) -> void:

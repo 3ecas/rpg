@@ -7,6 +7,7 @@
 script = ExtResource("2_8w5da")
 id = &"captain_undertow"
 display_name = "Captain Undertow"
+description = "He swore to bring his ship home. The sea took the oath and the man, and gave only one of them back."
 role = ExtResource("1_8ji3g")
 shape = 1
 color = Color(0.18431373, 0.43137255, 0.61960787, 1)

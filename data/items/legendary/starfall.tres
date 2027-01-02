@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"starfall"
+display_name = "Starfall"
+text = "Every arrow is the last light of something far away."
+type = &"bow"
+region = &"shattered_crown"
+power = &"storm"
+power_value = 22
+source = 1
+creature = &"star_devourer"

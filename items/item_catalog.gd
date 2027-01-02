@@ -77,18 +77,24 @@ static func _build() -> void:
 		for each: ItemType in _types.values():
 			var item := each.build(region)
 			_all[item.id] = item
-		_build_unique(region)
+	for legendary: Legendary in Legendaries.all().values():
+		_build_legendary(legendary)
 
 
-static func _build_unique(region: RegionData) -> void:
-	var base: ItemData = _all.get(StringName("%s_%s" % [region.treasure_type, region.id]))
+static func _build_legendary(legendary: Legendary) -> void:
+	var base: ItemData = _all.get(StringName("%s_%s" % [legendary.type, legendary.region]))
 	if base == null:
 		return
 	var item := _rarer(base, Rarity.LEGENDARY)
 	_all.erase(item.id)
-	item.id = StringName("unique_%s" % region.id)
-	item.display_name = region.treasure_name
-	item.description = "Carried by %s." % region.boss.display_name
+	item.id = legendary.id
+	item.display_name = legendary.display_name
+	item.description = legendary.text
+	item.lore = ""
+	item.power = legendary.power
+	item.power_value = legendary.power_value
+	if legendary.color.a > 0.0:
+		item.color = legendary.color
 	_all[item.id] = item
 
 
@@ -96,6 +102,8 @@ static func _rarer(base: ItemData, rarity: int) -> ItemData:
 	if rarity < 1 or rarity >= Rarity.all().size():
 		return null
 	var item: ItemData = base.duplicate()
+	item.type = base.type
+	item.region = base.region
 	var kind := Rarity.of(rarity)
 	item.id = StringName("%s_%d" % [base.id, rarity])
 	item.rarity = rarity

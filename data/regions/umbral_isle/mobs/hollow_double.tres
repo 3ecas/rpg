@@ -7,6 +7,7 @@
 script = ExtResource("2_g262b")
 id = &"hollow_double"
 display_name = "Hollow Double"
+description = "It wears the face of someone you met this morning."
 role = ExtResource("1_c540x")
 order = 40
 shape = 1

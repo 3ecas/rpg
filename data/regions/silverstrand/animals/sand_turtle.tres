@@ -7,6 +7,7 @@
 script = ExtResource("2_yelkq")
 id = &"sand_turtle"
 display_name = "Sand Turtle"
+description = "Carries its own beach."
 role = ExtResource("1_esj1j")
 order = 10
 shape = 4

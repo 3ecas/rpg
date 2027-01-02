@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"unique_greenwake"
+display_name = "Briarhide Cleaver"
+text = "The thorns in its handle never stopped growing. Wear a glove."
+type = &"waraxe"
+region = &"greenwake"
+power = &"thorns"
+power_value = 20
+source = 0

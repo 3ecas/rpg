@@ -7,6 +7,7 @@
 script = ExtResource("2_yd6hf")
 id = &"ash_drake"
 display_name = "Ash Drake"
+description = "Small for a dragon. That is the only good news."
 role = ExtResource("1_v5m0i")
 order = 20
 shape = 3

@@ -7,6 +7,7 @@
 [sub_resource type="Resource" id="Resource_agjqp"]
 script = ExtResource("1_th2w2")
 title = "Blackwater Heart"
+description = "The deepest part of the fen. Ropes have been let down here, and none of them was long enough."
 land = 3
 place = Vector2(-0.01, 0.07)
 mob = &"bog_lurker"
@@ -14,6 +15,7 @@ mob = &"bog_lurker"
 [sub_resource type="Resource" id="Resource_ue8q0"]
 script = ExtResource("1_th2w2")
 title = "Leechpond"
+description = "Do not wash your feet here."
 land = 3
 place = Vector2(0.62, 0.19)
 mob = &"giant_leech"
@@ -21,6 +23,7 @@ mob = &"giant_leech"
 [sub_resource type="Resource" id="Resource_f3c1p"]
 script = ExtResource("1_th2w2")
 title = "Witchreed"
+description = "The reeds are tied into knots. Each knot is a promise that somebody broke."
 land = 1
 place = Vector2(-0.089999996, 0.66999996)
 mob = &"mire_witch"
@@ -28,6 +31,7 @@ mob = &"mire_witch"
 [sub_resource type="Resource" id="Resource_1jh7h"]
 script = ExtResource("1_th2w2")
 title = "Drowned Fields"
+description = "There was a village here until the water wanted it."
 land = 2
 place = Vector2(-0.65, 0.089999996)
 mob = &"drowned_husk"
@@ -35,6 +39,7 @@ mob = &"drowned_husk"
 [sub_resource type="Resource" id="Resource_t40s3"]
 script = ExtResource("1_th2w2")
 title = "Toadstool Bank"
+description = "Dry ground at last, and the toads know it."
 land = 1
 place = Vector2(-0.31, -0.52)
 mob = &"toxic_slime"
@@ -42,30 +47,35 @@ mob = &"toxic_slime"
 [sub_resource type="Resource" id="Resource_kr7xv"]
 script = ExtResource("1_th2w2")
 title = "Crawler Rise"
+description = "A hill made of shed skins."
 place = Vector2(0.39, -0.45999998)
 mob = &"fen_crawler"
 
 [sub_resource type="Resource" id="Resource_k1fec"]
 script = ExtResource("2_th2w2")
 title = "Fenwatch"
+description = "A town on a thousand stilts, and every year they add a few hands of height."
 size = 1
 place = Vector2(-0.2, -0.3)
 
 [sub_resource type="Resource" id="Resource_mqxms"]
 script = ExtResource("2_th2w2")
 title = "Stiltmarsh"
+description = "The houses here can walk, a little, when everybody pushes."
 place = Vector2(0.4, 0.25)
 has_harbor = true
 
 [sub_resource type="Resource" id="Resource_kjs7v"]
 script = ExtResource("2_th2w2")
 title = "Lanternreed"
+description = "They hang out green lanterns, because the other lights in the fen are white."
 place = Vector2(-0.35, 0.45)
 
 [resource]
 script = ExtResource("1_46mtt")
 id = &"mirefen"
 display_name = "Mirefen"
+description = "Black water, white fog and houses on stilts. Both armies claim the fen, and the fen keeps what it takes from both."
 levels = Vector2i(16, 21)
 outposts = 4
 center = Vector2i(950, 560)
@@ -97,6 +107,18 @@ material_names = Dictionary[StringName, String]({
 &"stone": "Peatstone",
 &"wood": "Bogwillow"
 })
+material_texts = Dictionary[StringName, String]({
+&"wood": "It grows in black water and floats like cork.",
+&"stone": "It burns, slowly, with a smell nobody forgets.",
+&"metal": "The fen made it dark. It rings lower than other tin.",
+&"gem": "Turn it and the fog inside moves.",
+&"herb": "Ugly, bitter, and it has saved more lives than the army doctors.",
+&"fruit": "It tastes of mud until you boil it three times.",
+&"meat": "Do not ask. It is good.",
+&"hide": "Nothing sticks to it, least of all your hands.",
+&"cloth": "Woven from reeds, so it sighs when you walk.",
+&"essence": "It bubbles when somebody lies. Mostly it bubbles."
+})
 material_colors = Dictionary[StringName, Color]({
 &"cloth": Color(0.6392157, 0.64705884, 0.41568628, 1),
 &"essence": Color(0.5411765, 0.79607844, 0.22745098, 1),
@@ -116,5 +138,3 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "Mother of the Mire"
 story_text = "The fen used to dry out every summer. Now it climbs our stilts. Something under the black water is calling it higher. The witches call her Mother Murk, and she sings to the fourth shard. Silence her."
-treasure_name = "Murkmother's Crook"
-treasure_type = &"staff"

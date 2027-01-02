@@ -7,6 +7,7 @@
 script = ExtResource("2_iqs81")
 id = &"coral_golem"
 display_name = "Coral Golem"
+description = "The reef grew legs the year the lagoon went quiet."
 role = ExtResource("1_0is7o")
 order = 50
 shape = 4

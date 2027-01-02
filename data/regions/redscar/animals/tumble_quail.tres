@@ -7,6 +7,7 @@
 script = ExtResource("2_cvmx4")
 id = &"tumble_quail"
 display_name = "Tumble Quail"
+description = "Runs everywhere, as if it had forgotten something."
 role = ExtResource("1_3x18l")
 order = 20
 color = Color(0.65882355, 0.47843137, 0.3529412, 1)

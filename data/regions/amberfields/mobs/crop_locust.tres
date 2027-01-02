@@ -7,6 +7,7 @@
 script = ExtResource("2_74hes")
 id = &"crop_locust"
 display_name = "Crop Locust"
+description = "A single one is a pest. Nobody has ever seen a single one."
 role = ExtResource("1_fdhyj")
 order = 20
 shape = 3

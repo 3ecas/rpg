@@ -7,6 +7,7 @@
 script = ExtResource("2_b4f61")
 id = &"dust_hound"
 display_name = "Dust Hound"
+description = "Runs in the wake of the harvest carts and drags down the last one."
 role = ExtResource("1_vae5w")
 order = 40
 shape = 3

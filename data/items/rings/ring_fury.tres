@@ -8,6 +8,7 @@ slot = 8
 might = 4.0
 critical = 3.0
 id = &"ring_fury"
+description = "Whoever wears it hits harder, and apologizes less."
 name_ending = "Ring of Fury"
 material = &"gem"
 shape = &"ring"

@@ -7,6 +7,7 @@
 script = ExtResource("2_n6f3a")
 id = &"rune_keeper"
 display_name = "Rune Keeper"
+description = "Reads the stones aloud. The stones were written to stay unread."
 role = ExtResource("1_8xnr4")
 order = 40
 shape = 5

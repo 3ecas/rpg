@@ -7,6 +7,7 @@
 script = ExtResource("2_28coh")
 id = &"pharos_the_unburnt"
 display_name = "Pharos the Unburnt"
+description = "Fire would not take him, so they gave him to the sand. He had a thousand years to think about it, and he is still warm."
 role = ExtResource("1_xlrjw")
 shape = 5
 color = Color(1, 0.70980394, 0.16470589, 1)

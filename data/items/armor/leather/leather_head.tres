@@ -9,6 +9,7 @@ slot = 3
 weight = ExtResource("2_jmfoh")
 share = 0.18
 id = &"leather_head"
+description = "A close cap that keeps your hair out of your eyes and arrows out of your hair."
 name_ending = "Hood"
 material = &"hide"
 shape = &"cap"

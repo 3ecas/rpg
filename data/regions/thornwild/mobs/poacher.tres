@@ -7,6 +7,7 @@
 script = ExtResource("2_8m8my")
 id = &"poacher"
 display_name = "Poacher"
+description = "Came for the deer and stayed for the travelers."
 role = ExtResource("1_ophif")
 order = 50
 shape = 1

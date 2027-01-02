@@ -6,6 +6,7 @@
 script = ExtResource("1_6c3mg")
 move_speed = 9.0
 id = &"talisman_swiftness"
+description = "A feather that will not stay still."
 name_ending = "Talisman of Swiftness"
 material = &"gem"
 shape = &"talisman"

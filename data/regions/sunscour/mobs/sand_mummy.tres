@@ -7,6 +7,7 @@
 script = ExtResource("2_hg3q4")
 id = &"sand_mummy"
 display_name = "Sand Mummy"
+description = "Buried with honors, woken without any."
 role = ExtResource("1_42n52")
 order = 40
 shape = 1

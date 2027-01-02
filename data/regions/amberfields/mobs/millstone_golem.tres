@@ -7,6 +7,7 @@
 script = ExtResource("2_om757")
 id = &"millstone_golem"
 display_name = "Millstone Golem"
+description = "A mill that kept turning after the miller died, and then stood up."
 role = ExtResource("1_gwhpx")
 order = 50
 shape = 2

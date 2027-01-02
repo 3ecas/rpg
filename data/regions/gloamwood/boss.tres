@@ -7,6 +7,7 @@
 script = ExtResource("2_ncw0m")
 id = &"the_pale_countess"
 display_name = "The Pale Countess"
+description = "Her balls never end and her guests never leave. She wears the ninth shard at her throat, and it keeps her twenty five forever."
 role = ExtResource("1_ogfx0")
 shape = 5
 color = Color(0.8784314, 0.78431374, 0.9411765, 1)

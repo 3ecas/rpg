@@ -4,12 +4,19 @@ extends CanvasLayer
 ## Runs while the game is paused, because every window pauses the game.
 
 signal respawn_requested
+signal save_requested
+signal title_requested
+signal new_game_requested(slot: int, hero_name: String)
+signal load_requested(slot: int)
 
 var panel: CharacterPanel
 var quest_panel: QuestPanel
 var map_screen: MapScreen
 ## The open shop, crafting or quest giver window, or null.
 var window: StationWindow
+var menu: PauseMenu
+## Covers everything: the title, or a told part of the story. Null while playing.
+var cover: Control
 
 var _player: Player
 var _action_bar: ActionBar
@@ -25,6 +32,8 @@ var _screens: Dictionary[StringName, Control] = {}
 
 func setup(player: Player, world: World) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# The cards bring their own frame.
+	ThemeDB.get_default_theme().set_stylebox("panel", "TooltipPanel", StyleBoxEmpty.new())
 	_player = player
 	var health_bar := HealthBar.new()
 	var coin_label := CoinLabel.new()
@@ -40,13 +49,14 @@ func setup(player: Player, world: World) -> void:
 	panel = CharacterPanel.new()
 	quest_panel = QuestPanel.new()
 	map_screen = MapScreen.new()
+	menu = PauseMenu.new()
 	_action_bar = ActionBar.new()
 	_fade = ScreenFade.new()
-	_screens = {&"toggle_panel": panel, &"toggle_quests": quest_panel, &"toggle_map": map_screen}
+	_screens = {&"toggle_panel": panel, &"toggle_quests": quest_panel, &"toggle_map": map_screen, &"ui_cancel": menu}
 	for screen: Control in _screens.values():
 		screen.visible = false
 	for part: Control in [glow, companion_bars, war_bar, health_bar, coin_label, prompt, experience_bar, tracker, _hint, _announcement, _message,
-			_action_bar, panel, quest_panel, map_screen, _fade]:
+			_action_bar, panel, quest_panel, map_screen, menu, _fade]:
 		add_child(part)
 
 	glow.setup(player)
@@ -61,6 +71,13 @@ func setup(player: Player, world: World) -> void:
 	quest_panel.setup(player)
 	quest_panel.close_pressed.connect(close_screens)
 	map_screen.setup(player, world.map, world.painter, world.discovered, world.war)
+	menu.setup(player)
+	menu.resume_pressed.connect(close_screens)
+	menu.save_pressed.connect(func() -> void:
+		save_requested.emit()
+		close_screens()
+		say("Game saved."))
+	menu.title_pressed.connect(title_requested.emit)
 	_hint.setup(player.state, panel)
 	_message.setup()
 	_announcement.setup()
@@ -68,12 +85,55 @@ func setup(player: Player, world: World) -> void:
 	_fade.setup()
 
 	player.said.connect(say)
-	say("You wake up on a cold stone floor.")
-	_fade.fade_to(0.0, Player.WAKE_TIME)
+
+
+func show_title() -> void:
+	var title := TitleScreen.new()
+	_cover_with(title)
+	title.setup()
+	title.load_pressed.connect(load_requested.emit)
+	title.new_game_pressed.connect(func(slot: int, hero_name: String) -> void:
+		_player.hero_name = hero_name
+		var book := StoryBook.get_book()
+		tell(book.prologue_title, book.prologue, "Wake up", new_game_requested.emit.bind(slot, hero_name)))
+
+
+## Tells a part of the story, then calls what comes after it.
+func tell(title: String, pages: Array[String], last_button: String, after := Callable()) -> void:
+	close_screens()
+	var screen := PagesScreen.new()
+	_cover_with(screen)
+	screen.setup(title, StoryBook.fill(pages, _player), last_button)
+	screen.finished.connect(func() -> void:
+		_uncover()
+		if after.is_valid():
+			after.call())
+
+
+## From the title into the world.
+func start_play(is_new: bool) -> void:
+	_uncover()
+	if is_new:
+		say("You wake up on a cold stone floor.")
+	_fade.fade_to(0.0, Player.WAKE_TIME if is_new else 0.6)
+
+
+func _cover_with(screen: Control) -> void:
+	_uncover()
+	cover = screen
+	add_child(screen)
+	get_tree().paused = true
+
+
+func _uncover() -> void:
+	if cover != null:
+		cover.queue_free()
+		cover = null
+	get_tree().paused = false
 
 
 func _input(event: InputEvent) -> void:
-	if _dead or _choosing:
+	if _dead or _choosing or cover != null:
 		return
 	if window != null:
 		for action in ["interact", "ui_cancel", "toggle_panel"]:
@@ -94,6 +154,9 @@ func _input(event: InputEvent) -> void:
 		close_screens()
 		return
 	for action in _screens:
+		# Esc first of all stops gathering.
+		if action == &"ui_cancel" and _player.gathering.is_active():
+			continue
 		if event.is_action_pressed(action):
 			get_viewport().set_input_as_handled()
 			_show_screen(_screens[action] if _screens[action] != open else null)

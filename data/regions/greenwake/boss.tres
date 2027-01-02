@@ -7,6 +7,7 @@
 script = ExtResource("2_8cgme")
 id = &"old_briarhide"
 display_name = "Old Briarhide"
+description = "A bear the size of a barn, grown through with thorns since the first shard sank into its back. It has not slept in a hundred years."
 role = ExtResource("1_5xe46")
 shape = 4
 color = Color(0.30588236, 0.47843137, 0.20784314, 1)

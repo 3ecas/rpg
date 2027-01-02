@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"unique_sunscour"
+display_name = "Scepter of the Unburnt"
+text = "They threw it into the fire with him, and the fire gave it back."
+type = &"staff"
+region = &"sunscour"
+power = &"ember"
+power_value = 40
+source = 0

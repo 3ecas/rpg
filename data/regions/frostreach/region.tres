@@ -7,6 +7,7 @@
 [sub_resource type="Resource" id="Resource_tdue5"]
 script = ExtResource("1_cejco")
 title = "White Silence"
+description = "Snow without a track, as far as you can see."
 land = 2
 place = Vector2(0.03, 0.06)
 mob = &"snow_wolf"
@@ -14,6 +15,7 @@ mob = &"snow_wolf"
 [sub_resource type="Resource" id="Resource_e1ue6"]
 script = ExtResource("1_cejco")
 title = "Giant's Table"
+description = "A flat block of ice with crumbs as large as a cart."
 land = 4
 place = Vector2(0.64, -0.12)
 mob = &"frost_giant"
@@ -21,6 +23,7 @@ mob = &"frost_giant"
 [sub_resource type="Resource" id="Resource_mx8en"]
 script = ExtResource("1_cejco")
 title = "Wraithlake"
+description = "The ice is clear enough to see who fell through."
 land = 3
 place = Vector2(0.22999999, 0.63)
 mob = &"ice_wraith"
@@ -28,6 +31,7 @@ mob = &"ice_wraith"
 [sub_resource type="Resource" id="Resource_h0i6t"]
 script = ExtResource("1_cejco")
 title = "Rimewood"
+description = "The trees ring when the wind hits them."
 land = 1
 place = Vector2(-0.53, 0.38)
 mob = &"rime_raider"
@@ -35,12 +39,14 @@ mob = &"rime_raider"
 [sub_resource type="Resource" id="Resource_qr6uj"]
 script = ExtResource("1_cejco")
 title = "Mitefrost"
+description = "The snow itches."
 place = Vector2(-0.52, -0.32)
 mob = &"ice_mite"
 
 [sub_resource type="Resource" id="Resource_f4frb"]
 script = ExtResource("1_cejco")
 title = "Field of the Frozen"
+description = "Ten thousand soldiers lie here. On some nights it is fewer."
 land = 5
 place = Vector2(0.13, -0.59)
 mob = &"frozen_dead"
@@ -48,17 +54,20 @@ mob = &"frozen_dead"
 [sub_resource type="Resource" id="Resource_xxdrl"]
 script = ExtResource("2_cejco")
 title = "Winterhall"
+description = "The last great hall of the north. Its fire was lit when the star fell, and somebody is always awake to feed it."
 size = 2
 place = Vector2(0.05, 0.3)
 
 [sub_resource type="Resource" id="Resource_jone8"]
 script = ExtResource("2_cejco")
 title = "Icefang Camp"
+description = "Hunters live here, behind a fence of mammoth teeth."
 place = Vector2(-0.5, -0.05)
 
 [sub_resource type="Resource" id="Resource_p3yhu"]
 script = ExtResource("2_cejco")
 title = "Aurora Point"
+description = "The best light in the sky, and the coldest floor under it."
 place = Vector2(0.5, -0.25)
 has_harbor = true
 
@@ -66,6 +75,7 @@ has_harbor = true
 script = ExtResource("1_fcrxu")
 id = &"frostreach"
 display_name = "Frostreach"
+description = "The end of the north, where the night lasts for months. The people count their winters by who is still there when it ends."
 levels = Vector2i(48, 53)
 faction = &"light"
 center = Vector2i(480, -1010)
@@ -98,6 +108,18 @@ material_names = Dictionary[StringName, String]({
 &"stone": "Glacierstone",
 &"wood": "Frostfir"
 })
+material_texts = Dictionary[StringName, String]({
+&"wood": "It burns blue and lasts the whole night.",
+&"stone": "It has never melted, and it has been asked to.",
+&"metal": "It stays white with frost, even in the forge.",
+&"gem": "Hard, clear and older than winter.",
+&"herb": "It stings, and then your fever is gone.",
+&"fruit": "The first color after five months of white.",
+&"meat": "One of them feeds a camp until spring.",
+&"hide": "In the north this is money.",
+&"cloth": "Twelve layers, no buttons.",
+&"essence": "Your breath, if it had stayed."
+})
 material_colors = Dictionary[StringName, Color]({
 &"cloth": Color(0.93333334, 0.9490196, 1, 1),
 &"essence": Color(0.6039216, 0.9098039, 1, 1),
@@ -117,5 +139,3 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The Longest Night"
 story_text = "The sun rose late today. Tomorrow it may not rise. Hrimgar was born from the tenth shard, in a winter that never ended, and he wants that winter for everyone. Our fires will hold for a while. Hurry."
-treasure_name = "Winterborn Greatblade"
-treasure_type = &"greatsword"

@@ -7,6 +7,7 @@
 script = ExtResource("2_noobt")
 id = &"lava_slime"
 display_name = "Lava Slime"
+description = "The floor is warm. Then the floor turns around."
 role = ExtResource("1_b2ss1")
 color = Color(1, 0.47843137, 0.16470589, 1)
 loot = Array[StringName]([&"essence"])

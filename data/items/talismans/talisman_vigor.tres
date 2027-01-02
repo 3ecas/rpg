@@ -6,6 +6,7 @@
 script = ExtResource("1_vfma0")
 health = 22.0
 id = &"talisman_vigor"
+description = "It beats slowly, like a second heart."
 name_ending = "Talisman of Vigor"
 material = &"gem"
 shape = &"talisman"

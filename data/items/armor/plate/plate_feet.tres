@@ -9,6 +9,7 @@ slot = 6
 weight = ExtResource("2_3h8sd")
 share = 0.16
 id = &"plate_feet"
+description = "Everybody hears you coming. That is part of the idea."
 name_ending = "Sabatons"
 material = &"metal"
 shape = &"boots"

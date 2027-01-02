@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"drakescale_grips"
+display_name = "Drakescale Grips"
+text = "Large things made them, and large things fear them."
+type = &"plate_hands"
+region = &"cinderfell"
+power = &"giantslayer"
+power_value = 18
+source = 1
+creature = &"ash_drake"

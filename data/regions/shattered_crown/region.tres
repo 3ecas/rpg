@@ -7,6 +7,7 @@
 [sub_resource type="Resource" id="Resource_5esaj"]
 script = ExtResource("1_1anbb")
 title = "The Crater"
+description = "This is where it fell. This is where she is waiting."
 land = 5
 place = Vector2(0.04, 0.06)
 mob = &"void_walker"
@@ -14,6 +15,7 @@ mob = &"void_walker"
 [sub_resource type="Resource" id="Resource_k08sk"]
 script = ExtResource("1_1anbb")
 title = "Starless Wood"
+description = "There is a sky above the trees. It is empty."
 land = 1
 place = Vector2(0.59999996, -0.25)
 mob = &"shard_beast"
@@ -21,6 +23,7 @@ mob = &"shard_beast"
 [sub_resource type="Resource" id="Resource_1xcon"]
 script = ExtResource("1_1anbb")
 title = "Riftwater"
+description = "The river flows out of a crack in the air."
 land = 3
 place = Vector2(0.35999998, 0.57)
 mob = &"riftling"
@@ -28,12 +31,14 @@ mob = &"riftling"
 [sub_resource type="Resource" id="Resource_4kua3"]
 script = ExtResource("1_1anbb")
 title = "Hall of Champions"
+description = "Everybody who came this far has a statue here. Some of them move."
 place = Vector2(-0.44, 0.48)
 mob = &"fallen_champion"
 
 [sub_resource type="Resource" id="Resource_mnpkh"]
 script = ExtResource("1_1anbb")
 title = "Devourer's Ridge"
+description = "It gets darker from the top down."
 land = 4
 place = Vector2(-0.57, -0.19999999)
 mob = &"star_devourer"
@@ -41,6 +46,7 @@ mob = &"star_devourer"
 [sub_resource type="Resource" id="Resource_s7gsx"]
 script = ExtResource("1_1anbb")
 title = "Crownfall"
+description = "A piece of the old palace, still falling, very slowly."
 land = 2
 place = Vector2(0, -0.61)
 mob = &"crown_zealot"
@@ -48,12 +54,14 @@ mob = &"crown_zealot"
 [sub_resource type="Resource" id="Resource_wrkwa"]
 script = ExtResource("2_1anbb")
 title = "Starfall Bastion"
+description = "The last walls before the crater. Both armies man them together, and neither side talks about it."
 size = 2
 place = Vector2(-0.4, 0.25)
 
 [sub_resource type="Resource" id="Resource_p1is5"]
 script = ExtResource("2_1anbb")
 title = "Edge of Silence"
+description = "The last inn in the world. The first drink is free, because few people come back for a second."
 place = Vector2(0.1, 0.55)
 has_harbor = true
 
@@ -61,6 +69,7 @@ has_harbor = true
 script = ExtResource("1_t5cfc")
 id = &"shattered_crown"
 display_name = "The Shattered Crown"
+description = "The place where the star came down. Stones float, the stars are missing, and every sound arrives a moment too late."
 levels = Vector2i(58, 60)
 faction = &"dark"
 outposts = 3
@@ -94,6 +103,18 @@ material_names = Dictionary[StringName, String]({
 &"stone": "Voidstone",
 &"wood": "Starwood"
 })
+material_texts = Dictionary[StringName, String]({
+&"wood": "These trees have never seen the sun, and do not miss it.",
+&"stone": "Let go of it and it takes a moment to decide.",
+&"metal": "Steel that fell from the sky. It rings with a note that nobody can sing.",
+&"gem": "There is a tiny cage inside, if you look closely.",
+&"herb": "A flower shaped like a hole.",
+&"fruit": "It tastes like a place you have never been.",
+&"meat": "It cooks itself when you look away.",
+&"hide": "There are stars on the inside.",
+&"cloth": "Woven from almost nothing by people with a lot of patience.",
+&"essence": "It is quiet in the bottle, and then it says your name."
+})
 material_colors = Dictionary[StringName, Color]({
 &"cloth": Color(0.9098039, 0.8627451, 1, 1),
 &"essence": Color(0.8156863, 0.41568628, 1, 1),
@@ -113,5 +134,3 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The Hollow Star"
 story_text = "It was never a star. It was a cage. Nyxara fell inside it, and every shard you carry was a bar of her prison. That is why she let you gather them. She is waiting at the crater, and this time nothing will hold her but you."
-treasure_name = "Crown of the Hollow Star"
-treasure_type = &"plate_head"

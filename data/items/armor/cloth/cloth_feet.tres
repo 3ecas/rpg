@@ -9,6 +9,7 @@ slot = 6
 weight = ExtResource("2_44lsy")
 share = 0.16
 id = &"cloth_feet"
+description = "Soft shoes that remember where you wanted to go."
 name_ending = "Slippers"
 material = &"cloth"
 shape = &"boots"

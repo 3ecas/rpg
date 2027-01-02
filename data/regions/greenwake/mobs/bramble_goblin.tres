@@ -7,6 +7,7 @@
 script = ExtResource("2_j7d0t")
 id = &"bramble_goblin"
 display_name = "Bramble Goblin"
+description = "Steals anything shiny, then throws it back at you when you chase it."
 role = ExtResource("1_epthn")
 order = 50
 shape = 1

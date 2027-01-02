@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"songpearl"
+display_name = "Songpearl"
+text = "There is half a song inside. The other half is in you, apparently."
+type = &"talisman_precision"
+region = &"silverstrand"
+power = &"echo"
+power_value = 10
+source = 1
+creature = &"siren_acolyte"

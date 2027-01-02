@@ -7,6 +7,7 @@
 [sub_resource type="Resource" id="Resource_8dn71"]
 script = ExtResource("1_65xny")
 title = "King's Acres"
+description = "Fields that feed the crown, for as long as there is still a crown."
 land = 2
 place = Vector2(0.04, 0.06)
 mob = &"crop_locust"
@@ -14,6 +15,7 @@ mob = &"crop_locust"
 [sub_resource type="Resource" id="Resource_nbv75"]
 script = ExtResource("1_65xny")
 title = "Millstone Heights"
+description = "A row of old mills on a hill. Not all of them have stayed where they were built."
 land = 4
 place = Vector2(0.62, -0.22)
 mob = &"millstone_golem"
@@ -21,12 +23,14 @@ mob = &"millstone_golem"
 [sub_resource type="Resource" id="Resource_ixfc4"]
 script = ExtResource("1_65xny")
 title = "Gnollgrass"
+description = "The grass is cut in circles, and nobody has ever seen who cuts it."
 place = Vector2(0.32, 0.59)
 mob = &"field_gnoll"
 
 [sub_resource type="Resource" id="Resource_q1dt6"]
 script = ExtResource("1_65xny")
 title = "Strawman's Rest"
+description = "Hundreds of scarecrows. Count them on your way in, and again on your way out."
 land = 5
 place = Vector2(-0.47, 0.45999998)
 mob = &"straw_fiend"
@@ -34,6 +38,7 @@ mob = &"straw_fiend"
 [sub_resource type="Resource" id="Resource_13doe"]
 script = ExtResource("1_65xny")
 title = "Robber's Copse"
+description = "The only trees for miles, so this is where everybody rests. The robbers know that."
 land = 1
 place = Vector2(-0.56, -0.22999999)
 mob = &"highway_robber"
@@ -41,6 +46,7 @@ mob = &"highway_robber"
 [sub_resource type="Resource" id="Resource_2ei8t"]
 script = ExtResource("1_65xny")
 title = "Dusthound Run"
+description = "A dry river of dust where the hounds race the wind."
 land = 5
 place = Vector2(0.04, -0.61)
 mob = &"dust_hound"
@@ -48,17 +54,20 @@ mob = &"dust_hound"
 [sub_resource type="Resource" id="Resource_s40jx"]
 script = ExtResource("2_65xny")
 title = "Highcourt"
+description = "The golden city, where the council of the Light meets and the bread is free on feast days."
 size = 2
 place = Vector2(0.02, -0.12)
 
 [sub_resource type="Resource" id="Resource_xsjs5"]
 script = ExtResource("2_65xny")
 title = "Thistledown"
+description = "A farming village that has started to lock its barns."
 place = Vector2(-0.5, 0.3)
 
 [sub_resource type="Resource" id="Resource_jlgh7"]
 script = ExtResource("2_65xny")
 title = "Millwater"
+description = "The last mill that still turns the right way."
 size = 1
 place = Vector2(0.5, 0.42)
 
@@ -66,6 +75,7 @@ place = Vector2(0.5, 0.42)
 script = ExtResource("1_e6eru")
 id = &"amberfields"
 display_name = "Amberfields"
+description = "The bread of the west grows here. The wheat stands taller than a rider, and for some years now something has been walking through it at night."
 levels = Vector2i(6, 11)
 faction = &"light"
 center = Vector2i(720, 130)
@@ -97,6 +107,18 @@ material_names = Dictionary[StringName, String]({
 &"stone": "Sandstone",
 &"wood": "Goldleaf Birch"
 })
+material_texts = Dictionary[StringName, String]({
+&"wood": "Its leaves are worth nothing, whatever the peddler tells you.",
+&"stone": "Easy to cut, and warm to the touch long after sunset.",
+&"metal": "Nobody writes songs about tin, but every kettle needs it.",
+&"gem": "There is a fly in this one. It looks surprised.",
+&"herb": "It turns to face the sun, even in your bag.",
+&"fruit": "One grain of it feeds a mouse for a week.",
+&"meat": "A whole village cooks it, and a whole village eats it.",
+&"hide": "The color of a field in August.",
+&"cloth": "Cool in summer, and it gets softer every year.",
+&"essence": "The last light of a good harvest, caught in time."
+})
 material_colors = Dictionary[StringName, Color]({
 &"cloth": Color(0.91764706, 0.8784314, 0.76862746, 1),
 &"essence": Color(1, 0.7764706, 0.3529412, 1),
@@ -116,5 +138,3 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The Hollow Harvest"
 story_text = "Half the crown's grain has turned to dust in the fields. The farmers speak of a reeve who died years ago and still walks his rounds. He carries a shard where his heart was. Take it from him."
-treasure_name = "Reeve's Last Harvest"
-treasure_type = &"greatsword"

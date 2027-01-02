@@ -7,6 +7,7 @@
 script = ExtResource("2_n8jxg")
 id = &"highway_robber"
 display_name = "Highway Robber"
+description = "Will take your coins, your boots and the time of day."
 role = ExtResource("1_fub57")
 order = 30
 shape = 1

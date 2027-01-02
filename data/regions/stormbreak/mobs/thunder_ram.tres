@@ -7,6 +7,7 @@
 script = ExtResource("2_h4poa")
 id = &"thunder_ram"
 display_name = "Thunder Ram"
+description = "When two of them fight, people count the seconds after."
 role = ExtResource("1_7m4k4")
 order = 60
 shape = 2

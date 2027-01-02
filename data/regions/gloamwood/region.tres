@@ -7,6 +7,7 @@
 [sub_resource type="Resource" id="Resource_knuye"]
 script = ExtResource("1_g7dro")
 title = "The Hush"
+description = "No birds, no wind. Even your steps sound far away."
 land = 1
 place = Vector2(0.01, 0.07)
 mob = &"restless_ghost"
@@ -14,6 +15,7 @@ mob = &"restless_ghost"
 [sub_resource type="Resource" id="Resource_2m52d"]
 script = ExtResource("1_g7dro")
 title = "Bonefield"
+description = "A battle nobody won, and it is not quite over."
 land = 5
 place = Vector2(0.65, 0.03)
 mob = &"bone_knight"
@@ -21,6 +23,7 @@ mob = &"bone_knight"
 [sub_resource type="Resource" id="Resource_mesuk"]
 script = ExtResource("1_g7dro")
 title = "Coven Clearing"
+description = "Three kettles, three stools and a fire that never goes out."
 land = 2
 place = Vector2(0.08, 0.66999996)
 mob = &"coven_witch"
@@ -28,12 +31,14 @@ mob = &"coven_witch"
 [sub_resource type="Resource" id="Resource_ayeln"]
 script = ExtResource("1_g7dro")
 title = "Ghoul's Supper"
+description = "The graves here are deep for a reason, and not deep enough."
 place = Vector2(-0.59999996, 0.24)
 mob = &"grave_ghoul"
 
 [sub_resource type="Resource" id="Resource_1ppwa"]
 script = ExtResource("1_g7dro")
 title = "Batwing Thicket"
+description = "The leaves are bats."
 land = 1
 place = Vector2(-0.42999998, -0.42999998)
 mob = &"gloam_bat"
@@ -41,6 +46,7 @@ mob = &"gloam_bat"
 [sub_resource type="Resource" id="Resource_ppmrb"]
 script = ExtResource("1_g7dro")
 title = "Hound's Moor"
+description = "Somebody whistles here at night. Something comes running."
 land = 3
 place = Vector2(0.26999998, -0.55)
 mob = &"night_hound"
@@ -48,23 +54,27 @@ mob = &"night_hound"
 [sub_resource type="Resource" id="Resource_rmtdm"]
 script = ExtResource("2_g7dro")
 title = "Duskmoor"
+description = "The city of candles. Its people dress for a funeral every day, and throw very good parties."
 size = 1
 place = Vector2(-0.25, 0.2)
 
 [sub_resource type="Resource" id="Resource_qy20q"]
 script = ExtResource("2_g7dro")
 title = "Candlewick"
+description = "They make the candles for the whole forest. Nobody here sleeps in the dark."
 place = Vector2(0.4, 0.35)
 
 [sub_resource type="Resource" id="Resource_2t1sv"]
 script = ExtResource("2_g7dro")
 title = "Gravesend"
+description = "The last village on the road. The houses are small and the graves are large."
 place = Vector2(0.15, -0.5)
 
 [resource]
 script = ExtResource("1_rpu1h")
 id = &"gloamwood"
 display_name = "Gloamwood"
+description = "A forest where it is always evening. The people light candles for the living as well as the dead, in case they cannot tell the difference."
 levels = Vector2i(43, 48)
 faction = &"dark"
 center = Vector2i(1310, -330)
@@ -95,6 +105,18 @@ material_names = Dictionary[StringName, String]({
 &"stone": "Gravestone Slate",
 &"wood": "Hollowbark"
 })
+material_texts = Dictionary[StringName, String]({
+&"wood": "Hollow all the way, and something used to live in it.",
+&"stone": "Half the houses here are roofed with old names.",
+&"metal": "It drinks the light of the candle you hold it to.",
+&"gem": "Held against the forehead, it keeps bad dreams out. Or in.",
+&"herb": "It closes when you look at it.",
+&"fruit": "It weighs nothing at all, and it tastes of cinnamon.",
+&"meat": "Tough, dark, and it is bad luck to waste any.",
+&"hide": "You lose sight of it when you put it down.",
+&"cloth": "Made for the dead, and worn by everybody.",
+&"essence": "A sigh in a bottle."
+})
 material_colors = Dictionary[StringName, Color]({
 &"cloth": Color(0.70980394, 0.6901961, 0.8, 1),
 &"essence": Color(0.6039216, 0.41568628, 0.9411765, 1),
@@ -114,4 +136,3 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "A Ball at Midnight"
 story_text = "Invitations came to every house in Duskmoor, sealed in silver. Nobody who went has come back, but we see them dancing in the windows. The Pale Countess wears the ninth shard at her throat. Go as the guest she did not invite."
-treasure_name = "Countess's Kiss"

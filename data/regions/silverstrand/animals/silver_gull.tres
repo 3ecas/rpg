@@ -7,6 +7,7 @@
 script = ExtResource("2_gsi7f")
 id = &"silver_gull"
 display_name = "Silver Gull"
+description = "Has stolen more dinners than any bandit on the coast."
 role = ExtResource("1_36tkj")
 shape = 1
 color = Color(0.9411765, 0.9411765, 0.9411765, 1)

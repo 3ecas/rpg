@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"first_light"
+display_name = "First Light"
+text = "The blade that closed the star. In your hand it remembers what it is for."
+type = &"sword"
+region = &"shattered_crown"
+power = &"lifesteal"
+power_value = 12
+source = 2

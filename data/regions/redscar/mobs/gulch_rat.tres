@@ -7,6 +7,7 @@
 script = ExtResource("2_bhnfs")
 id = &"gulch_rat"
 display_name = "Gulch Rat"
+description = "Ate the miners' bread, then the miners' boots, then got ambitious."
 role = ExtResource("1_tsadr")
 order = 40
 color = Color(0.5411765, 0.41568628, 0.3529412, 1)

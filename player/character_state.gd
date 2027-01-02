@@ -4,6 +4,8 @@ extends RefCounted
 ## The UI only shows this and sends drops here, so all the rules are in one place.
 
 signal changed
+## Something came into the bag.
+signal found(item: ItemData)
 
 const BAG_SIZE := 72
 
@@ -29,6 +31,7 @@ func _init() -> void:
 
 ## Returns how many did not fit.
 func add_item(item: ItemData, count := 1) -> int:
+	found.emit(item)
 	for stack in bag:
 		if count > 0 and stack != null and stack.item == item:
 			var moved := mini(count, item.max_stack - stack.count)
@@ -224,6 +227,29 @@ func drop(from: Dictionary, place: Place, index: int) -> void:
 			_swap_gear(from.index, index)
 		Place.BAR:
 			_put_on_bar(from, index)
+	changed.emit()
+
+
+## Worn things first, then food, then materials. Equal things are put together.
+func sort_bag() -> void:
+	var counts: Dictionary[ItemData, int] = {}
+	for stack in bag:
+		if stack != null:
+			counts[stack.item] = counts.get(stack.item, 0) + stack.count
+	var items := counts.keys()
+	items.sort_custom(func(a: ItemData, b: ItemData) -> bool:
+		for pair in [[a.kind, b.kind], [a.gear_slot, b.gear_slot], [b.rarity, a.rarity], [b.level, a.level]]:
+			if pair[0] != pair[1]:
+				return pair[0] < pair[1]
+		return a.display_name < b.display_name)
+	bag.fill(null)
+	var at := 0
+	for item: ItemData in items:
+		var left := counts[item]
+		while left > 0:
+			bag[at] = {"item": item, "count": mini(left, item.max_stack)}
+			left -= item.max_stack
+			at += 1
 	changed.emit()
 
 

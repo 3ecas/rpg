@@ -7,6 +7,7 @@
 script = ExtResource("2_5txrs")
 id = &"flame_zealot"
 display_name = "Flame Zealot"
+description = "Walks barefoot over coals to prove a point nobody asked about."
 role = ExtResource("1_b0my1")
 order = 30
 shape = 5

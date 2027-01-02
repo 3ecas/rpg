@@ -7,6 +7,7 @@
 script = ExtResource("2_2nc3o")
 id = &"void_hare"
 display_name = "Void Hare"
+description = "Gone before it ran."
 role = ExtResource("1_5i5i1")
 order = 20
 color = Color(0.5411765, 0.47843137, 0.72156864, 1)

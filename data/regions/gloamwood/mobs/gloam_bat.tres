@@ -7,6 +7,7 @@
 script = ExtResource("2_pks13")
 id = &"gloam_bat"
 display_name = "Gloam Bat"
+description = "Flies by the sound of your heart."
 role = ExtResource("1_pxvs7")
 order = 20
 shape = 1

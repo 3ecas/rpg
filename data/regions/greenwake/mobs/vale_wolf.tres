@@ -7,6 +7,7 @@
 script = ExtResource("2_b6tk7")
 id = &"vale_wolf"
 display_name = "Vale Wolf"
+description = "Hunts at the edge of the lamplight. Where you see one, count to three."
 role = ExtResource("1_l1g23")
 order = 20
 shape = 3

@@ -7,6 +7,7 @@
 script = ExtResource("2_dqael")
 id = &"siren_acolyte"
 display_name = "Siren Acolyte"
+description = "Still learning the song. It already hurts."
 role = ExtResource("1_jedej")
 order = 30
 shape = 5

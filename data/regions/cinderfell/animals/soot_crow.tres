@@ -7,6 +7,7 @@
 script = ExtResource("2_nnpk2")
 id = &"soot_crow"
 display_name = "Soot Crow"
+description = "Was white once, so the story goes."
 role = ExtResource("1_j3l8j")
 order = 20
 shape = 1

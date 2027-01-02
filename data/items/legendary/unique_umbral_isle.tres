@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"unique_umbral_isle"
+display_name = "Regent's Silence"
+text = "Whoever it touches says nothing more. Your own words come back twice as fast."
+type = &"dagger"
+region = &"umbral_isle"
+power = &"echo"
+power_value = 15
+source = 0

@@ -7,6 +7,7 @@
 script = ExtResource("2_brj2a")
 id = &"scarab"
 display_name = "Scarab"
+description = "Cleans a camel to the bone before the tea is ready."
 role = ExtResource("1_b7i1x")
 order = 30
 color = Color(0.18431373, 0.5411765, 0.47843137, 1)

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"widows_thread"
+display_name = "Widow's Last Thread"
+text = "Spun from a single thread. It closes wounds, and it tightens when you lie."
+type = &"cloth_chest"
+region = &"thornwild"
+power = &"lifesteal"
+power_value = 6
+source = 1
+creature = &"giant_spider"

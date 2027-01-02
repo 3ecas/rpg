@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_toror")
 id = &"ore"
+description = "Rock with metal in it. A smith can melt it into ingots."
 name_ending = "Ore"
 material = &"metal"
 shape = &"iron_ore"

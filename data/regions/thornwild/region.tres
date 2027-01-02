@@ -7,6 +7,7 @@
 [sub_resource type="Resource" id="Resource_spuip"]
 script = ExtResource("1_asqns")
 title = "Root Maze"
+description = "Roots as high as houses. Leave a thread behind you, and hope that nothing follows it."
 land = 1
 place = Vector2(0.03, 0.06)
 mob = &"thorn_stalker"
@@ -14,6 +15,7 @@ mob = &"thorn_stalker"
 [sub_resource type="Resource" id="Resource_2f243"]
 script = ExtResource("1_asqns")
 title = "Widow's Web"
+description = "The silk here is the finest in the world. Collecting it is the hard part."
 land = 1
 place = Vector2(0.63, -0.17999999)
 mob = &"giant_spider"
@@ -21,6 +23,7 @@ mob = &"giant_spider"
 [sub_resource type="Resource" id="Resource_c1dqy"]
 script = ExtResource("1_asqns")
 title = "Moonwolf Glade"
+description = "The moon always seems full here."
 land = 2
 place = Vector2(0.29, 0.59999996)
 mob = &"dire_wolf"
@@ -28,12 +31,14 @@ mob = &"dire_wolf"
 [sub_resource type="Resource" id="Resource_fom13"]
 script = ExtResource("1_asqns")
 title = "Poacher's Trail"
+description = "Traps on the left, traps on the right, and a grave now and then."
 place = Vector2(-0.48999998, 0.42999998)
 mob = &"poacher"
 
 [sub_resource type="Resource" id="Resource_e0mrt"]
 script = ExtResource("1_asqns")
 title = "Druid Stones"
+description = "A ring of stones that is one stone larger every spring."
 land = 4
 place = Vector2(-0.55, -0.26)
 mob = &"wild_druid"
@@ -41,6 +46,7 @@ mob = &"wild_druid"
 [sub_resource type="Resource" id="Resource_fbqli"]
 script = ExtResource("1_asqns")
 title = "Barkheart"
+description = "The trees grow so close here that they share their bark."
 land = 1
 place = Vector2(0.07, -0.59999996)
 mob = &"bark_golem"
@@ -48,23 +54,27 @@ mob = &"bark_golem"
 [sub_resource type="Resource" id="Resource_cpd3v"]
 script = ExtResource("2_asqns")
 title = "Rootholm"
+description = "A town inside living trees. They asked first."
 size = 1
 place = Vector2(0.1, 0.35)
 
 [sub_resource type="Resource" id="Resource_od4tb"]
 script = ExtResource("2_asqns")
 title = "Canopy Rest"
+description = "Bridges, ropes and hammocks. Nobody here has touched the ground this year."
 place = Vector2(-0.4, -0.1)
 
 [sub_resource type="Resource" id="Resource_qptb0"]
 script = ExtResource("2_asqns")
 title = "Mossgate"
+description = "The last gate before the forest stops answering to its name."
 place = Vector2(0.42, -0.42)
 
 [resource]
 script = ExtResource("1_x4y63")
 id = &"thornwild"
 display_name = "The Thornwild"
+description = "The oldest forest in the world. Its paths are never where you left them, and the trees lean in when you talk."
 levels = Vector2i(21, 27)
 faction = &"light"
 center = Vector2i(130, -480)
@@ -95,6 +105,18 @@ material_names = Dictionary[StringName, String]({
 &"stone": "Mossrock",
 &"wood": "Ironbark"
 })
+material_texts = Dictionary[StringName, String]({
+&"wood": "It takes a day to cut and lasts for three lifetimes.",
+&"stone": "The moss grows back overnight, whatever you do.",
+&"metal": "Green metal that likes to be near trees.",
+&"gem": "The eye of the forest, people say, and they say it softly.",
+&"herb": "The thorn heals what the thorn has pricked.",
+&"fruit": "Count them. The forest does.",
+&"meat": "Lean and dark. Say thank you first.",
+&"hide": "An arrow once bounced off it.",
+&"cloth": "Spun by spiders, stolen by brave people.",
+&"essence": "It smells of rain and grows warm near living things."
+})
 material_colors = Dictionary[StringName, Color]({
 &"cloth": Color(0.85490197, 0.8745098, 0.78431374, 1),
 &"essence": Color(0.3529412, 0.9411765, 0.5411765, 1),
@@ -114,5 +136,3 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The Forest Remembers"
 story_text = "The Thornwild walks at night. Paths close, and whole camps wake up inside a tree. Elderthorn has grown around the fifth shard, and it thinks we are the sickness. I wish there were another way. Cut it down."
-treasure_name = "Heartwood Longbow"
-treasure_type = &"bow"

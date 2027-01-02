@@ -7,6 +7,7 @@
 script = ExtResource("2_uc7v2")
 id = &"giant_turtle"
 display_name = "Giant Turtle"
+description = "The islanders paint its shell on feast days. It allows this."
 role = ExtResource("1_qxbih")
 order = 20
 shape = 4

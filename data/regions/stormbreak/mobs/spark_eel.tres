@@ -7,6 +7,7 @@
 script = ExtResource("2_cy8md")
 id = &"spark_eel"
 display_name = "Spark Eel"
+description = "Touch the water near it and you will know."
 role = ExtResource("1_u8l0j")
 order = 20
 shape = 3

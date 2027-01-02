@@ -7,6 +7,7 @@
 script = ExtResource("2_hitrl")
 id = &"bog_lurker"
 display_name = "Bog Lurker"
+description = "The mud has eyes. It closes them when you look."
 role = ExtResource("1_i03fy")
 shape = 2
 color = Color(0.30980393, 0.41960785, 0.22745098, 1)

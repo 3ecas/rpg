@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_wtm2f")
 id = &"stone"
+description = "Solid stone, for grinding, building and throwing."
 material = &"stone"
 shape = &"stone"
 price = 0.1

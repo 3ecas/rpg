@@ -7,6 +7,7 @@
 [sub_resource type="Resource" id="Resource_87tk8"]
 script = ExtResource("1_e04fu")
 title = "Obsidian Steps"
+description = "A stair of black glass, made for feet much larger than yours."
 land = 4
 place = Vector2(0, 0.07)
 mob = &"obsidian_sentinel"
@@ -14,6 +15,7 @@ mob = &"obsidian_sentinel"
 [sub_resource type="Resource" id="Resource_e54jb"]
 script = ExtResource("1_e04fu")
 title = "Drake's Roost"
+description = "Bring water. Bring a lot of water."
 land = 4
 place = Vector2(0.63, 0.16)
 mob = &"ash_drake"
@@ -21,6 +23,7 @@ mob = &"ash_drake"
 [sub_resource type="Resource" id="Resource_agema"]
 script = ExtResource("1_e04fu")
 title = "Burning Fen"
+description = "The gas in the swamp caught fire long ago and sees no reason to stop."
 land = 3
 place = Vector2(-0.049999997, 0.66999996)
 mob = &"lava_slime"
@@ -28,12 +31,14 @@ mob = &"lava_slime"
 [sub_resource type="Resource" id="Resource_8lf4d"]
 script = ExtResource("1_e04fu")
 title = "Zealot's March"
+description = "They walk over the coals here to become pure. Most become ash."
 place = Vector2(-0.64, 0.13)
 mob = &"flame_zealot"
 
 [sub_resource type="Resource" id="Resource_che4s"]
 script = ExtResource("1_e04fu")
 title = "Char Forest"
+description = "The trees burned down and then went on growing."
 land = 1
 place = Vector2(-0.34, -0.5)
 mob = &"ember_imp"
@@ -41,6 +46,7 @@ mob = &"ember_imp"
 [sub_resource type="Resource" id="Resource_82lxg"]
 script = ExtResource("1_e04fu")
 title = "Houndfire"
+description = "The dens glow at night like a town."
 land = 5
 place = Vector2(0.37, -0.48999998)
 mob = &"magma_hound"
@@ -48,24 +54,28 @@ mob = &"magma_hound"
 [sub_resource type="Resource" id="Resource_anect"]
 script = ExtResource("2_e04fu")
 title = "Ashforge"
+description = "The city that arms the east. The ground is always warm, and lately it has a heartbeat."
 size = 2
 place = Vector2(-0.25, 0.25)
 
 [sub_resource type="Resource" id="Resource_hpkh3"]
 script = ExtResource("2_e04fu")
 title = "Emberwatch"
+description = "They watch the mountain here. They have asked to be relieved."
 place = Vector2(0.4, 0.3)
 has_harbor = true
 
 [sub_resource type="Resource" id="Resource_vajyu"]
 script = ExtResource("2_e04fu")
 title = "Last Ember"
+description = "A village that moves house every time the lava does."
 place = Vector2(0.1, -0.5)
 
 [resource]
 script = ExtResource("1_2d2ey")
 id = &"cinderfell"
 display_name = "Cinderfell"
+description = "Ash falls here like snow. The forges of the east burn day and night, on top of a mountain that breathes."
 levels = Vector2i(53, 58)
 faction = &"dark"
 center = Vector2i(1370, -930)
@@ -98,6 +108,18 @@ material_names = Dictionary[StringName, String]({
 &"stone": "Basalt",
 &"wood": "Charwood"
 })
+material_texts = Dictionary[StringName, String]({
+&"wood": "It burned already, so it will not burn again.",
+&"stone": "Lava that changed its mind.",
+&"metal": "It glows when you are angry.",
+&"gem": "The east says that each one is a spark from the first fire.",
+&"herb": "It grows on fresh ash, before anything else dares to.",
+&"fruit": "One is a meal. Two are a mistake.",
+&"meat": "It is already cooked on one side.",
+&"hide": "Fireproof, with the previous owner's compliments.",
+&"cloth": "Spun from ash and wire. It rustles.",
+&"essence": "Do not put it in your pocket."
+})
 material_colors = Dictionary[StringName, Color]({
 &"cloth": Color(0.6901961, 0.28235295, 0.22745098, 1),
 &"essence": Color(1, 0.627451, 0.1882353, 1),
@@ -117,5 +139,3 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "Wings of Ash"
 story_text = "Ashforge was built on a sleeping mountain. It was never a mountain. Vulkhar has opened one eye, and the eleventh shard glows in it. If both eyes open, there will be no Cinderfell, and no world around it."
-treasure_name = "Emberwing Talon"
-treasure_type = &"spear"

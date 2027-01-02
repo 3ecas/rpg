@@ -9,6 +9,7 @@ slot = 7
 weight = ExtResource("2_h0ppy")
 share = 0.14
 id = &"leather_hands"
+description = "A good grip wins more fights than a strong arm."
 name_ending = "Gloves"
 material = &"hide"
 shape = &"gloves"

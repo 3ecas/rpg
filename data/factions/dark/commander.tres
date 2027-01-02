@@ -7,6 +7,7 @@
 script = ExtResource("2_a6u66")
 id = &"dread_warden"
 display_name = "Dread Warden"
+description = "Commands from the front, where the screaming is easier to hear."
 role = ExtResource("1_uf0em")
 shape = 5
 color = Color(0.59607846, 0.3764706, 0.9019608, 1)

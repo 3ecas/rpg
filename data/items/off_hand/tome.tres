@@ -8,6 +8,7 @@ slot = 2
 might = 12.0
 growth = 0.0
 id = &"tome"
+description = "Somebody wrote their best spells in it, and their worst handwriting."
 name_ending = "Tome"
 material = &"gem"
 shape = &"tome"

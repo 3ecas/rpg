@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pilgrims_pick"
+display_name = "Pilgrim's Pick"
+text = "A pilgrim dug for the star with it and found everything else."
+type = &"pickaxe"
+region = &"silverstrand"
+power = &"harvest"
+power_value = 35
+source = 3

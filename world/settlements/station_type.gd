@@ -5,6 +5,7 @@ extends Resource
 
 @export var id: StringName
 @export var title := ""
+@export_multiline var description := ""
 @export var color := Color.WHITE
 @export var is_shop := false
 ## The word on the button of a place to make things, such as "Forge".

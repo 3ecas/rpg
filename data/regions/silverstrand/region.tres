@@ -7,6 +7,7 @@
 [sub_resource type="Resource" id="Resource_vnbod"]
 script = ExtResource("1_0e65d")
 title = "Palmshade"
+description = "Cool sand under crooked palms. Sailors sleep here when they cannot pay for a bed."
 land = 1
 place = Vector2(0.049999997, 0.049999997)
 mob = &"shore_snapper"
@@ -14,6 +15,7 @@ mob = &"shore_snapper"
 [sub_resource type="Resource" id="Resource_qrxvu"]
 script = ExtResource("1_0e65d")
 title = "Siren Sands"
+description = "The beach sings at low tide. Put wax in your ears."
 land = 5
 place = Vector2(0.56, -0.34)
 mob = &"siren_acolyte"
@@ -21,6 +23,7 @@ mob = &"siren_acolyte"
 [sub_resource type="Resource" id="Resource_km26u"]
 script = ExtResource("1_0e65d")
 title = "Crabshell Flats"
+description = "Everything crunches underfoot, and some of it crunches back."
 land = 3
 place = Vector2(0.44, 0.51)
 mob = &"tide_crab"
@@ -28,12 +31,14 @@ mob = &"tide_crab"
 [sub_resource type="Resource" id="Resource_fdbeb"]
 script = ExtResource("1_0e65d")
 title = "Reefwatch"
+description = "From here they used to warn the ships. Now somebody else holds the lanterns."
 place = Vector2(-0.35999998, 0.53999996)
 mob = &"reef_raider"
 
 [sub_resource type="Resource" id="Resource_q5pm8"]
 script = ExtResource("1_0e65d")
 title = "Brinepools"
+description = "Warm pools full of salt, and of things that like salt."
 land = 3
 place = Vector2(-0.59999996, -0.11)
 mob = &"brine_slime"
@@ -41,6 +46,7 @@ mob = &"brine_slime"
 [sub_resource type="Resource" id="Resource_mwkdx"]
 script = ExtResource("1_0e65d")
 title = "Gull Dunes"
+description = "White with feathers and loud enough to hide an army."
 land = 5
 place = Vector2(-0.089999996, -0.59999996)
 mob = &"sand_flea"
@@ -48,6 +54,7 @@ mob = &"sand_flea"
 [sub_resource type="Resource" id="Resource_pln6q"]
 script = ExtResource("2_0e65d")
 title = "Saltmere"
+description = "The great harbor of the west. Every ship that is overdue has its name on the wall."
 size = 2
 place = Vector2(0.1, -0.1)
 has_harbor = true
@@ -55,11 +62,13 @@ has_harbor = true
 [sub_resource type="Resource" id="Resource_jkvqq"]
 script = ExtResource("2_0e65d")
 title = "Gullwatch"
+description = "A lighthouse and nine houses. The light has not gone out in two hundred years."
 place = Vector2(-0.5, 0.05)
 
 [sub_resource type="Resource" id="Resource_ywhqv"]
 script = ExtResource("2_0e65d")
 title = "Pearl Landing"
+description = "They dive for pearls here, and bring up older things."
 size = 1
 place = Vector2(0.56, 0.2)
 
@@ -67,6 +76,7 @@ place = Vector2(0.56, 0.2)
 script = ExtResource("1_6peqi")
 id = &"silverstrand"
 display_name = "Silverstrand"
+description = "White beaches, loud gulls and a harbor that smells of tar. Half of the families here have somebody at the bottom of the bay."
 levels = Vector2i(11, 16)
 faction = &"light"
 center = Vector2i(330, 560)
@@ -98,6 +108,18 @@ material_names = Dictionary[StringName, String]({
 &"stone": "Coral Stone",
 &"wood": "Driftpalm"
 })
+material_texts = Dictionary[StringName, String]({
+&"wood": "It crossed an ocean before it became a table.",
+&"stone": "There are shells in it, older than the sea they came from.",
+&"metal": "Honest, heavy and always a little rusty here.",
+&"gem": "An oyster's answer to a grain of sand.",
+&"herb": "Sailors chew it against the sea, and against each other.",
+&"fruit": "Salty outside, sweet inside.",
+&"meat": "The work is in the shell.",
+&"hide": "It sheds water and smells of it.",
+&"cloth": "It held the wind once, so it will hold you.",
+&"essence": "Put it to your ear."
+})
 material_colors = Dictionary[StringName, Color]({
 &"cloth": Color(0.9019608, 0.9019608, 0.8627451, 1),
 &"essence": Color(0.30980393, 0.7647059, 0.9098039, 1),
@@ -117,5 +139,3 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The Drowned Captain"
 story_text = "Every ship that left Saltmere this month came back empty. The crew of Captain Undertow sank ten years ago, and now they anchor off our beach at night. He wears the third shard on a chain. End his voyage."
-treasure_name = "Undertow's Fang"
-treasure_type = &"dagger"

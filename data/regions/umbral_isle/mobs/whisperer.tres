@@ -7,6 +7,7 @@
 script = ExtResource("2_dx8r8")
 id = &"whisperer"
 display_name = "Whisperer"
+description = "It tells each listener a different lie, and all of them are about you."
 role = ExtResource("1_ei7iu")
 order = 30
 shape = 5

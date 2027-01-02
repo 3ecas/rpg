@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"buried_sun"
+display_name = "The Buried Sun"
+text = "A spark the cult dug up and wears in turns. It was not your turn."
+type = &"ring_fury"
+region = &"sunscour"
+power = &"ember"
+power_value = 25
+source = 1
+creature = &"sun_cultist"

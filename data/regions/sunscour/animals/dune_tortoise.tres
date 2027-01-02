@@ -7,6 +7,7 @@
 script = ExtResource("2_08nsj")
 id = &"dune_tortoise"
 display_name = "Dune Tortoise"
+description = "Older than the dune it lives on."
 role = ExtResource("1_xcslv")
 order = 20
 shape = 4

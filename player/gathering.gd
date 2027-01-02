@@ -73,6 +73,8 @@ func work(delta: float) -> void:
 		var done := target
 		cancel()
 		var count := done.gather()
+		if randf() * 100.0 < _player.powers.total(&"harvest"):
+			count *= 2
 		_player.state.add_item(done.data.drop, count)
 		_player.gathered.emit(done.data.drop, count)
 		FloatingText.spawn(_player, "+%d %s" % [count, done.data.drop.display_name],

@@ -6,6 +6,7 @@
 script = ExtResource("1_uubru")
 heal = 0.35
 id = &"dish_grill"
+description = "Hot meat on a stick. Nobody has ever been sad while holding one."
 name_ending = "Skewer"
 material = &"meat"
 shape = &"skewer"

@@ -9,6 +9,7 @@ reach = 27.0
 arc_degrees = 90.0
 cooldown = 0.8
 id = &"hammer"
+description = "It does not care about armor."
 name_ending = "Maul"
 material = &"metal"
 shape = &"hammer"

@@ -7,6 +7,7 @@
 script = ExtResource("2_q0rmt")
 id = &"reef_raider"
 display_name = "Reef Raider"
+description = "Lures ships onto the rocks with lanterns, then sells the lanterns."
 role = ExtResource("1_f6mwf")
 order = 10
 shape = 1

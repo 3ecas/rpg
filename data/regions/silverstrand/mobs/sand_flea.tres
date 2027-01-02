@@ -7,6 +7,7 @@
 script = ExtResource("2_p4wep")
 id = &"sand_flea"
 display_name = "Sand Flea"
+description = "As big as a dog and twice as itchy."
 role = ExtResource("1_sbdth")
 order = 50
 color = Color(0.84705883, 0.7529412, 0.47843137, 1)

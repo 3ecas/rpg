@@ -7,6 +7,7 @@
 script = ExtResource("2_2mnvg")
 id = &"drowned_husk"
 display_name = "Drowned Husk"
+description = "They followed a light into the water. Now they carry one."
 role = ExtResource("1_oqf3y")
 order = 40
 shape = 1

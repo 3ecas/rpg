@@ -8,6 +8,7 @@ damage = 1.35
 reach = 26.0
 cooldown = 0.49
 id = &"waraxe"
+description = "Wide swings for crowded places."
 name_ending = "War Axe"
 material = &"metal"
 shape = &"waraxe"

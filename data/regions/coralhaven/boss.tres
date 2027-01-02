@@ -7,6 +7,7 @@
 script = ExtResource("2_tihav")
 id = &"old_maw"
 display_name = "Old Maw"
+description = "The divers fed it once, for luck. It has been waiting for the next meal ever since, and it has learned to walk."
 role = ExtResource("1_bxccm")
 color = Color(0.18431373, 0.49803922, 0.56078434, 1)
 loot = Array[StringName]([&"gem", &"essence"])

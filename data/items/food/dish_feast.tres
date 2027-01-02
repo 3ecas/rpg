@@ -8,6 +8,7 @@ heal = 1.0
 might = 10.0
 seconds = 120.0
 id = &"dish_feast"
+description = "A full plate. Your blows land harder for a while after it."
 name_ending = "Feast"
 material = &"meat"
 own_color = Color(0.85, 0.6, 0.35, 1)

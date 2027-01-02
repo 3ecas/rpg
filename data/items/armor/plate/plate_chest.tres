@@ -8,6 +8,7 @@ script = ExtResource("1_s25v8")
 weight = ExtResource("2_fjnw5")
 share = 0.3
 id = &"plate_chest"
+description = "Heavy in the morning, light in the first fight."
 name_ending = "Breastplate"
 material = &"metal"
 shape = &"vest"

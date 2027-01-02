@@ -7,6 +7,7 @@
 [sub_resource type="Resource" id="Resource_bt0kl"]
 script = ExtResource("1_0fypy")
 title = "Hearth Meadows"
+description = "Open grass around the road to Hearthhollow. Good for picnics, if you bring somebody to keep watch."
 land = 2
 place = Vector2(0, 0.07)
 mob = &"vale_wolf"
@@ -14,6 +15,7 @@ mob = &"vale_wolf"
 [sub_resource type="Resource" id="Resource_0tths"]
 script = ExtResource("1_0fypy")
 title = "Willowwater"
+description = "Ponds under old willows. The slimes drink here, and some of the ponds are slimes."
 land = 3
 place = Vector2(0.64, 0.14)
 mob = &"blue_slime"
@@ -21,6 +23,7 @@ mob = &"blue_slime"
 [sub_resource type="Resource" id="Resource_3uxm8"]
 script = ExtResource("1_0fypy")
 title = "Brackenwood"
+description = "Fern and shade up to the shoulder. The mushrooms move when nobody looks."
 land = 1
 place = Vector2(-0.03, 0.66999996)
 mob = &"sporeling"
@@ -28,6 +31,7 @@ mob = &"sporeling"
 [sub_resource type="Resource" id="Resource_8cefw"]
 script = ExtResource("1_0fypy")
 title = "Goblin Hollow"
+description = "A camp made entirely out of things that other people are still looking for."
 land = 1
 place = Vector2(-0.64, 0.14)
 mob = &"bramble_goblin"
@@ -35,6 +39,7 @@ mob = &"bramble_goblin"
 [sub_resource type="Resource" id="Resource_i87tl"]
 script = ExtResource("1_0fypy")
 title = "Old Seal Hills"
+description = "The hills above the sealed cave. Nobody grazes sheep here, and nobody says why."
 land = 4
 place = Vector2(-0.35999998, -0.48999998)
 mob = &"mossback_bear"
@@ -42,29 +47,34 @@ mob = &"mossback_bear"
 [sub_resource type="Resource" id="Resource_7qcti"]
 script = ExtResource("1_0fypy")
 title = "Bandit Downs"
+description = "High ground with a fine view of the road, which is exactly the trouble."
 place = Vector2(0.35, -0.5)
 mob = &"hedge_bandit"
 
 [sub_resource type="Resource" id="Resource_apooc"]
 script = ExtResource("2_0fypy")
 title = "Hearthhollow"
+description = "The town at the heart of the Vale. There is always a lantern burning outside the door of the elder."
 size = 1
 place = Vector2(-0.16, 0.02)
 
 [sub_resource type="Resource" id="Resource_o7jvx"]
 script = ExtResource("2_0fypy")
 title = "Willowmere"
+description = "A fishing village without much fish. They blame the slimes."
 place = Vector2(0.34, -0.42)
 
 [sub_resource type="Resource" id="Resource_7ou4a"]
 script = ExtResource("2_0fypy")
 title = "Brackenford"
+description = "The last houses before the woods. Everybody here owns an axe and a dog."
 place = Vector2(0.3, 0.5)
 
 [resource]
 script = ExtResource("1_h2fw5")
 id = &"greenwake"
 display_name = "Greenwake Vale"
+description = "A soft green valley with a sealed cave under its hills. People here leave their doors open and talk about the weather, because they decided long ago not to talk about the cave."
 faction = &"light"
 outposts = 1
 center = Vector2i(170, 50)
@@ -95,6 +105,18 @@ material_names = Dictionary[StringName, String]({
 &"stone": "Fieldstone",
 &"wood": "Vale Oak"
 })
+material_texts = Dictionary[StringName, String]({
+&"wood": "Honest oak that grows slowly and bends before it breaks.",
+&"stone": "Farmers curse it in spring and build their walls with it in autumn.",
+&"metal": "Soft and red, the first metal every smith learns to hit.",
+&"gem": "Green threads run through it like moss through a brook.",
+&"herb": "It opens an hour before dawn and smells like waking up.",
+&"fruit": "Red, sweet and safe. The white ones are for other people.",
+&"meat": "Best over an open fire, with bad company.",
+&"hide": "Supple enough for gloves, and warm enough for the Vale.",
+&"cloth": "Spun on winter evenings, a little crooked and very strong.",
+&"essence": "Morning dew that did not dry. It hums if you hold it still."
+})
 material_colors = Dictionary[StringName, Color]({
 &"cloth": Color(0.8117647, 0.76862746, 0.64705884, 1),
 &"essence": Color(0.56078434, 0.8784314, 0.8156863, 1),
@@ -114,5 +136,3 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The Waking Vale"
 story_text = "You came out of that cave alive? Then the old seal is broken. Long ago a star fell and split into shards, and every shard bent the land around it. Old Briarhide guards the first. Bring him down, and we will know if the stories are true."
-treasure_name = "Briarhide Cleaver"
-treasure_type = &"waraxe"

@@ -9,6 +9,7 @@ reach = 21.0
 arc_degrees = 80.0
 cooldown = 0.2
 id = &"dagger"
+description = "Short, quick and personal."
 name_ending = "Dagger"
 material = &"metal"
 shape = &"dagger"

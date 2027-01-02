@@ -9,6 +9,7 @@ slot = 7
 weight = ExtResource("2_tuxfo")
 share = 0.14
 id = &"plate_hands"
+description = "Every finger has its own small roof."
 name_ending = "Gauntlets"
 material = &"metal"
 shape = &"gloves"

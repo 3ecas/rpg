@@ -7,6 +7,7 @@
 script = ExtResource("2_uv580")
 id = &"veil_boar"
 display_name = "Veil Boar"
+description = "Runs through you as often as around you."
 role = ExtResource("1_qtrip")
 order = 20
 shape = 2

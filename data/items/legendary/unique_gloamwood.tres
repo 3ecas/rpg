@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"unique_gloamwood"
+display_name = "Countess's Kiss"
+text = "It leaves a mark as small as a kiss, and just as hard to forget."
+type = &"sword"
+region = &"gloamwood"
+power = &"lifesteal"
+power_value = 8
+source = 0

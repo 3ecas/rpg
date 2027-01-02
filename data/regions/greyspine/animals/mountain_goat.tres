@@ -7,6 +7,7 @@
 script = ExtResource("2_iy3p2")
 id = &"mountain_goat"
 display_name = "Mountain Goat"
+description = "Went up for the view."
 role = ExtResource("1_tx8wn")
 shape = 2
 color = Color(0.9098039, 0.89411765, 0.8627451, 1)

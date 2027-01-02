@@ -6,6 +6,7 @@ extends Resource
 
 @export var id: StringName
 @export var display_name := ""
+@export_multiline var description := ""
 ## From and to. Regions are ordered by this.
 @export var levels := Vector2i(1, 6)
 ## "light" or "dark" for a homeland, empty for land both sides fight over.
@@ -45,6 +46,8 @@ extends Resource
 @export_group("Materials")
 ## wood, stone, metal, gem, herb, fruit, meat, hide, cloth and essence.
 @export var material_names: Dictionary[StringName, String] = {}
+## A line about each material, shown with everything that is made of it.
+@export var material_texts: Dictionary[StringName, String] = {}
 @export var material_colors: Dictionary[StringName, Color] = {}
 ## Own names for item types here, such as "dish_pie". Others are named after their material.
 @export var item_names: Dictionary[StringName, String] = {}
@@ -52,9 +55,6 @@ extends Resource
 @export_group("Story")
 @export var story_title := ""
 @export_multiline var story_text := ""
-## The legendary of the boss: its name and the item type it is based on.
-@export var treasure_name := ""
-@export var treasure_type: StringName = &"sword"
 
 ## Order in the world, from 0. Filled in by regions.gd, like everything below.
 var tier := 0

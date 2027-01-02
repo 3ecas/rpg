@@ -9,6 +9,7 @@ reach = 33.0
 arc_degrees = 140.0
 cooldown = 0.66
 id = &"greatsword"
+description = "As long as you are tall. Swing early."
 name_ending = "Greatsword"
 material = &"metal"
 shape = &"greatsword"

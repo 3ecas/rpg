@@ -7,6 +7,7 @@
 script = ExtResource("2_2oknk")
 id = &"ice_mite"
 display_name = "Ice Mite"
+description = "Chews through fur, leather and fingers."
 role = ExtResource("1_gtj8y")
 order = 40
 color = Color(0.5411765, 0.8156863, 0.9098039, 1)

@@ -7,6 +7,7 @@
 script = ExtResource("2_eqi25")
 id = &"magma_hound"
 display_name = "Magma Hound"
+description = "It digs its den in cooling stone and growls when it sets."
 role = ExtResource("1_3sxog")
 order = 40
 shape = 3

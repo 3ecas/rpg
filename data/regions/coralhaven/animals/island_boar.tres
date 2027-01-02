@@ -7,6 +7,7 @@
 script = ExtResource("2_4a8ye")
 id = &"island_boar"
 display_name = "Island Boar"
+description = "Grew up on mangoes and bad temper."
 role = ExtResource("1_ggjq2")
 order = 10
 shape = 2

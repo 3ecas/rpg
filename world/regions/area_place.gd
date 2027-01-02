@@ -5,6 +5,7 @@ extends Resource
 enum Land { PLAIN, WOODS, MEADOW, LAKES, HILLS, BARREN }
 
 @export var title := ""
+@export_multiline var description := ""
 @export var land := Land.PLAIN
 ## Where it lies, from the center of the region at (0, 0) to its edges at -1 and 1.
 @export var place := Vector2.ZERO

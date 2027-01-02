@@ -9,6 +9,7 @@ slot = 5
 weight = ExtResource("2_4x6jj")
 share = 0.22
 id = &"cloth_legs"
+description = "Loose and light. Good for running, and casters run a lot."
 name_ending = "Trousers"
 material = &"cloth"
 shape = &"trousers"

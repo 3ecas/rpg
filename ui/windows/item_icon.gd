@@ -12,5 +12,9 @@ static func create(item: ItemData) -> ItemIcon:
 	return icon
 
 
+func _make_custom_tooltip(_text: String) -> Object:
+	return ItemCard.as_tooltip(_item, get_tree().get_first_node_in_group("player"))
+
+
 func _draw() -> void:
 	PlaceholderArt.draw(self, _item, Rect2(4, 4, 32, 32))

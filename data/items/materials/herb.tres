@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_qfecs")
 id = &"herb"
+description = "Healers and alchemists always need more of these."
 material = &"herb"
 shape = &"herb"
 price = 0.14

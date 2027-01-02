@@ -7,6 +7,7 @@
 script = ExtResource("2_ghce8")
 id = &"shade_hound"
 display_name = "Shade Hound"
+description = "Casts no shadow, because it is one."
 role = ExtResource("1_u6rcj")
 order = 10
 shape = 1

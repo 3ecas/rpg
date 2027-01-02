@@ -5,6 +5,7 @@ extends Resource
 enum Size { VILLAGE, TOWN, CITY }
 
 @export var title := ""
+@export_multiline var description := ""
 @export var size := Size.VILLAGE
 ## Where it lies, from the center of the region at (0, 0) to its edges at -1 and 1.
 @export var place := Vector2.ZERO

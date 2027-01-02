@@ -7,6 +7,7 @@
 script = ExtResource("2_y1cq8")
 id = &"hedge_bandit"
 display_name = "Hedge Bandit"
+description = "Farm boys who found out that robbing carts pays better than driving them."
 role = ExtResource("1_8sdyd")
 order = 40
 shape = 1

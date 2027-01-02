@@ -95,3 +95,5 @@ extends Resource
 @export_range(0.0, 1.0, 0.01) var gear_chance := 0.09
 @export_range(0.0, 1.0, 0.01) var potion_chance := 0.06
 @export_range(0.0, 1.0, 0.01) var gem_chance := 0.03
+## An elite carries the legendary of its kind this many times more often.
+@export var elite_legendary := 6.0

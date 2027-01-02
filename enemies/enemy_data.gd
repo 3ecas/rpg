@@ -8,6 +8,8 @@ enum Shape { CIRCLE, TRIANGLE, SQUARE, DIAMOND, HEXAGON, STAR }
 
 @export var id: StringName
 @export var display_name := ""
+## Shown in the encyclopedia.
+@export_multiline var description := ""
 @export var role: EnemyRole
 ## Place in the list of its region. Quests against the first ones come first.
 @export var order := 0

@@ -80,6 +80,9 @@ func _character_tab() -> Control:
 	var bag := _grid(_scroll(right), BAG_COLUMNS)
 	for i in CharacterState.BAG_SIZE:
 		bag.add_child(SlotUI.create(_player, CharacterState.Place.BAG, i))
+	var sort := PanelStyle.button("Sort the bag", _player.state.sort_bag)
+	sort.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	right.add_child(sort)
 	var help := Label.new()
 	help.text = "Drag gear to the left or double click it to wear it.\nDrag weapons, food and potions to the bar below to use them."
 	help.add_theme_font_size_override("font_size", 13)

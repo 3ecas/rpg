@@ -10,6 +10,7 @@ arc_degrees = 0.0
 cooldown = 0.62
 shoots = true
 id = &"staff"
+description = "It turns your will into something that flies."
 name_ending = "Staff"
 material = &"wood"
 shape = &"staff"

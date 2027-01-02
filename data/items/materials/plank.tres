@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_odgtc")
 id = &"plank"
+description = "Sawn and dried. Good for handles, bows and shields."
 name_ending = "Plank"
 material = &"wood"
 shape = &"plank"

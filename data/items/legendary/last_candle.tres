@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"last_candle"
+display_name = "The Last Candle"
+text = "It was lit for somebody who is not dead yet. Do not blow it out."
+type = &"staff"
+region = &"gloamwood"
+power = &"ember"
+power_value = 35
+source = 1
+creature = &"coven_witch"

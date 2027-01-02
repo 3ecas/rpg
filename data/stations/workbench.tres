@@ -7,6 +7,7 @@
 script = ExtResource("1_utft3")
 id = &"workbench"
 title = "Workbench"
+description = "Saws planks, tans hides and sews. Bows, staves, leather and cloth are made here."
 color = Color(0.72, 0.5, 0.3, 1)
 order = 40
 in_village = 1

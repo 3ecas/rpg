@@ -7,6 +7,7 @@
 script = ExtResource("2_vpq80")
 id = &"mangrove_lurker"
 display_name = "Mangrove Lurker"
+description = "Looks like a root. Is not a root."
 role = ExtResource("1_xmumm")
 order = 40
 shape = 5

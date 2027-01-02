@@ -9,6 +9,7 @@ slot = 5
 weight = ExtResource("2_7umag")
 share = 0.22
 id = &"leather_legs"
+description = "Made for crouching behind things and then no longer being there."
 name_ending = "Leggings"
 material = &"hide"
 shape = &"trousers"

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="GearPower" format=3]
+
+[ext_resource type="Script" path="res://items/gear_power.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"thorns"
+display_name = "Thorns"
+text = "Whoever strikes you takes {value}% of that damage."

@@ -7,6 +7,7 @@
 script = ExtResource("2_jiwkk")
 id = &"lagoon_eel"
 display_name = "Lagoon Eel"
+description = "Slides between the mangrove roots and bites what the roots hold."
 role = ExtResource("1_e20xt")
 order = 20
 shape = 3

@@ -7,6 +7,7 @@
 [sub_resource type="Resource" id="Resource_2kqxp"]
 script = ExtResource("1_lvcsu")
 title = "Eclipse Plain"
+description = "The dark sun hangs right above it."
 land = 2
 place = Vector2(0, 0.07)
 mob = &"shade_hound"
@@ -14,6 +15,7 @@ mob = &"shade_hound"
 [sub_resource type="Resource" id="Resource_lijje"]
 script = ExtResource("1_lvcsu")
 title = "The Two Shadows"
+description = "Two pillars of black glass. Stand between them and you have no shadow at all."
 land = 1
 place = Vector2(0.64, 0.13)
 mob = &"hollow_double"
@@ -21,6 +23,7 @@ mob = &"hollow_double"
 [sub_resource type="Resource" id="Resource_oep8s"]
 script = ExtResource("1_lvcsu")
 title = "Nightglass Cliffs"
+description = "The cliffs show you the sky of some other night."
 land = 4
 place = Vector2(-0.02, 0.66999996)
 mob = &"nightglass_golem"
@@ -28,6 +31,7 @@ mob = &"nightglass_golem"
 [sub_resource type="Resource" id="Resource_l55t3"]
 script = ExtResource("1_lvcsu")
 title = "Moonpool"
+description = "The moon is in the water even when it is not in the sky."
 land = 3
 place = Vector2(-0.63, 0.16)
 mob = &"moon_leech"
@@ -35,12 +39,14 @@ mob = &"moon_leech"
 [sub_resource type="Resource" id="Resource_5tksd"]
 script = ExtResource("1_lvcsu")
 title = "Veiled Court"
+description = "Here the Regent's nobles duel over insults that were only thought."
 place = Vector2(-0.37, -0.48999998)
 mob = &"veil_duelist"
 
 [sub_resource type="Resource" id="Resource_bbm5d"]
 script = ExtResource("1_lvcsu")
 title = "Whisper Dunes"
+description = "The sand repeats what you said yesterday."
 land = 5
 place = Vector2(0.34, -0.5)
 mob = &"whisperer"
@@ -48,6 +54,7 @@ mob = &"whisperer"
 [sub_resource type="Resource" id="Resource_gqgo2"]
 script = ExtResource("3_1x1cu")
 title = "Eclipse Harbor"
+description = "The ferries come without lanterns. They have never missed the pier."
 size = 1
 place = Vector2(-0.35, 0.2)
 has_harbor = true
@@ -55,12 +62,14 @@ has_harbor = true
 [sub_resource type="Resource" id="Resource_ww1ko"]
 script = ExtResource("3_1x1cu")
 title = "Veilhome"
+description = "Everybody wears a veil here, and nobody asks for names."
 place = Vector2(0.4, -0.3)
 
 [resource]
 script = ExtResource("2_5iicn")
 id = &"umbral_isle"
 display_name = "Umbral Isle"
+description = "The sun stands dark over this isle, with a thin ring of fire around it. Everybody has two shadows, and it is polite not to look at the second one."
 levels = Vector2i(45, 50)
 faction = &"dark"
 center = Vector2i(2130, -1030)
@@ -94,6 +103,18 @@ material_names = Dictionary[StringName, String]({
 &"stone": "Nightglass",
 &"wood": "Shadebark"
 })
+material_texts = Dictionary[StringName, String]({
+&"wood": "It casts two shadows, and they do not match.",
+&"stone": "You are in it, but a moment too late.",
+&"metal": "It weighs less at night.",
+&"gem": "Every color is in there, sleeping.",
+&"herb": "A white flower that only opens during an eclipse. Here that is always.",
+&"fruit": "Sweet at first. Then you remember something sad.",
+&"meat": "White meat from a black animal.",
+&"hide": "Quiet. Even the seams are quiet.",
+&"cloth": "You can see out. Nobody can see in.",
+&"essence": "The dark between two candles."
+})
 material_colors = Dictionary[StringName, Color]({
 &"cloth": Color(0.6039216, 0.56078434, 0.72156864, 1),
 &"essence": Color(0.5411765, 0.37254903, 1, 1),
@@ -113,5 +134,3 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The Second Shadow"
 story_text = "Everyone on this isle has two shadows. One of them belongs to the Hollow Regent, and it listens. We serve the dark, but we do not serve him. Put out his light."
-treasure_name = "Regent's Silence"
-treasure_type = &"dagger"

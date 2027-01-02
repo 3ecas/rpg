@@ -7,6 +7,7 @@
 script = ExtResource("2_24nof")
 id = &"pale_deer"
 display_name = "Pale Deer"
+description = "White as a candle and just as quiet."
 role = ExtResource("1_3c8ar")
 order = 10
 shape = 3

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mammoths_patience"
+display_name = "Mammoth's Patience"
+text = "It waited in the ice for an age. It can wait for the next blow as well."
+type = &"plate_chest"
+region = &"frostreach"
+power = &"thorns"
+power_value = 45
+source = 1
+creature = &"frost_giant"

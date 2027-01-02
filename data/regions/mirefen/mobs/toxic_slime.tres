@@ -7,6 +7,7 @@
 script = ExtResource("2_myqmf")
 id = &"toxic_slime"
 display_name = "Toxic Slime"
+description = "Do not let it touch your food, your skin or your friends."
 role = ExtResource("1_5dnrx")
 order = 50
 color = Color(0.6039216, 0.85882354, 0.16470589, 1)

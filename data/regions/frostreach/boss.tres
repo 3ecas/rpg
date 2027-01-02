@@ -7,6 +7,7 @@
 script = ExtResource("2_c53o5")
 id = &"hrimgar_winterborn"
 display_name = "Hrimgar Winterborn"
+description = "He was born in the winter the star fell, and he has never known another season. He only wants to share it."
 role = ExtResource("1_p5jdk")
 shape = 4
 color = Color(0.5411765, 0.84705883, 1, 1)

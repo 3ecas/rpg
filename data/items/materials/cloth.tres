@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_77fsq")
 id = &"cloth"
+description = "Woven cloth, for robes and bandages."
 material = &"cloth"
 shape = &"cloth"
 price = 0.2

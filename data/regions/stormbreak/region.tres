@@ -7,6 +7,7 @@
 [sub_resource type="Resource" id="Resource_dl13c"]
 script = ExtResource("1_yq6e4")
 title = "Thunderhead"
+description = "The highest cliff on the isle. Lightning strikes here more often than the clock."
 land = 4
 place = Vector2(0.01, 0.07)
 mob = &"storm_giant"
@@ -14,6 +15,7 @@ mob = &"storm_giant"
 [sub_resource type="Resource" id="Resource_40mxt"]
 script = ExtResource("1_yq6e4")
 title = "Wrecked Armada"
+description = "Two fleets met here and the storm beat both of them."
 land = 5
 place = Vector2(0.65, 0.02)
 mob = &"drowned_marine"
@@ -21,6 +23,7 @@ mob = &"drowned_marine"
 [sub_resource type="Resource" id="Resource_dbcbg"]
 script = ExtResource("1_yq6e4")
 title = "Gale Woods"
+description = "The trees grow sideways."
 land = 1
 place = Vector2(0.099999994, 0.66999996)
 mob = &"gale_wisp"
@@ -28,6 +31,7 @@ mob = &"gale_wisp"
 [sub_resource type="Resource" id="Resource_fchal"]
 script = ExtResource("1_yq6e4")
 title = "Seal Shallows"
+description = "The only quiet place on the isle. The seals would like it to stay that way."
 land = 3
 place = Vector2(-0.59999996, 0.26)
 mob = &"spark_eel"
@@ -35,6 +39,7 @@ mob = &"spark_eel"
 [sub_resource type="Resource" id="Resource_stbo6"]
 script = ExtResource("1_yq6e4")
 title = "Lightning Field"
+description = "The sand has turned to glass wherever it was hit, and it was hit everywhere."
 land = 2
 place = Vector2(-0.44, -0.42)
 mob = &"thunder_ram"
@@ -42,12 +47,14 @@ mob = &"thunder_ram"
 [sub_resource type="Resource" id="Resource_ax6lg"]
 script = ExtResource("1_yq6e4")
 title = "Mutineers' Camp"
+description = "Everybody here is captain."
 place = Vector2(0.25, -0.55)
 mob = &"mutineer"
 
 [sub_resource type="Resource" id="Resource_xiykg"]
 script = ExtResource("3_7a1cb")
 title = "Anchorhold"
+description = "A town built from broken ships and held down with their anchors."
 size = 1
 place = Vector2(-0.3, -0.2)
 has_harbor = true
@@ -55,12 +62,14 @@ has_harbor = true
 [sub_resource type="Resource" id="Resource_vk7yk"]
 script = ExtResource("3_7a1cb")
 title = "Thunder Rock"
+description = "The children here can tell how far away death is by counting."
 place = Vector2(0.45, 0.3)
 
 [resource]
 script = ExtResource("2_pe3js")
 id = &"stormbreak"
 display_name = "Stormbreak Isle"
+description = "An isle of wrecks under a storm that never leaves. Both sides land here every spring, and every spring fewer go home."
 levels = Vector2i(30, 35)
 outposts = 4
 center = Vector2i(950, 1130)
@@ -94,6 +103,18 @@ material_names = Dictionary[StringName, String]({
 &"stone": "Thunderslate",
 &"wood": "Galewood"
 })
+material_texts = Dictionary[StringName, String]({
+&"wood": "It learned to bend before it learned to grow.",
+&"stone": "It hums before every storm, so it always hums.",
+&"metal": "Forged from metal that was struck by lightning. It still tingles.",
+&"gem": "There is a flash in it, if you wait.",
+&"herb": "Burn it, and the wind holds its breath.",
+&"fruit": "The only sweet thing on the isle, and it is not very sweet.",
+&"meat": "Rich, oily and warming.",
+&"hide": "Keeps out everything except the noise.",
+&"cloth": "Light as foam, and it dries before you are ashore.",
+&"essence": "Keep it away from your sword. And your hair."
+})
 material_colors = Dictionary[StringName, Color]({
 &"cloth": Color(0.7764706, 0.827451, 0.9019608, 1),
 &"essence": Color(0.62352943, 0.8156863, 1, 1),
@@ -113,5 +134,3 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "Eye of the Storm"
 story_text = "The storm has not moved in nine years. Both armies land here, and both blame the other for the thunder. They are wrong. The Tempest Queen sits in the eye and laughs. End her, and let us see the sun."
-treasure_name = "Crown of Thunder"
-treasure_type = &"staff"

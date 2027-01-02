@@ -7,6 +7,7 @@
 script = ExtResource("2_hh5pl")
 id = &"dusk_boar"
 display_name = "Dusk Boar"
+description = "The mushrooms here glow, and so does the boar that eats them."
 role = ExtResource("1_dcekf")
 order = 20
 shape = 2

@@ -7,6 +7,7 @@
 script = ExtResource("2_jlhb7")
 id = &"spiderling"
 display_name = "Spiderling"
+description = "One of four hundred brothers and sisters, all hungry."
 role = ExtResource("1_cm73d")
 order = 40
 color = Color(0.33333334, 0.33333334, 0.41568628, 1)

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"unique_redscar"
+display_name = "Scarsplitter"
+text = "The foreman's hammer. It opened the last wall of the mine, and then the foreman."
+type = &"hammer"
+region = &"redscar"
+power = &"giantslayer"
+power_value = 20
+source = 0

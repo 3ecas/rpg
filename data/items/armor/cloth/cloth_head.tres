@@ -9,6 +9,7 @@ slot = 3
 weight = ExtResource("2_m6byo")
 share = 0.18
 id = &"cloth_head"
+description = "A hood for people who would rather think than be hit."
 name_ending = "Cowl"
 material = &"cloth"
 shape = &"cap"

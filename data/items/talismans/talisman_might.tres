@@ -6,6 +6,7 @@
 script = ExtResource("1_lm8oi")
 might = 9.0
 id = &"talisman_might"
+description = "It grows warm in the hand of somebody who is about to do something brave."
 name_ending = "Talisman of Might"
 material = &"gem"
 shape = &"talisman"

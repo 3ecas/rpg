@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_2avf0")
 id = &"essence"
+description = "What is left when something magical dies. Enchanters pay well for it."
 material = &"essence"
 shape = &"essence"
 price = 0.5

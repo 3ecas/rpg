@@ -7,6 +7,7 @@
 script = ExtResource("2_4wge0")
 id = &"plains_ox"
 display_name = "Plains Ox"
+description = "Pulls the ploughs of half the Amberfields and has opinions about it."
 role = ExtResource("1_bxket")
 order = 20
 shape = 2

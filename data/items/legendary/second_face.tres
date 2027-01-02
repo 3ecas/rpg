@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"second_face"
+display_name = "The Second Face"
+text = "A mask of your own face. When death comes, it takes the mask."
+type = &"leather_head"
+region = &"umbral_isle"
+power = &"second_wind"
+power_value = 90
+source = 1
+creature = &"hollow_double"

@@ -7,6 +7,7 @@
 script = ExtResource("2_cega4")
 id = &"mossback_bear"
 display_name = "Mossback Bear"
+description = "So old that flowers grow on its back. It sleeps lightly."
 role = ExtResource("1_2st16")
 order = 60
 shape = 2

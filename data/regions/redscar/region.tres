@@ -7,6 +7,7 @@
 [sub_resource type="Resource" id="Resource_j5vk5"]
 script = ExtResource("1_md6gc")
 title = "The Scar"
+description = "The canyon that gave the land its name. They dug it by hand, and then it kept growing."
 land = 4
 place = Vector2(-0.01, 0.07)
 mob = &"scree_giant"
@@ -14,6 +15,7 @@ mob = &"scree_giant"
 [sub_resource type="Resource" id="Resource_46fry"]
 script = ExtResource("1_md6gc")
 title = "Harpy Spires"
+description = "Needles of stone, white with bones at the foot."
 land = 4
 place = Vector2(0.59999996, 0.26)
 mob = &"canyon_harpy"
@@ -21,6 +23,7 @@ mob = &"canyon_harpy"
 [sub_resource type="Resource" id="Resource_7vino"]
 script = ExtResource("1_md6gc")
 title = "Rattail Gulch"
+description = "The rats moved in when the miners moved out. Or the other way around."
 land = 5
 place = Vector2(-0.16, 0.65)
 mob = &"gulch_rat"
@@ -28,6 +31,7 @@ mob = &"gulch_rat"
 [sub_resource type="Resource" id="Resource_rsbsy"]
 script = ExtResource("1_md6gc")
 title = "Stinger Mesa"
+description = "Flat, hot and bare. Look under your blanket."
 land = 5
 place = Vector2(-0.65, 0.02)
 mob = &"rock_scorpion"
@@ -35,12 +39,14 @@ mob = &"rock_scorpion"
 [sub_resource type="Resource" id="Resource_d36yk"]
 script = ExtResource("1_md6gc")
 title = "Raider's Table"
+description = "A table of rock where the raiders divide what is yours."
 place = Vector2(-0.26, -0.55)
 mob = &"redscar_raider"
 
 [sub_resource type="Resource" id="Resource_t8hxh"]
 script = ExtResource("1_md6gc")
 title = "Shaman's Dust"
+description = "The dust moves here without any wind."
 land = 5
 place = Vector2(0.44, -0.42)
 mob = &"dust_shaman"
@@ -48,17 +54,20 @@ mob = &"dust_shaman"
 [sub_resource type="Resource" id="Resource_x6pvi"]
 script = ExtResource("2_md6gc")
 title = "Rustgate"
+description = "A mining city with an iron gate that no longer closes. Silver goes out, and soldiers come in."
 size = 2
 place = Vector2(-0.3, 0)
 
 [sub_resource type="Resource" id="Resource_8ubln"]
 script = ExtResource("2_md6gc")
 title = "Dry Gulch"
+description = "They have been digging for water since their grandfathers' days."
 place = Vector2(0.35, -0.4)
 
 [sub_resource type="Resource" id="Resource_luovg"]
 script = ExtResource("2_md6gc")
 title = "Cinderpick"
+description = "A camp of stubborn people with very good pickaxes."
 size = 1
 place = Vector2(0.3, 0.45)
 
@@ -66,6 +75,7 @@ place = Vector2(0.3, 0.45)
 script = ExtResource("1_3dg1u")
 id = &"redscar"
 display_name = "Redscar Canyons"
+description = "A wound of red stone, with silver at the bottom of it. Miners, raiders and two armies fight over who may bleed here."
 levels = Vector2i(27, 32)
 outposts = 4
 center = Vector2i(1340, 240)
@@ -98,6 +108,18 @@ material_names = Dictionary[StringName, String]({
 &"stone": "Redrock",
 &"wood": "Scrubcedar"
 })
+material_texts = Dictionary[StringName, String]({
+&"wood": "Twisted by the wind and as tough as the people here.",
+&"stone": "Red to the core. It stains everything it touches.",
+&"metal": "Everybody here came for it, and some of them found it.",
+&"gem": "A drop of the canyon's blood, if you ask a miner.",
+&"herb": "It grows only where something died.",
+&"fruit": "Mind the needles. Then mind the second set of needles.",
+&"meat": "The lizard grows another one.",
+&"hide": "It has its own armor already.",
+&"cloth": "Scratchy, dusty, indestructible.",
+&"essence": "Red dust that never settles."
+})
 material_colors = Dictionary[StringName, Color]({
 &"cloth": Color(0.8627451, 0.76862746, 0.627451, 1),
 &"essence": Color(0.9098039, 0.6901961, 0.4392157, 1),
@@ -117,5 +139,3 @@ item_names = Dictionary[StringName, String]({
 })
 story_title = "The Broken Mine"
 story_text = "The deepest shaft in Rustgate broke into something hollow. Gorrak was our foreman. He came back up twice as tall, with the sixth shard in his fist. He knows our tunnels. You are the only one not afraid of them."
-treasure_name = "Scarsplitter"
-treasure_type = &"hammer"

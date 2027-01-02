@@ -7,6 +7,7 @@
 script = ExtResource("2_hjdny")
 id = &"ash_hog"
 display_name = "Ash Hog"
+description = "Rolls in embers to get rid of fleas."
 role = ExtResource("1_1cxth")
 order = 10
 shape = 2

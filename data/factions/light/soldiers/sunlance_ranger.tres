@@ -7,6 +7,7 @@
 script = ExtResource("2_n0v53")
 id = &"sunlance_ranger"
 display_name = "Sunlance Ranger"
+description = "Aims with the sun behind them, as they were taught."
 role = ExtResource("1_ae87n")
 order = 10
 shape = 1

@@ -9,6 +9,7 @@ slot = 6
 weight = ExtResource("2_gbtei")
 share = 0.16
 id = &"leather_feet"
+description = "They do not creak. Somebody took great care of that."
 name_ending = "Boots"
 material = &"hide"
 shape = &"boots"

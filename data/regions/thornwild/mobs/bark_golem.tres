@@ -7,6 +7,7 @@
 script = ExtResource("2_oj4rg")
 id = &"bark_golem"
 display_name = "Bark Golem"
+description = "A tree that was cut once and did not care for it."
 role = ExtResource("1_ulpq3")
 order = 10
 shape = 2

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wardens_mantle"
+display_name = "Warden's Mantle"
+text = "The king below kept it in a glass case. He was afraid you would want it back."
+type = &"plate_chest"
+region = &"greyspine"
+power = &"second_wind"
+power_value = 100
+source = 2

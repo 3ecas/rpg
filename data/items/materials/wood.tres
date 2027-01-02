@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_2yntq")
 id = &"wood"
+description = "A log, straight from the axe. A workbench makes planks of it."
 name_ending = "Log"
 material = &"wood"
 shape = &"wood"

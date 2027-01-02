@@ -7,6 +7,7 @@
 script = ExtResource("2_8tj4u")
 id = &"crown_zealot"
 display_name = "Crown Zealot"
+description = "Waits for the star to open, and prays that it is hungry."
 role = ExtResource("1_gioye")
 order = 30
 shape = 5

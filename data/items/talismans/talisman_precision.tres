@@ -6,6 +6,7 @@
 script = ExtResource("1_sv242")
 critical = 7.0
 id = &"talisman_precision"
+description = "With this around your neck, you notice where the armor ends."
 name_ending = "Talisman of Precision"
 material = &"gem"
 shape = &"talisman"

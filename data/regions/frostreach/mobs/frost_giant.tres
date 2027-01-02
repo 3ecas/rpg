@@ -7,6 +7,7 @@
 script = ExtResource("2_aq5ai")
 id = &"frost_giant"
 display_name = "Frost Giant"
+description = "Breaks the ice for water and breaks the rest for warmth."
 role = ExtResource("1_0mhpt")
 order = 10
 shape = 2

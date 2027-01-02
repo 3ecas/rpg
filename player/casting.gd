@@ -137,6 +137,22 @@ func _chain(ability: AbilityData, damage: int, mouse: Vector2) -> bool:
 	return true
 
 
+## Lightning that jumps from one enemy to the closest others.
+func strike_around(from: Enemy, count: int, distance: float, damage: int) -> void:
+	var others := get_tree().get_nodes_in_group("hittable").filter(func(node: Node) -> bool:
+		return node is Enemy and node != from and node.global_position.distance_to(from.global_position) < distance)
+	others.sort_custom(func(a: Enemy, b: Enemy) -> bool:
+		return a.global_position.distance_to(from.global_position) < b.global_position.distance_to(from.global_position))
+	var points := PackedVector2Array([from.global_position])
+	for other: Enemy in others.slice(0, count):
+		points.append(other.global_position)
+		other.take_hit(damage, Vector2.ZERO, null)
+	if points.size() > 1:
+		_lightning = points
+		_lightning_color = Color(0.75, 0.85, 1.0)
+		_lightning_left = LIGHTNING_TIME
+
+
 func _draw() -> void:
 	if _lightning_left <= 0.0:
 		return

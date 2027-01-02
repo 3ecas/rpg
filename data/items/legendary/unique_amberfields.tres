@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Legendary" format=3]
+
+[ext_resource type="Script" path="res://items/legendary.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"unique_amberfields"
+display_name = "Reeve's Last Harvest"
+text = "Forty years of harvests went under this blade. It still wants one more."
+type = &"greatsword"
+region = &"amberfields"
+power = &"lifesteal"
+power_value = 6
+source = 0

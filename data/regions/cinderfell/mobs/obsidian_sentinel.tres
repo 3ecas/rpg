@@ -7,6 +7,7 @@
 script = ExtResource("2_c2oge")
 id = &"obsidian_sentinel"
 display_name = "Obsidian Sentinel"
+description = "The old smiths made it to guard the forge. The smiths are gone, and the forge is everything now."
 role = ExtResource("1_bl0jq")
 order = 50
 shape = 2

@@ -7,6 +7,7 @@
 script = ExtResource("2_35344")
 id = &"nightglass_golem"
 display_name = "Nightglass Golem"
+description = "Look into it and your reflection steps back."
 role = ExtResource("1_iqcnj")
 order = 50
 shape = 4

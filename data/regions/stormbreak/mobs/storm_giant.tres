@@ -7,6 +7,7 @@
 script = ExtResource("2_fp8mm")
 id = &"storm_giant"
 display_name = "Storm Giant"
+description = "It wades out at night to push ships back into the weather."
 role = ExtResource("1_a1y6n")
 order = 50
 shape = 4

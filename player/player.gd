@@ -52,6 +52,9 @@ var casting := Casting.new(self)
 var shield := 0
 var quests := QuestLog.new(self)
 var companions := Companions.new(self)
+var records := Records.new(self)
+var powers := GearPowers.new(self)
+var hero_name := "Wanderer"
 
 var _aim := Vector2.RIGHT
 var _mouse := Vector2.ZERO
@@ -76,6 +79,7 @@ var _click_used := false
 
 
 func _ready() -> void:
+	add_to_group("player")
 	add_child(gathering)
 	add_child(casting)
 	add_child(companions)
@@ -133,6 +137,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _tick(delta: float) -> void:
+	records.seconds += delta
 	_waking = maxf(_waking - delta, 0.0)
 	_swing = maxf(_swing - delta, 0.0)
 	_busy = maxf(_busy - delta, 0.0)
@@ -200,7 +205,7 @@ func use_slot(index: int, move := Vector2.ZERO) -> void:
 	else:
 		used = _use_consumable(thing)
 	if used:
-		cooldowns[thing.id] = thing.cooldown
+		cooldowns[thing.id] = thing.cooldown * (1.0 - minf(powers.total(&"echo"), 60.0) / 100.0 if thing is AbilityData else 1.0)
 
 
 func _use_weapon(item: ItemData) -> bool:
@@ -340,12 +345,19 @@ func _on_leveled_up(level: int) -> void:
 	_learn_abilities()
 
 
-func _learn_abilities() -> void:
+## After a saved game set the level. Nobody needs to hear about old spells.
+func restore_level() -> void:
+	_waking = 0.0
+	_learn_abilities(false)
+	_update_health()
+
+
+func _learn_abilities(tells := true) -> void:
 	state.level = experience.level
 	for ability in Spells.all():
 		if ability.unlock_level <= experience.level and not state.abilities.has(ability):
 			state.learn(ability)
-			if ability.unlock_level > 1:
+			if ability.unlock_level > 1 and tells:
 				said.emit("Level %d! You learned %s." % [experience.level, ability.display_name])
 
 
@@ -409,6 +421,8 @@ func take_damage(amount: int, attacker_level := 1) -> void:
 		FloatingText.spawn(self, "Blocked", Color(0.8, 0.85, 1.0))
 		return
 	health = maxi(health - taken, 0)
+	if health == 0 and powers.saves_life():
+		health = maxi(roundi(max_health * GearPowers.SECOND_WIND_HEALTH), 1)
 	FloatingText.spawn(self, "-%d" % taken, Color(1.0, 0.4, 0.4))
 	health_changed.emit()
 	if health == 0:

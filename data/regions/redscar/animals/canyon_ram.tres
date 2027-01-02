@@ -7,6 +7,7 @@
 script = ExtResource("2_l87ll")
 id = &"canyon_ram"
 display_name = "Canyon Ram"
+description = "Climbs walls for fun and knocks others off for more fun."
 role = ExtResource("1_vmbo3")
 order = 10
 shape = 2

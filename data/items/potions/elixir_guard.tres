@@ -7,6 +7,7 @@ script = ExtResource("1_sdbu1")
 guard = 20.0
 seconds = 60.0
 id = &"elixir_guard"
+description = "It tastes of stone, and for a while you are a little like one."
 name_ending = "Elixir of Stone"
 material = &"herb"
 own_color = Color(0.65, 0.65, 0.72, 1)

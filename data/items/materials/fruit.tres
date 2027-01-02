@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_n0452")
 id = &"fruit"
+description = "Food that grows by the road. Cooks can do a lot with it."
 material = &"fruit"
 shape = &"fruit"
 price = 0.12

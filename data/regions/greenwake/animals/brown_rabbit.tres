@@ -7,6 +7,7 @@
 script = ExtResource("2_dx1jg")
 id = &"brown_rabbit"
 display_name = "Brown Rabbit"
+description = "Fast, soft and tired of being chased."
 role = ExtResource("1_ikqsd")
 color = Color(0.6901961, 0.5529412, 0.40784314, 1)
 loot = Array[StringName]([&"meat", &"hide"])

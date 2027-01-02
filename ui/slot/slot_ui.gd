@@ -48,6 +48,10 @@ func refresh() -> void:
 	queue_redraw()
 
 
+func _make_custom_tooltip(_text: String) -> Object:
+	return ItemCard.as_tooltip(thing(), player, place) if thing() != null else null
+
+
 func thing() -> Usable:
 	return player.state.thing_at(place, index)
 
@@ -92,6 +96,9 @@ func _notification(what: int) -> void:
 func _draw() -> void:
 	var box := Rect2(Vector2.ZERO, size)
 	draw_rect(box, Color(0.11, 0.11, 0.15, 0.95))
+	# Too strong for the player.
+	if place == CharacterState.Place.BAG and thing() is ItemData and thing().is_gear() and thing().level > player.experience.level:
+		draw_rect(box, Color(0.6, 0.1, 0.1, 0.3))
 	var border := Color(0.36, 0.36, 0.44)
 	if thing() is ItemData and thing().rarity > 0:
 		border = Rarity.of(thing().rarity).color.darkened(0.15)

@@ -9,6 +9,7 @@ slot = 7
 weight = ExtResource("2_bpovw")
 share = 0.14
 id = &"cloth_hands"
+description = "Thin gloves that leave the fingertips free for magic."
 name_ending = "Wraps"
 material = &"cloth"
 shape = &"gloves"

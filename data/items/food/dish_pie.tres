@@ -7,6 +7,7 @@ script = ExtResource("1_xcm5i")
 heal = 0.3
 haste_seconds = 12.0
 id = &"dish_pie"
+description = "Still warm. A slice takes the edge off a bad day."
 name_ending = "Pie"
 material = &"fruit"
 shape = &"pie"

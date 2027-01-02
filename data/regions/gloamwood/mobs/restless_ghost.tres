@@ -7,6 +7,7 @@
 script = ExtResource("2_ggr0e")
 id = &"restless_ghost"
 display_name = "Restless Ghost"
+description = "Has one thing left to say and cannot remember it."
 role = ExtResource("1_bh7fv")
 color = Color(0.78431374, 0.84705883, 0.9411765, 1)
 loot = Array[StringName]([&"essence"])

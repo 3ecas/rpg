@@ -9,10 +9,13 @@ static func drop(enemy: Enemy) -> void:
 	var balance := Scaling.BALANCE
 	if data.temper == EnemyRole.Temper.HOSTILE:
 		var coins := Scaling.mob_coins(enemy.level) * randf_range(0.7, 1.3) * (balance.boss_coins if data.is_boss else balance.elite_coins if enemy.is_elite else 1.0)
-		enemy.player.state.add_coins(maxi(roundi(coins), 1))
+		enemy.player.state.add_coins(maxi(roundi(coins * (1.0 + enemy.player.powers.total(&"greed") / 100.0)), 1))
 	for kind in data.loot:
 		if data.is_boss or randf() < data.loot_chance:
 			_place(enemy, Items.tiered(kind, tier), 5 if data.is_boss else randi_range(1, 2))
+	for legendary in Legendaries.carried_by(data.id):
+		if randf() < legendary.chance * (balance.elite_legendary if enemy.is_elite else 1.0):
+			_place(enemy, Items.find(legendary.id), 1)
 	if data.temper != EnemyRole.Temper.HOSTILE:
 		return
 	if data.is_boss:

@@ -263,6 +263,8 @@ func _attack(offset: Vector2) -> void:
 	_cooldown = ATTACK_COOLDOWN
 	if offset.length() < radius + STRIKE_REACH and _can_see_target():
 		target.take_damage(_damage_to_target(), level)
+		if target is Player:
+			player.powers.on_struck(self, damage)
 
 
 func _damage_to_target() -> int:
@@ -317,6 +319,8 @@ func _can_see_target() -> bool:
 func take_hit(amount: int, direction: Vector2, _weapon: ItemData) -> void:
 	if health <= 0:
 		return
+	if player != null:
+		amount = player.powers.strengthen(self, amount)
 	_knockback = direction * data.knockback
 	if _last_seen == Vector2.INF:
 		_call_for_help()
@@ -328,6 +332,8 @@ func take_hit(amount: int, direction: Vector2, _weapon: ItemData) -> void:
 		target = player
 		_last_seen = player.global_position
 	_lose(amount, Color.WHITE)
+	if player != null:
+		player.powers.on_hit(self, amount)
 
 
 ## A bite of a companion counts as the player's, but may draw it away from them.

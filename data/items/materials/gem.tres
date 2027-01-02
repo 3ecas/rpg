@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_420ha")
 id = &"gem"
+description = "Rare and bright. Jewelers set them in rings and talismans."
 material = &"gem"
 shape = &"gem"
 price = 1.2

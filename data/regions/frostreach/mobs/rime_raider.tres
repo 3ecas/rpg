@@ -7,6 +7,7 @@
 script = ExtResource("2_tqhtu")
 id = &"rime_raider"
 display_name = "Rime Raider"
+description = "Takes firewood before gold."
 role = ExtResource("1_oh10o")
 order = 30
 shape = 1

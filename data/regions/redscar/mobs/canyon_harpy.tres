@@ -7,6 +7,7 @@
 script = ExtResource("2_76jg7")
 id = &"canyon_harpy"
 display_name = "Canyon Harpy"
+description = "Drops stones first, then drops itself."
 role = ExtResource("1_1gnlt")
 shape = 1
 color = Color(0.8156863, 0.5411765, 0.41568628, 1)

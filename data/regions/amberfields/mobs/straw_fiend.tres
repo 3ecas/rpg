@@ -7,6 +7,7 @@
 script = ExtResource("2_a3bdy")
 id = &"straw_fiend"
 display_name = "Straw Fiend"
+description = "A scarecrow with something in the sack that is not straw."
 role = ExtResource("1_3ox7q")
 order = 10
 shape = 5

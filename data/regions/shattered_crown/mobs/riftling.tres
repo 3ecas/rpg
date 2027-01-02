@@ -7,6 +7,7 @@
 script = ExtResource("2_vkspf")
 id = &"riftling"
 display_name = "Riftling"
+description = "Born a minute ago from a crack in the air, and already angry."
 role = ExtResource("1_odlax")
 order = 20
 shape = 3

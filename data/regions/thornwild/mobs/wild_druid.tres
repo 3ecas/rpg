@@ -7,6 +7,7 @@
 script = ExtResource("2_ix5b4")
 id = &"wild_druid"
 display_name = "Wild Druid"
+description = "Gave up their name so the forest would take them in. It kept its promise."
 role = ExtResource("1_oixv0")
 order = 20
 shape = 5

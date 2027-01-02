@@ -10,6 +10,7 @@ arc_degrees = 0.0
 cooldown = 0.45
 shoots = true
 id = &"bow"
+description = "Keep your distance. That is the whole art of it."
 name_ending = "Bow"
 material = &"wood"
 shape = &"bow"

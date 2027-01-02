@@ -7,6 +7,7 @@
 script = ExtResource("2_vksi1")
 id = &"hill_ogre"
 display_name = "Hill Ogre"
+description = "Thinks slowly, hits early."
 role = ExtResource("1_jo2bj")
 order = 30
 shape = 2

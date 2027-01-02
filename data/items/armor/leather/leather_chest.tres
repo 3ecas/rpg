@@ -8,6 +8,7 @@ script = ExtResource("1_vk8h5")
 weight = ExtResource("2_vf1ye")
 share = 0.3
 id = &"leather_chest"
+description = "Boiled, stitched and waxed. You can fight in it, climb in it and sleep in it."
 name_ending = "Jerkin"
 material = &"hide"
 shape = &"vest"
